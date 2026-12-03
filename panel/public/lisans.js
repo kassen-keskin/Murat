@@ -148,13 +148,16 @@ const matchedCount = Object.values(matchedPairs).filter(v => {
         pairRow.className = 'lisans-pair';
 
         // Check if this left-side item is already matched elsewhere
-        const isItemMatched = Object.values(matchedPairs).some(pair => {
-            const kundenNr = pair && typeof pair === 'object' ? String(pair.kundenNr || '') : String(pair || '');
+        const matchedSourceKeys = Object.keys(matchedPairs).filter(key => {
+            const pair = matchedPairs[key];
+            const kundenNr = pair && typeof pair === 'object' ? String(pair.kundenNr || '').trim() : String(pair || '').trim();
             if (!kundenNr) return false;
-            return kundenNr.toLowerCase() === String(item.KundenNr).toLowerCase();
+            return kundenNr.toLowerCase() === String(item.KundenNr || '').trim().toLowerCase();
         });
+        const isItemMatched = matchedSourceKeys.length > 0;
 
-        const safeSlotKey = String(slotKey).replace(/'/g, "\\'");
+        const safeSlotKey = String(slotKey).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const safeKundenNr = String(item.KundenNr || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         const leftCell = document.createElement('div');
         leftCell.className = 'lisans-pair-left';
         const leftCardClass = isItemMatched ? 'lisans-card lisans-card-passive' : 'lisans-card';
@@ -162,10 +165,17 @@ const matchedCount = Object.values(matchedPairs).filter(v => {
             <div class="${leftCardClass}">
                 <div class="l-card-top-row">
                     <div class="l-card-title">${item.KundenNr} - ${item.Firma || '-'}</div>
-                    <label class="l-card-checkbox l-card-checkbox-bosta">
-                        <input type="checkbox" onchange="handleLisansCheckbox(this, '${safeSlotKey}', 'bosta')" ${bostaChecked ? 'checked' : ''} />
-                        Bosta
-                    </label>
+                    <div class="l-card-top-actions">
+                        ${isItemMatched ? `
+                            <button type="button" class="l-card-unmatch-btn" title="Bu kaydın mevcut eşleşmesini kaldır" onclick="removePassiveLisansMatch('${safeKundenNr}')">
+                                ✕ Eşleşmeyi Kaldır
+                            </button>
+                        ` : ''}
+                        <label class="l-card-checkbox l-card-checkbox-bosta">
+                            <input type="checkbox" onchange="handleLisansCheckbox(this, '${safeSlotKey}', 'bosta')" ${bostaChecked ? 'checked' : ''} />
+                            Bosta
+                        </label>
+                    </div>
                 </div>
                 <div class="l-card-subtitle">Lisans No: ${item.LisansNo || 'Yok'}</div>
                 <div class="l-card-row-bottom">
@@ -304,4 +314,38 @@ function handleLisansCheckbox(inputEl, slotKey, key) {
     updatedPair[key] = inputEl.checked;
     matchedPairs[slotKey] = updatedPair;
     saveLisansMatch();
+}
+
+function removePassiveLisansMatch(targetKundenNr) {
+    const normalizedTarget = String(targetKundenNr || '').trim().toLowerCase();
+    if (!normalizedTarget) return;
+
+    const keysToClear = Object.keys(matchedPairs).filter(key => {
+        const pair = matchedPairs[key];
+        const kundenNr = pair && typeof pair === 'object' ? String(pair.kundenNr || '').trim() : String(pair || '').trim();
+        return kundenNr.toLowerCase() === normalizedTarget;
+    });
+
+    if (keysToClear.length === 0) return;
+
+    if (!confirm(`${targetKundenNr} numaralı kaydın eşleşmesini kaldırmak istiyor musunuz?`)) {
+        return;
+    }
+
+    keysToClear.forEach(key => {
+        const existing = matchedPairs[key];
+        if (existing && typeof existing === 'object' && existing.bosta) {
+            matchedPairs[key] = {
+                kundenNr: '',
+                mailGonderildi: false,
+                odendi: false,
+                bosta: true
+            };
+        } else {
+            delete matchedPairs[key];
+        }
+    });
+
+    saveLisansMatch();
+    renderLisans();
 }
