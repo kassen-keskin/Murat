@@ -317,6 +317,58 @@
     display: flex;
     gap: 8px;
     min-width: 0;
+    position: relative;
+}
+
+.harita-bottom-pane.route-collapsed {
+    gap: 0;
+}
+
+.harita-bottom-pane.route-collapsed .harita-route-pane {
+    width: 0 !important;
+    min-width: 0 !important;
+    border-width: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.harita-route-reopen-tab {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 550;
+    background: rgba(24, 24, 24, 0.94);
+    color: #fff;
+    border: 1px solid #ff9800;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    padding: 12px 7px;
+    cursor: pointer;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.5);
+    transition: background 0.15s, padding-right 0.15s;
+}
+
+.harita-route-reopen-tab:hover {
+    background: #2f2414;
+    padding-right: 11px;
+}
+
+.harita-bottom-pane.route-collapsed .harita-route-reopen-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.harita-route-pane {
+    transition: width 0.2s ease, opacity 0.18s ease;
 }
 
 .harita-map-wrapper {

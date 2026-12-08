@@ -245,6 +245,18 @@ function haritaSyncFullscreenUI() {
     }, 120);
 }
 
+function haritaToggleRoutePane(forceState) {
+    const pane = document.querySelector('.harita-bottom-pane');
+    if (!pane) return;
+    const collapse = typeof forceState === 'boolean'
+        ? forceState
+        : !pane.classList.contains('route-collapsed');
+    pane.classList.toggle('route-collapsed', collapse);
+    setTimeout(() => {
+        if (HARITA_STATE.map) HARITA_STATE.map.invalidateSize();
+    }, 230);
+}
+
 function haritaPopulateFilters() {
     const katSelect = document.getElementById('haritaFilterKategorie');
     const grpSelect = document.getElementById('haritaFilterGruppe');
@@ -647,6 +659,8 @@ function haritaRenderRoute() {
 
     const stops = HARITA_STATE.routeStops;
     if (countEl) countEl.textContent = `(${stops.length})`;
+    const tabCountEl = document.getElementById('haritaRouteTabCount');
+    if (tabCountEl) tabCountEl.textContent = String(stops.length);
 
     const disabled = stops.length === 0;
     if (btnOpen) btnOpen.disabled = disabled;

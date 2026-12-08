@@ -1470,10 +1470,10 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-    <link rel="stylesheet" href="/harita.css?v=1.1">
+    <link rel="stylesheet" href="/harita.css?v=1.2">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
-    <script src="/harita.js?v=1.1" defer></script>
+    <script src="/harita.js?v=1.2" defer></script>
 </head>
 
 <body>
@@ -2565,6 +2565,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                         <div style="display:flex; gap:4px;">
                             <button type="button" id="haritaBtnOptimize" class="harita-btn" style="padding:3px 7px; font-size:0.72rem;" onclick="haritaOptimizeRouteOrder()" disabled title="Kassen Keskin'den başlayarak en yakından uzağa sırala">✨ Sırala</button>
                             <button type="button" class="harita-btn" style="padding:3px 7px; font-size:0.72rem;" onclick="haritaClearRoute()" title="Rotayı Temizle">🗑</button>
+                            <button type="button" class="harita-btn" style="padding:3px 7px; font-size:0.72rem;" onclick="haritaToggleRoutePane(true)" title="Rota Panelini Sağa Gizle">❯</button>
                         </div>
                     </div>
                     <div class="harita-route-origin">
@@ -2587,6 +2588,11 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                         </div>
                     </div>
                 </div>
+
+                <!-- Panel kapalıyken sağ kenara yapışık açma kulakçığı -->
+                <button type="button" id="haritaRouteReopenTab" class="harita-route-reopen-tab" onclick="haritaToggleRoutePane(false)" title="Rota Panelini Aç">
+                    ❮ 🛣️ Rota (<span id="haritaRouteTabCount">0</span>)
+                </button>
             </div>
         </div>
     </div>
