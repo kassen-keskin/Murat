@@ -1,0 +1,1150 @@
+{
+  "sonnenallee 330|12057|berlin": {
+    "lat": 52.464248,
+    "lng": 13.472496,
+    "status": "ok",
+    "display_name": "Die Zimtschnecke, 330, Sonnenallee, High-Deck-Siedlung, Neukölln, Berlin, 12057, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:31:08"
+  },
+  "musterstr. 1|14059|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:31:21"
+  },
+  "mittelstr. 10|14712|rathenow": {
+    "lat": 52.608176,
+    "lng": 12.341846,
+    "status": "ok",
+    "display_name": "Mittelstraße 10 14712 Rathenow",
+    "source": "photon",
+    "updated_at": "2026-12-08T13:31:26"
+  },
+  "teichstr. 30|13407|berlin": {
+    "lat": 52.567843,
+    "lng": 13.346324,
+    "status": "ok",
+    "display_name": "Teich-Bäckerei, 30, Teichstraße, Weiße Stadt, Reinickendorf, Berlin, 13407, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:31:37"
+  },
+  "marienstraße 4|58095|hagen": {
+    "lat": 51.356787,
+    "lng": 7.473978,
+    "status": "ok",
+    "display_name": "4, Marienstraße, Oberhagen, Mittelstadt, Hagen-Mitte, Hagen, Nordrhein-Westfalen, 58095, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:31:49"
+  },
+  "ferdinand-schulze-str. 60|13055|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:32:02"
+  },
+  "am mühlengraben 2|14959|trebbin": {
+    "lat": 52.223234,
+    "lng": 13.21766,
+    "status": "ok",
+    "display_name": "TEDi, 2, Am Mühlengraben, Trebbin, Teltow-Fläming, Brandenburg, 14959, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:32:14"
+  },
+  "schönwalderstraße 34|13585|berlin": {
+    "lat": 52.549166,
+    "lng": 13.200949,
+    "status": "ok",
+    "display_name": "34, Schönwalder Straße, Neustadt, Spandau, Berlin, 13585, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:32:26"
+  },
+  "mariendorfer weg 27|12051|berlin": {
+    "lat": 52.463959,
+    "lng": 13.425258,
+    "status": "ok",
+    "display_name": "27, Mariendorfer Weg, Körnerkiez, Neukölln, Berlin, 12051, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:32:38"
+  },
+  "hermannstr. 47|12049|berlin": {
+    "lat": 52.478529,
+    "lng": 13.425513,
+    "status": "ok",
+    "display_name": "47, Hermannstraße, Rollbergsiedlung, Schillerkiez, Neukölln, Berlin, 12049, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:32:49"
+  },
+  "braunschweigerstraße 84|12055|berlin": {
+    "lat": 52.470552,
+    "lng": 13.442044,
+    "status": "ok",
+    "display_name": "84, Braunschweiger Straße, Richardkiez, Körnerkiez, Neukölln, Berlin, 12055, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:33:01"
+  },
+  "stubenrauchstr. 77|12487|berlin": {
+    "lat": 52.435458,
+    "lng": 13.50199,
+    "status": "ok",
+    "display_name": "77, Stubenrauchstraße, Schliemann-Siedlung, Johannisthal, Treptow-Köpenick, Berlin, 12487, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:33:13"
+  },
+  "pichelsdorferstr.71|13595|berlin": {
+    "lat": 52.520826,
+    "lng": 13.19764,
+    "status": "ok",
+    "display_name": "71, Pichelsdorfer Straße, Bocksfelde, Wilhelmstadt, Spandau, Berlin, 13595, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:33:25"
+  },
+  "berlinickestraße 15|12165|berlin": {
+    "lat": 52.455618,
+    "lng": 13.3237,
+    "status": "ok",
+    "display_name": "15, Berlinickestraße, Bismarckviertel, Steglitz, Steglitz-Zehlendorf, Berlin, 12165, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:33:37"
+  },
+  "eisenbahnstraße 90|16225|eberswalde": {
+    "lat": 52.833955,
+    "lng": 13.811287,
+    "status": "ok",
+    "display_name": "Gaumenfreude-Partyservive, 90, Eisenbahnstraße, Ostend, Eberswalde 1, Eberswalde, Barnim, Brandenburg, 16225, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:33:49"
+  },
+  "karl-schurz-str. 45|13597|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:34:02"
+  },
+  "rüdesheimerstraße 1|14197|berlin": {
+    "lat": 52.474102,
+    "lng": 13.314787,
+    "status": "ok",
+    "display_name": "Tonestrina, 1, Rüdesheimer Straße, Rheingauviertel, Wilmersdorf, Charlottenburg-Wilmersdorf, Berlin, 14197, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:34:14"
+  },
+  "schloß str. 2|13507|berlin": {
+    "lat": 52.590862,
+    "lng": 13.283384,
+    "status": "ok",
+    "display_name": "Dr. med A. R. Kheyri, 2, Schloßstraße, Alt-Tegel, Tegel, Reinickendorf, Berlin, 13507, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:34:26"
+  },
+  "fritz-erler-allee 26|12351|berlin": {
+    "lat": 52.43427,
+    "lng": 13.454605,
+    "status": "ok",
+    "display_name": "26, Fritz-Erler-Allee, Gropiusstadt, Neukölln, Berlin, 12351, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:34:38"
+  },
+  "wollankstr. 24|13359|berlin": {
+    "lat": 52.564422,
+    "lng": 13.392771,
+    "status": "ok",
+    "display_name": "24, Wollankstraße, Nordbahnkiez, Soldiner Kiez, Gesundbrunnen, Mitte, Berlin, 13359, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:34:50"
+  },
+  "brunnenstr. 26|10119|berlin": {
+    "lat": 52.53395,
+    "lng": 13.398673,
+    "status": "ok",
+    "display_name": "26, Brunnenstraße, Rosenthaler Vorstadt, Mitte, Berlin, 10119, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:35:02"
+  },
+  "bahnhofstr. 2|16556|neuendorf-borgsdorf": {
+    "lat": 52.714311,
+    "lng": 13.275947,
+    "status": "ok",
+    "display_name": "2, Bahnhofstraße, Borgsdorf, Hohen Neuendorf, Oberhavel, Brandenburg, 16556, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:35:14"
+  },
+  "carl-schurz-str. 30|13597|berlin": {
+    "lat": 52.536997,
+    "lng": 13.203209,
+    "status": "ok",
+    "display_name": "30, Carl-Schurz-Straße, Kolk, Altstadt, Spandau, Berlin, 13597, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:35:26"
+  },
+  "wilhelmstraße 166|13595|berlin": {
+    "lat": 52.528835,
+    "lng": 13.196096,
+    "status": "ok",
+    "display_name": "166, Wilhelmstraße, Wilhelmstadt, Spandau, Berlin, 13595, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:35:37"
+  },
+  "barkhausenstr. 66|14612|falkensee": {
+    "lat": 52.555918,
+    "lng": 13.09523,
+    "status": "ok",
+    "display_name": "Famila, 66, Barkhausenstraße, Merlin-Quartier, Seegefeld, Falkensee, Havelland, Brandenburg, 14612, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:35:49"
+  },
+  "wilmersdorfer str. 46|10627|berlin": {
+    "lat": 52.50911,
+    "lng": 13.304673,
+    "status": "ok",
+    "display_name": "Wilma, 46, Wilmersdorfer Straße, Alt-Lietzow, Charlottenburg, Charlottenburg-Wilmersdorf, Berlin, 10627, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:36:01"
+  },
+  "seestraße 27|15755|tornow": {
+    "lat": 52.112704,
+    "lng": 13.619391,
+    "status": "ok",
+    "display_name": "Zur Linde, 27, Seestraße, Hohe Mühle, Tornow, Teupitz, Schenkenländchen, Dahme-Spreewald, Brandenburg, 15755, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:36:13"
+  },
+  "schwedenstr. 1a|13357|berlin": {
+    "lat": 52.554672,
+    "lng": 13.376534,
+    "status": "ok",
+    "display_name": "1a, Schwedenstraße, Soldiner Kiez, Gesundbrunnen, Mitte, Berlin, 13357, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:36:24"
+  },
+  "innsbrucker platz 3|10827|berlin": {
+    "lat": 52.478773,
+    "lng": 13.344914,
+    "status": "ok",
+    "display_name": "3, Innsbrucker Platz, Schöneberger Dreieck, Akazienkiez, Schöneberg, Tempelhof-Schöneberg, Berlin, 10827, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:36:36"
+  },
+  "falkensteinstr. 0|14199|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:36:49"
+  },
+  "potsdamer landstr. 16|14550|groß kreuz ot jeserig": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:37:02"
+  },
+  "borholmerstr. 1 ggü|10439|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:37:16"
+  },
+  "hauptstr. 52|10827|berlin": {
+    "lat": 52.481528,
+    "lng": 13.347658,
+    "status": "ok",
+    "display_name": "52, Hauptstraße, Schöneberger Dreieck, Akazienkiez, Schöneberg, Tempelhof-Schöneberg, Berlin, 10827, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:37:28"
+  },
+  "wipperstr. 22|12055|berlin": {
+    "lat": 52.470824,
+    "lng": 13.442918,
+    "status": "ok",
+    "display_name": "22/23, Wipperstraße, Richardkiez, Körnerkiez, Neukölln, Berlin, 12055, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:37:40"
+  },
+  "neuendorfstr. 104|13585|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:37:53"
+  },
+  "invalidenstr. 6|10115|berlin": {
+    "lat": 52.532225,
+    "lng": 13.393054,
+    "status": "ok",
+    "display_name": "6, Invalidenstraße, Oranienburger Vorstadt, Mitte, Berlin, 10115, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:38:05"
+  },
+  "quedlinburger str. 31|12627|berlin": {
+    "lat": 52.540156,
+    "lng": 13.610365,
+    "status": "ok",
+    "display_name": "31, Quedlinburger Straße, Hellersdorfer Graben, Hellersdorf, Marzahn-Hellersdorf, Berlin, 12627, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:38:17"
+  },
+  "gervinusstraße 19|10629|berlin": {
+    "lat": 52.502712,
+    "lng": 13.299086,
+    "status": "ok",
+    "display_name": "Ölwerk, 19, Gervinusstraße, Witzleben, Charlottenburg, Charlottenburg-Wilmersdorf, Berlin, 10629, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:38:29"
+  },
+  "karl-marx-str. 254|12057|berlin": {
+    "lat": 52.466294,
+    "lng": 13.442075,
+    "status": "ok",
+    "display_name": "254, Karl-Marx-Straße, Neu-Britz, Neukölln, Berlin, 12057, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:38:41"
+  },
+  "treptower straße 92|12059|berlin": {
+    "lat": 52.478684,
+    "lng": 13.448687,
+    "status": "ok",
+    "display_name": "93-92, Treptower Straße, Harzer Kiez, Weserkiez, Neukölln, Berlin, 12059, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:38:53"
+  },
+  "magistratweg 13-17|13593|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:39:06"
+  },
+  "nonnendamm allee 86|13629|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:39:19"
+  },
+  "angerburger allee27|14055|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:39:32"
+  },
+  "voigtstr. 43|10247|berlin": {
+    "lat": 52.514971,
+    "lng": 13.467477,
+    "status": "ok",
+    "display_name": "43, Voigtstraße, Samariterviertel, Friedrichshain, Friedrichshain-Kreuzberg, Berlin, 10247, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:39:44"
+  },
+  "donaustraße 113|12043|berlin": {
+    "lat": 52.483283,
+    "lng": 13.433996,
+    "status": "ok",
+    "display_name": "113, Donaustraße, Donaukiez, Neukölln, Berlin, 12043, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:39:55"
+  },
+  "rudowerstr. 13|12351|berlin": {
+    "lat": 52.442042,
+    "lng": 13.457573,
+    "status": "ok",
+    "display_name": "13, Rudower Straße, Buckow 2, Buckow, Neukölln, Berlin, 12351, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:40:07"
+  },
+  "britzer damm 27|12347|berlin": {
+    "lat": 52.460611,
+    "lng": 13.435506,
+    "status": "ok",
+    "display_name": "27, Britzer Damm, Siedlung der Düfte, Britz, Neukölln, Berlin, 12347, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:40:19"
+  },
+  "rübezahlweg 1|21514|büchen": {
+    "lat": 53.483903,
+    "lng": 10.615747,
+    "status": "ok",
+    "display_name": "Dr. med. dent.Jagenow, 1, Rübezahlweg, Gemarkung Pötrau, Pötrau, Büchen, Kreis Herzogtum Lauenburg, Schleswig-Holstein, 21514, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:40:31"
+  },
+  "brunnen str 187|10119|berlin": {
+    "lat": 52.531064,
+    "lng": 13.399901,
+    "status": "ok",
+    "display_name": "187, Brunnenstraße, Rosenthaler Vorstadt, Mitte, Berlin, 10119, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:40:43"
+  },
+  "bölscherstraße 53|12587|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:40:56"
+  },
+  "weissenseer weg 112|10369|berlin": {
+    "lat": 52.527096,
+    "lng": 13.478099,
+    "status": "ok",
+    "display_name": "SUN-POKE Bowl, 112, Weißenseer Weg, Fennpfuhl, Lichtenberg, Berlin, 10369, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:42:01"
+  },
+  "rodower straße 15|12351|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:42:14"
+  },
+  "lipschitz allee 34|12351|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:42:27"
+  },
+  "fritz-erler-allee 86|12351|berlin": {
+    "lat": 52.42934,
+    "lng": 13.463461,
+    "status": "ok",
+    "display_name": "86, Fritz-Erler-Allee, Gropiusstadt, Neukölln, Berlin, 12351, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:42:39"
+  },
+  "bahnhofstr. 19|12553|berlin": {
+    "lat": 52.457291,
+    "lng": 13.578498,
+    "status": "ok",
+    "display_name": "19, Bahnhofstraße, Dammvorstadt, Köpenick, Treptow-Köpenick, Berlin, 12555, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:42:53"
+  },
+  "köpenicker str. 5|10997|berlin": {
+    "lat": 52.501945,
+    "lng": 13.440672,
+    "status": "ok",
+    "display_name": "Radical Hair, 5, Köpenicker Straße, Wrangelkiez, Luisenstadt, Kreuzberg, Friedrichshain-Kreuzberg, Berlin, 10997, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:43:05"
+  },
+  "tegelerstr. 39|13353|berlin": {
+    "lat": 52.540807,
+    "lng": 13.357562,
+    "status": "ok",
+    "display_name": "39, Tegeler Straße, Sprengelkiez, Wedding, Mitte, Berlin, 13353, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:43:17"
+  },
+  "pichelsdorfer str. 99|13595|berlin": {
+    "lat": 52.523736,
+    "lng": 13.197415,
+    "status": "ok",
+    "display_name": "Rücker, 99, Pichelsdorfer Straße, Wilhelmstadt, Spandau, Berlin, 13595, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:43:29"
+  },
+  "seestr. 100|13353|berlin": {
+    "lat": 52.549535,
+    "lng": 13.349401,
+    "status": "ok",
+    "display_name": "100, Seestraße, Brüsseler Kiez, Wedding, Mitte, Berlin, 13353, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:43:41"
+  },
+  "friedrichstr. 127|10117|berlin": {
+    "lat": 52.525571,
+    "lng": 13.387078,
+    "status": "ok",
+    "display_name": "OlamAid, 127, Friedrichstraße, Oranienburger Vorstadt, Mitte, Berlin, 10117, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:43:53"
+  },
+  "tempelhofer damm 226|12099|berlin": {
+    "lat": 52.45559,
+    "lng": 13.383572,
+    "status": "ok",
+    "display_name": "226, Tempelhofer Damm, Tempelhof, Tempelhof-Schöneberg, Berlin, 12099, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:44:05"
+  },
+  "grünstraße 7|12555|berlin": {
+    "lat": 52.444735,
+    "lng": 13.575663,
+    "status": "ok",
+    "display_name": "7, Grünstraße, Altstadt Köpenick, Köllnische Vorstadt, Köpenick, Treptow-Köpenick, Berlin, 12555, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:44:17"
+  },
+  "untergrünewalder str. 5|42103|wuppertal": {
+    "lat": 51.255789,
+    "lng": 7.136464,
+    "status": "ok",
+    "display_name": "5, Untergrünewalder Straße, Luisenviertel, Gemarkung Elberfeld, Elberfeld, Wuppertal, Nordrhein-Westfalen, 42103, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:44:29"
+  },
+  "müllerstr. 130|13349|berlin": {
+    "lat": 52.552068,
+    "lng": 13.348696,
+    "status": "ok",
+    "display_name": "130, Müllerstraße, Englisches Viertel, Wedding, Mitte, Berlin, 13349, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:44:41"
+  },
+  "fontanestr. 23|12049|berlin": {
+    "lat": 52.480065,
+    "lng": 13.421368,
+    "status": "ok",
+    "display_name": "Kiosk & Cafe, 23, Fontanestraße, Schillerkiez, Neukölln, Berlin, 12049, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:44:53"
+  },
+  "tempelhofer damm 227|12099|berlin": {
+    "lat": 52.454878,
+    "lng": 13.384538,
+    "status": "ok",
+    "display_name": "227, Tempelhofer Damm, Tempelhof, Tempelhof-Schöneberg, Berlin, 12099, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:45:05"
+  },
+  "fritz-weineck-str. 10|16277|eberswalde": {
+    "lat": 52.837483,
+    "lng": 13.736104,
+    "status": "ok",
+    "display_name": "10, Fritz-Weineck-Straße, Finow, Eberswalde, Barnim, Brandenburg, 16227, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:45:17"
+  },
+  "turmstr. 82|10551|berlin": {
+    "lat": 52.52639,
+    "lng": 13.33741,
+    "status": "ok",
+    "display_name": "Slice Club, 82, Turmstraße, Alt-Moabit, Arminiuskiez, Moabit, Mitte, Berlin, 10551, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:45:29"
+  },
+  "moritzstr. 12|13597|berlin": {
+    "lat": 52.538667,
+    "lng": 13.200138,
+    "status": "ok",
+    "display_name": "12, Moritzstraße, Kolk, Altstadt, Spandau, Berlin, 13597, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:45:40"
+  },
+  "glienicker str. 67|12557|berlin": {
+    "lat": 52.437401,
+    "lng": 13.563168,
+    "status": "ok",
+    "display_name": "67, Glienicker Straße, Köllnische Vorstadt, Köpenick, Treptow-Köpenick, Berlin, 12557, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:45:52"
+  },
+  "grußdorfstrasse. 15|13507|berlin": {
+    "lat": 52.58859,
+    "lng": 13.286173,
+    "status": "ok",
+    "display_name": "15, Grußdorfstraße, Alt-Tegel, Tegel, Reinickendorf, Berlin, 13507, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:46:04"
+  },
+  "gersdorfstr. 42|12105|berlin": {
+    "lat": 52.446346,
+    "lng": 13.371828,
+    "status": "ok",
+    "display_name": "Roller-Klinik, 42, Gersdorfstraße, Wohnpark Mariendorf, Mariendorf, Tempelhof-Schöneberg, Berlin, 12105, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:46:16"
+  },
+  "bekassinenweg 20|13503|berlin": {
+    "lat": 52.607792,
+    "lng": 13.234957,
+    "status": "ok",
+    "display_name": "20, Bekassinenweg, Heiligensee, Reinickendorf, Berlin, 13503, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:46:27"
+  },
+  "max-beer-str. 35|10119|berlin": {
+    "lat": 52.526644,
+    "lng": 13.408613,
+    "status": "ok",
+    "display_name": "Barber Remz, 35, Max-Beer-Straße, Scheunenviertel, Rosenthaler Vorstadt, Mitte, Berlin, 10119, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:46:39"
+  },
+  "hermannstr.48|12049|berlin": {
+    "lat": 52.47834,
+    "lng": 13.425617,
+    "status": "ok",
+    "display_name": "Schlüsseldienst Absatz-Bar, 48, Hermannstraße, Rollbergsiedlung, Schillerkiez, Neukölln, Berlin, 12049, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:46:51"
+  },
+  "wiesenschlag 4|14129|berlin": {
+    "lat": 52.427254,
+    "lng": 13.217659,
+    "status": "ok",
+    "display_name": "4, Wiesenschlag, Nikolassee, Steglitz-Zehlendorf, Berlin, 14129, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:47:03"
+  },
+  "schönstedtstraße 12|12043|berlin": {
+    "lat": 52.482685,
+    "lng": 13.436728,
+    "status": "ok",
+    "display_name": "12, Schönstedtstraße, Donaukiez, Neukölln, Berlin, 12043, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:47:14"
+  },
+  "wilmersdorferstr. 31|10585|berlin": {
+    "lat": 52.513115,
+    "lng": 13.304753,
+    "status": "ok",
+    "display_name": "31, Wilmersdorfer Straße, Gierkekiez, Alt-Lietzow, Charlottenburg, Charlottenburg-Wilmersdorf, Berlin, 10585, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:47:26"
+  },
+  "u-bhf bayerischer platz u7|10779|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:47:39"
+  },
+  "krummenseer str. 7|12685|berlin": {
+    "lat": 52.542083,
+    "lng": 13.571261,
+    "status": "ok",
+    "display_name": "7, Krummenseer Straße, Wohngebiet Landsberger Tor, Marzahn-Süd, Marzahn, Marzahn-Hellersdorf, Berlin, 12685, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:47:51"
+  },
+  "adolfstr. 20|13347|berlin": {
+    "lat": 52.548038,
+    "lng": 13.366564,
+    "status": "ok",
+    "display_name": "20, Adolfstraße, Maxgärten, Antonkiez, Wedding, Mitte, Berlin, 13347, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:48:03"
+  },
+  "gronigerstr. 7|13347|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:48:16"
+  },
+  "nollendorf platz 7|10777|berlin": {
+    "lat": 52.498849,
+    "lng": 13.353778,
+    "status": "ok",
+    "display_name": "Late Night Shop, 7, Nollendorfplatz, Winterfeldtkiez, Nollendorfkiez, Schöneberg, Tempelhof-Schöneberg, Berlin, 10777, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:48:28"
+  },
+  "tucholskystr. 26|10117|berlin": {
+    "lat": 52.525758,
+    "lng": 13.393436,
+    "status": "ok",
+    "display_name": "26, Tucholskystraße, Spandauer Vorstadt, Mitte, Berlin, 10117, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:48:40"
+  },
+  "oranienburgerstraße 39|10117|berlin": {
+    "lat": 52.525643,
+    "lng": 13.391283,
+    "status": "ok",
+    "display_name": "39, Oranienburger Straße, Oranienburger Vorstadt, Mitte, Berlin, 10117, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:48:51"
+  },
+  "sonnenallee 52|12045|berlin": {
+    "lat": 52.48509,
+    "lng": 13.432573,
+    "status": "ok",
+    "display_name": "52, Sonnenallee, Donaukiez, Neukölln, Berlin, 12045, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:49:03"
+  },
+  "dortusstraße 22|14467|potsdam": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:49:16"
+  },
+  "hauptstraße 72|12159|berlin": {
+    "lat": 52.474967,
+    "lng": 13.339115,
+    "status": "ok",
+    "display_name": "Feinbäckerei Friedenau, 72, Hauptstraße, Friedenauer Höhe, Friedenau, Tempelhof-Schöneberg, Berlin, 12159, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:49:29"
+  },
+  "langhansstraße 148|13086|berlin": {
+    "lat": 52.548789,
+    "lng": 13.449356,
+    "status": "ok",
+    "display_name": "148, Langhansstraße, Munizipalviertel, Weißensee, Pankow, Berlin, 13086, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:49:41"
+  },
+  "alt moabit 87|10559|berlin": {
+    "lat": 52.525184,
+    "lng": 13.343247,
+    "status": "ok",
+    "display_name": "Big Döner, 87, Alt-Moabit, Westfälisches Viertel, Moabit, Mitte, Berlin, 10559, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:49:53"
+  },
+  "dörpfeldstraße 41|12489|berlin": {
+    "lat": 52.43802,
+    "lng": 13.548718,
+    "status": "ok",
+    "display_name": "Beauty Nails &Hair, 40;41, Dörpfeldstraße, Siedlung Genossenschaftsstraße I, Adlershof-Nord, Adlershof, Treptow-Köpenick, Berlin, 12489, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:50:05"
+  },
+  "herzbergstraße 128-139|10365|berlin": {
+    "lat": 52.530073,
+    "lng": 13.488647,
+    "status": "ok",
+    "display_name": "World Exotic Foods, 128-139, Herzbergstraße, Lichtenberg, Berlin, 10365, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:50:16"
+  },
+  "gutschmidtstraße|12359|berlin": {
+    "lat": 52.437327,
+    "lng": 13.442947,
+    "status": "ok",
+    "display_name": "Gutschmidtstraße, Neuland III-IV, Neuland, Britz, Neukölln, Berlin, 12359, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:50:28"
+  },
+  "haverberger straße 76|16845|breddin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:50:41"
+  },
+  "hermannplatz 7|10967|berlin": {
+    "lat": 52.487211,
+    "lng": 13.425357,
+    "status": "ok",
+    "display_name": "Sino's Shisha World, 7, Hermannplatz, Reuterkiez, Neukölln, Berlin, 10967, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:50:53"
+  },
+  "rathausstraße 17|10178|berlin": {
+    "lat": 52.51804,
+    "lng": 13.406914,
+    "status": "ok",
+    "display_name": "17, Rathausstraße, Nikolaiviertel, Spandauer Vorstadt, Mitte, Berlin, 10178, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:51:05"
+  },
+  "waltersdorfer chaussee 3|12355|berlin": {
+    "lat": 52.412596,
+    "lng": 13.502432,
+    "status": "ok",
+    "display_name": "Waltersdorfer Chaussee, Landhaussiedlung, Rudow, Neukölln, Berlin, 12355, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:51:17"
+  },
+  "steifensandstr.4|14057|berlin": {
+    "lat": 52.508405,
+    "lng": 13.29483,
+    "status": "ok",
+    "display_name": "Steifensandstraße, Witzleben, Charlottenburg, Charlottenburg-Wilmersdorf, Berlin, 14057, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:51:28"
+  },
+  "schloßstr. 34|12163|berlin": {
+    "lat": 52.45781,
+    "lng": 13.320263,
+    "status": "ok",
+    "display_name": "Das Schloss, 34, Schloßstraße, Steglitz, Steglitz-Zehlendorf, Berlin, 12163, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:51:40"
+  },
+  "erkstr. 5|12043|berlin": {
+    "lat": 52.48102,
+    "lng": 13.436999,
+    "status": "ok",
+    "display_name": "H&O Friseur, 5, Erkstraße, Rollbergsiedlung, Donaukiez, Neukölln, Berlin, 12043, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:51:52"
+  },
+  "sandower haupstr. 10|03042|cottbus": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:54:21"
+  },
+  "puschkinallee 14a|12435|berlin": {
+    "lat": 52.494627,
+    "lng": 13.453205,
+    "status": "ok",
+    "display_name": "Puschkinallee, Kungerkiez, Alt-Treptow, Treptow-Köpenick, Berlin, 12435, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:54:33"
+  },
+  "gartenfelder straße 103|13599|berlin": {
+    "lat": 52.542586,
+    "lng": 13.239166,
+    "status": "ok",
+    "display_name": "103, Gartenfelder Straße, Reichsforschungssiedlung Haselhorst, Haselhorst, Spandau, Berlin, 13599, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:54:45"
+  },
+  "brückenstr. 10|16562|bergfelder": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:54:57"
+  },
+  "kantstr. 58|10627|berlin": {
+    "lat": 52.506968,
+    "lng": 13.305539,
+    "status": "ok",
+    "display_name": "Kantstraße 58 10627 Berlin",
+    "source": "photon",
+    "updated_at": "2026-12-08T13:55:08"
+  },
+  "bayreutherstr. 44|10787|berlin": {
+    "lat": 52.503693,
+    "lng": 13.344624,
+    "status": "ok",
+    "display_name": "Sorat Hotel Berlin, 44, Bayreuther Straße, Nollendorfkiez, Schöneberg, Tempelhof-Schöneberg, Berlin, 10787, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:55:20"
+  },
+  "blücherstr. 14|10961|berlin": {
+    "lat": 52.494996,
+    "lng": 13.396873,
+    "status": "ok",
+    "display_name": "14, Blücherstraße, Tempelhofer Vorstadt, Kreuzberg, Friedrichshain-Kreuzberg, Berlin, 10961, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:55:32"
+  },
+  "gotzkowsky str. 1|10555|berlin": {
+    "lat": 52.526977,
+    "lng": 13.330279,
+    "status": "ok",
+    "display_name": "1, Gotzkowskystraße, Beusselkiez, Moabit, Mitte, Berlin, 10555, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:55:43"
+  },
+  "braunschweigerstr. 78|12059|berlin": {
+    "lat": 52.470637,
+    "lng": 13.442784,
+    "status": "ok",
+    "display_name": "78, Braunschweiger Straße, Richardkiez, Körnerkiez, Neukölln, Berlin, 12055, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:55:56"
+  },
+  "berlinerstr. 20|15746|berlin": {
+    "lat": 52.486974,
+    "lng": 13.327236,
+    "status": "ok",
+    "display_name": "20, Berliner Straße, Wilhelmsaue, Güntzelkiez, Wilmersdorf, Charlottenburg-Wilmersdorf, Berlin, 10715, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:56:08"
+  },
+  "kaiser-frierich-str.54|10627|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:56:21"
+  },
+  "wranglerstr. 52|10997|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:56:34"
+  },
+  "weinbergsweg 23|10119|berlin": {
+    "lat": 52.530837,
+    "lng": 13.401934,
+    "status": "ok",
+    "display_name": "flat white, 23, Weinbergsweg, Rosenthaler Vorstadt, Mitte, Berlin, 10119, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:56:46"
+  },
+  "elbeallee 43|33689|bielefeld": {
+    "lat": 51.946784,
+    "lng": 8.586658,
+    "status": "ok",
+    "display_name": "43, Elbeallee, Sennestadt, Bielefeld, Nordrhein-Westfalen, 33689, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:56:58"
+  },
+  "elbeallee 41|33689|bielefeld": {
+    "lat": 51.946749,
+    "lng": 8.586564,
+    "status": "ok",
+    "display_name": "41, Elbeallee, Sennestadt, Bielefeld, Nordrhein-Westfalen, 33689, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:57:09"
+  },
+  "hauptstrasse 25|16567|mühlenbeck": {
+    "lat": 52.665493,
+    "lng": 13.378523,
+    "status": "ok",
+    "display_name": "25, Hauptstraße, Woltersdorf, Mühlenbeck, Mühlenbecker Land, Oberhavel, Brandenburg, 16567, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:57:21"
+  },
+  "lipschitzallee 69|12353|berlin": {
+    "lat": 52.423879,
+    "lng": 13.4633,
+    "status": "ok",
+    "display_name": "69, Lipschitzallee, Gropiusstadt, Neukölln, Berlin, 12353, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:57:33"
+  },
+  "brückenstr.31|12439|niederschöneweide": {
+    "lat": 52.456742,
+    "lng": 13.510073,
+    "status": "ok",
+    "display_name": "Mundis.Döner, 31, Brückenstraße, Niederschöneweide, Treptow-Köpenick, Berlin, 12439, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:57:45"
+  },
+  "neuendorferstr. 74|13585|berlin": {
+    "lat": 52.54844,
+    "lng": 13.209883,
+    "status": "ok",
+    "display_name": "74, Neuendorfer Straße, Quartier Parkstraße, Wasserstadt Spandau, Hakenfelde, Spandau, Berlin, 13585, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:57:57"
+  },
+  "neuköllner str. 278|12357|berlin": {
+    "lat": 52.424178,
+    "lng": 13.484863,
+    "status": "ok",
+    "display_name": "278, Neuköllner Straße, Blumenviertel, Rudow, Neukölln, Berlin, 12357, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:58:09"
+  },
+  "buckower damm 231|12349|berlin": {
+    "lat": 52.42307,
+    "lng": 13.437374,
+    "status": "ok",
+    "display_name": "231, Buckower Damm, Alt-Buckow, Buckow 1, Buckow, Neukölln, Berlin, 12349, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:58:20"
+  },
+  "am juliusturm 104|13597|berlin": {
+    "lat": 52.539686,
+    "lng": 13.206002,
+    "status": "ok",
+    "display_name": "104, Am Juliusturm, Kolk, Altstadt, Spandau, Berlin, 13597, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:58:32"
+  },
+  "berliner str. 20|16792|zehdenick": {
+    "lat": 52.980179,
+    "lng": 13.332987,
+    "status": "ok",
+    "display_name": "20, Berliner Straße, Kamp, Zehdenick, Oberhavel, Brandenburg, 16792, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:58:44"
+  },
+  "j.s. bach-str. 47|16866|kyritz": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T13:58:58"
+  },
+  "grellstr. 38|10409|berlin": {
+    "lat": 52.541349,
+    "lng": 13.438118,
+    "status": "ok",
+    "display_name": "Barbershop Gent, 38, Grellstraße, Grüne Stadt, Prenzlauer Berg, Pankow, Berlin, 10409, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:59:10"
+  },
+  "waldemarstr. 56|13156|berlin": {
+    "lat": 52.591175,
+    "lng": 13.406968,
+    "status": "ok",
+    "display_name": "56, Waldemarstraße, Niederschönhausen, Pankow, Berlin, 13156, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:59:22"
+  },
+  "landsberger allee 277|13055|berlin": {
+    "lat": 52.535253,
+    "lng": 13.496403,
+    "status": "ok",
+    "display_name": "Allee-Center Berlin, 277, Landsberger Allee, Flusspferdhofsiedlung, Märkisches Viertel, Alt-Hohenschönhausen, Lichtenberg, Berlin, 13055, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:59:34"
+  },
+  "rheinstraße 66|12159|berlin": {
+    "lat": 52.471693,
+    "lng": 13.335844,
+    "status": "ok",
+    "display_name": "66, Rheinstraße, Wagnerviertel, Friedenau, Tempelhof-Schöneberg, Berlin, 12159, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:59:45"
+  },
+  "landsberger allee 68c|10249|berlin": {
+    "lat": 52.525796,
+    "lng": 13.446858,
+    "status": "ok",
+    "display_name": "68C, Landsberger Allee, Richard-Sorge-Viertel, Friedrichshain, Friedrichshain-Kreuzberg, Berlin, 10249, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T13:59:57"
+  },
+  "u-bhf. vinetastraße|13189|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T14:00:11"
+  },
+  "kleine rurstraße 6|52428|jülich": {
+    "lat": 50.921617,
+    "lng": 6.356946,
+    "status": "ok",
+    "display_name": "J&A Nails, 6, Kleine Rurstraße, Neubourheim, Jülich, Kreis Düren, Nordrhein-Westfalen, 52428, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:00:23"
+  },
+  "sterndamm 37|12487|berlin": {
+    "lat": 52.450034,
+    "lng": 13.508148,
+    "status": "ok",
+    "display_name": "37, Sterndamm, Kolonialbeamtensiedlung, Johannisthal, Treptow-Köpenick, Berlin, 12487, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:00:35"
+  },
+  "joachim-friedrich-straße 1|10711|berlin": {
+    "lat": 52.493336,
+    "lng": 13.295936,
+    "status": "ok",
+    "display_name": "1, Joachim-Friedrich-Straße, Halensee, Charlottenburg-Wilmersdorf, Berlin, 10711, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:00:47"
+  },
+  "massower straße 5|10315|berlin": {
+    "lat": 52.507591,
+    "lng": 13.51298,
+    "status": "ok",
+    "display_name": "5, Massower Straße, Alt-Friedrichsfelde, Friedrichsfelde, Lichtenberg, Berlin, 10315, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:00:58"
+  },
+  "cecilienstraße 145a|12683|berlin": {
+    "lat": 52.529447,
+    "lng": 13.560893,
+    "status": "ok",
+    "display_name": "Cecilienstraße, Biesdorf-Nord, Biesdorf, Marzahn-Hellersdorf, Berlin, 12683, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:01:10"
+  },
+  "paul-schneider-str.7-9|12247|berlin": {
+    "lat": 52.435244,
+    "lng": 13.347815,
+    "status": "ok",
+    "display_name": "Paul-Schneider-Straße, Alt-Lankwitz, Weinviertel, Lankwitz, Steglitz-Zehlendorf, Berlin, 12247, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:01:22"
+  },
+  "wollankstraße 104|13187|berlin": {
+    "lat": 52.564991,
+    "lng": 13.394701,
+    "status": "ok",
+    "display_name": "104, Wollankstraße, Florakiez, Pankow, Berlin, 13187, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:01:34"
+  },
+  "lenzener chaussee 21|19322|wittenberge": {
+    "lat": 53.001527,
+    "lng": 11.719747,
+    "status": "ok",
+    "display_name": "toom Baumarkt, 21, Lenzener Chaussee, WEZ, Wittenberge, Prignitz, Brandenburg, 19322, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:01:46"
+  },
+  "saarlandstr. 153|55411|bingen-büdesheim": {
+    "lat": 49.94817,
+    "lng": 7.912646,
+    "status": "ok",
+    "display_name": "Haar Studio Helga, 153, Saarlandstraße, Büdesheim, Bingen am Rhein, Landkreis Mainz-Bingen, Rheinland-Pfalz, 55411, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:01:58"
+  },
+  "am springsee 1|15859|storkow": {
+    "lat": 52.172491,
+    "lng": 13.995641,
+    "status": "ok",
+    "display_name": "Naturcampingplatz am Springsee, 1, Am Springsee, Möllendorf, Limsdorf, Storkow (Mark), Oder-Spree, Brandenburg, 15859, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:02:10"
+  },
+  "hultschiner damm 84a|12623|berlin": {
+    "lat": 52.482591,
+    "lng": 13.602111,
+    "status": "ok",
+    "display_name": "Deutsche Post, 84a, Hultschiner Damm, Mahlsdorf Süd, Mahlsdorf, Marzahn-Hellersdorf, Berlin, 12623, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:02:22"
+  },
+  "erich-kurz-str.13|10319|berlin": {
+    "lat": 52.497054,
+    "lng": 13.519282,
+    "status": "ok",
+    "display_name": "13, Erich-Kurz-Straße, Sewanviertel, Friedrichsfelde, Lichtenberg, Berlin, 10319, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:02:33"
+  },
+  "immanuelkirschstr.33|10405|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T14:02:46"
+  },
+  "rosa-luxemburg-70|06917|jessen": {
+    "lat": 51.794311,
+    "lng": 12.969261,
+    "status": "ok",
+    "display_name": "Lidl, 70, Rosa-Luxemburg-Straße, Jessen (Elster), Wittenberg, Sachsen-Anhalt, 06917, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:02:58"
+  },
+  "schönhauser allee 107|10439|berlin": {
+    "lat": 52.551905,
+    "lng": 13.413783,
+    "status": "ok",
+    "display_name": "107, Schönhauser Allee, Nordisches Viertel, Prenzlauer Berg, Pankow, Berlin, 10439, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:03:11"
+  },
+  "schönwalderstr. 91|13585|berlin": {
+    "lat": 52.54754,
+    "lng": 13.201115,
+    "status": "ok",
+    "display_name": "91, Schönwalder Straße, Neustadt, Spandau, Berlin, 13585, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:03:22"
+  },
+  "berliner str.27|16761|henningsdorf": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T14:03:36"
+  },
+  "panierstraße 58|12047|berlin": {
+    "lat": null,
+    "lng": null,
+    "status": "not_found",
+    "updated_at": "2026-12-08T14:03:49"
+  },
+  "kaiser-friedrich-str. 62|10627|berlin": {
+    "lat": 52.508292,
+    "lng": 13.302324,
+    "status": "ok",
+    "display_name": "62, Kaiser-Friedrich-Straße, Witzleben, Charlottenburg, Charlottenburg-Wilmersdorf, Berlin, 10627, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:04:00"
+  },
+  "jenaer str. 15|10717|berlin": {
+    "lat": 52.488327,
+    "lng": 13.335278,
+    "status": "ok",
+    "display_name": "15, Jenaer Straße, Güntzelkiez, Wilmersdorf, Charlottenburg-Wilmersdorf, Berlin, 10717, Deutschland",
+    "source": "nominatim",
+    "updated_at": "2026-12-08T14:04:12"
+  }
+}

@@ -1467,6 +1467,13 @@
     <link rel="stylesheet" href="/ticket_rapor.css">
     <link rel="stylesheet" href="/kasahaberleri.css">
     <script src="/kasahaberleri.js" defer></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="/harita.css?v=1.1">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
+    <script src="/harita.js?v=1.1" defer></script>
 </head>
 
 <body>
@@ -1496,6 +1503,7 @@
                         <optgroup label="MÜŞTERİ &amp; FİNANS">
                             <option value="rental">📌 Takiptekiler</option>
                             <option value="custom">👥 Müşteriler</option>
+                            <option value="harita">🗺️ Müşteri Haritası</option>
                             <option value="aylik">🧾 Aylık Fatura</option>
                             <option value="faturasizlar">📝 AF / FS</option>
                         </optgroup>
@@ -1536,6 +1544,11 @@
                             <div id="tabCustom" class="tab-item module-menu-item" data-tab="custom" onclick="selectModule('custom')">
                                 <span class="item-icon">👥</span>
                                 <span class="item-name">Müşteriler</span>
+                                <span class="item-check">✓</span>
+                            </div>
+                            <div id="tabHarita" class="tab-item module-menu-item" data-tab="harita" onclick="selectModule('harita')">
+                                <span class="item-icon">🗺️</span>
+                                <span class="item-name">Müşteri Haritası</span>
                                 <span class="item-check">✓</span>
                             </div>
                             <div id="tabAylik" class="tab-item module-menu-item" data-tab="aylik" onclick="selectModule('aylik')">
@@ -2449,6 +2462,135 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
         <div id="kasahaberleriContainer" style="display:flex; flex-direction:column; flex:1; min-height:0; overflow:hidden;"></div>
     </div>
     
+    <!-- ===== MÜŞTERİ HARİTASI & ROTA PANELİ ===== -->
+    <div id="haritaPaneli" class="panel harita-panel" style="display:none;">
+        <!-- Filtre & Aşamalı Konum Tarama Çubuğu -->
+        <div class="harita-toolbar">
+            <div class="harita-filter-group">
+                <label for="haritaFilterSearch">Ara</label>
+                <input type="text" id="haritaFilterSearch" class="harita-input" placeholder="Firma, No, Adres, PLZ..." oninput="haritaApplyFilters(true)">
+            </div>
+            <div class="harita-filter-group">
+                <label for="haritaFilterKategorie">KundenKategorie</label>
+                <select id="haritaFilterKategorie" class="harita-select" onchange="haritaApplyFilters(true)">
+                    <option value="">Tümü (Kategorie)</option>
+                </select>
+            </div>
+            <div class="harita-filter-group">
+                <label for="haritaFilterGruppe">KundenGruppe</label>
+                <select id="haritaFilterGruppe" class="harita-select" onchange="haritaApplyFilters(true)">
+                    <option value="">Tümü (Gruppe)</option>
+                </select>
+            </div>
+            <div class="harita-filter-group">
+                <label for="haritaFilterGeoStatus">Konum</label>
+                <select id="haritaFilterGeoStatus" class="harita-select" onchange="haritaApplyFilters(true)">
+                    <option value="">Tümü</option>
+                    <option value="ok">Haritada Olanlar</option>
+                    <option value="pending">Taranmamış</option>
+                    <option value="not_found">Adres Bulunamadı</option>
+                </select>
+            </div>
+            <button type="button" class="harita-btn" onclick="haritaResetFilters()" title="Filtreleri Temizle">↺ Temizle</button>
+
+            <div class="harita-filter-group" style="border-left:1px solid #3a3a3a; padding-left:10px;">
+                <select id="haritaBatchSize" class="harita-select" style="width:auto;" title="Tek seferde taranacak adres sayısı">
+                    <option value="25">25 Adres</option>
+                    <option value="50" selected>50 Adres</option>
+                    <option value="100">100 Adres</option>
+                    <option value="200">200 Adres</option>
+                </select>
+                <button type="button" id="haritaBtnScan" class="harita-btn primary" onclick="haritaStartBatchScan(false)" title="Filtrelenen listedeki taranmamış adresleri koordinata çevirir">
+                    📍 Konum Tara
+                </button>
+                <button type="button" id="haritaBtnStop" class="harita-btn danger" style="display:none;" onclick="haritaStopBatchScan()">
+                    ⏹ Durdur
+                </button>
+            </div>
+
+            <button type="button" id="haritaBtnRouteMode" class="harita-btn" onclick="haritaToggleRouteMode()">
+                🛣️ Rota Oluştur
+            </button>
+
+            <div id="haritaStatsBadge" class="harita-stats-badge">
+                <span>Liste: <strong>0</strong></span>
+            </div>
+        </div>
+
+        <!-- Canlı Tarama İlerleme Çubuğu -->
+        <div id="haritaGeoBar" class="harita-geo-bar">
+            <div class="harita-geo-progress-track">
+                <div id="haritaGeoFill" class="harita-geo-progress-fill"></div>
+            </div>
+            <span id="haritaGeoText">Hazır</span>
+        </div>
+
+        <!-- Ortadan Bölünmüş Alan: Üst Müşteri Listesi / Alt Harita + Rota -->
+        <div id="haritaSplit" class="harita-split">
+            <div id="haritaTopPane" class="harita-top-pane">
+                <div class="harita-table-wrap">
+                    <table class="harita-table">
+                        <thead>
+                            <tr>
+                                <th style="width:56px; text-align:center;">Rota</th>
+                                <th style="width:95px;">KundenNr</th>
+                                <th>Firma</th>
+                                <th>InhabeName</th>
+                                <th>KundenKategorie</th>
+                                <th>Adres</th>
+                                <th style="width:110px;">Harita</th>
+                            </tr>
+                        </thead>
+                        <tbody id="haritaTableBody">
+                            <tr><td colspan="7" style="text-align:center; padding:24px; color:#888;">Yükleniyor...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="haritaResizer" class="harita-resizer" title="Yukarı / Aşağı sürükleyerek yüksekliği ayarlayın"></div>
+
+            <div class="harita-bottom-pane">
+                <div class="harita-map-wrapper">
+                    <div id="haritaMap"></div>
+                    <div id="haritaRouteModeHint" class="harita-map-overlay-hint">
+                        🟠 Rota Modu Açık — Haritadaki müşterilere sırayla tıklayın
+                    </div>
+                </div>
+
+                <!-- Sağ Rota Özeti & Paylaşım Paneli -->
+                <div class="harita-route-pane">
+                    <div class="harita-route-header">
+                        <h3>🛣️ Rota <span id="haritaRouteCount" style="color:#ffb74d;">(0)</span></h3>
+                        <div style="display:flex; gap:4px;">
+                            <button type="button" id="haritaBtnOptimize" class="harita-btn" style="padding:3px 7px; font-size:0.72rem;" onclick="haritaOptimizeRouteOrder()" disabled title="Kassen Keskin'den başlayarak en yakından uzağa sırala">✨ Sırala</button>
+                            <button type="button" class="harita-btn" style="padding:3px 7px; font-size:0.72rem;" onclick="haritaClearRoute()" title="Rotayı Temizle">🗑</button>
+                        </div>
+                    </div>
+                    <div class="harita-route-origin">
+                        <span>🏠</span>
+                        <span><strong>Başlangıç:</strong> Kassen Keskin (Stülpnagelstr. 3, 14059)</span>
+                    </div>
+                    <div id="haritaRouteList" class="harita-route-list">
+                        <div class="harita-route-empty">Henüz durak seçilmedi.</div>
+                    </div>
+                    <div class="harita-route-footer">
+                        <div id="haritaRouteWarn" class="harita-route-warn">
+                            ⚠️ Google Maps mobil uygulaması en fazla 10 durağı (1 bitiş + 9 ara durak) sorunsuz açar.
+                        </div>
+                        <div class="harita-route-footer-row">
+                            <button type="button" id="haritaBtnOpenGmaps" class="harita-btn gmaps" onclick="haritaOpenGoogleMaps()" disabled>🗺️ Google Maps</button>
+                            <button type="button" id="haritaBtnCopyLink" class="harita-btn" onclick="haritaCopyRouteLink()" disabled>📋 Link Kopyala</button>
+                        </div>
+                        <div class="harita-route-footer-row">
+                            <button type="button" id="haritaBtnWhatsapp" class="harita-btn whatsapp" onclick="haritaShareWhatsApp()" disabled>💬 WhatsApp'tan Gönder</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     </div><!-- /dashboard-container -->
 
     <!-- Hidden Print Area -->
@@ -2650,6 +2792,9 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             } else if (currentTab === 'faturasizlar') {
                 const url = faturasizSubMode === 'acikfatura' ? '/api/acik-faturalar' : '/api/faturasiz-siparisler';
                 await fetchData('faturasizlar', url);
+            } else if (currentTab === 'harita') {
+                if (typeof initHaritaTab === 'function') await initHaritaTab(true);
+                return;
             } else if (currentTab === 'elster') {
                 await refreshElsterData();
             } else if (currentTab === 'kasahaberleri') {
@@ -2759,6 +2904,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
         const moduleMeta = {
             'rental':   { icon: '📌', label: 'Takiptekiler' },
             'custom':   { icon: '👥', label: 'Müşteriler' },
+            'harita':   { icon: '🗺️', label: 'Müşteri Haritası' },
             'aylik':    { icon: '🧾', label: 'Aylık Fatura' },
             'faturasizlar': { icon: '📝', label: 'AF / FS' },
             'satis':    { icon: '🛒', label: 'Satış' },
@@ -2778,7 +2924,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             'kasahaberleri': { icon: '📰', label: 'Kasa Haberleri & Mevzuat' }
         };
 
-        const moduleOrder = ['rental', 'custom', 'aylik', 'faturasizlar', 'satis', 'teslimat', 'formhub', 'katalog', 'tickets', 'ticketrapor', 'rma', 'elster', 'pos', 'lacash', 'lotus', 'korgo', 'tse', 'lisans', 'kasahaberleri'];
+        const moduleOrder = ['rental', 'custom', 'harita', 'aylik', 'faturasizlar', 'satis', 'teslimat', 'formhub', 'katalog', 'tickets', 'ticketrapor', 'rma', 'elster', 'pos', 'lacash', 'lotus', 'korgo', 'tse', 'lisans', 'kasahaberleri'];
 
         function updateModuleComboboxUI(tab) {
             const meta = moduleMeta[tab] || { icon: '📋', label: tab };
@@ -2923,6 +3069,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             // Tab buttons
             document.getElementById('tabRental')?.classList.toggle('active', tab === 'rental');
             document.getElementById('tabCustom')?.classList.toggle('active', tab === 'custom');
+            document.getElementById('tabHarita')?.classList.toggle('active', tab === 'harita');
             document.getElementById('tabSatis')?.classList.toggle('active',  tab === 'satis');
             document.getElementById('tabTeslimat')?.classList.toggle('active', tab === 'teslimat');
             document.getElementById('tabAylik')?.classList.toggle('active',  tab === 'aylik');
@@ -2961,6 +3108,8 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
 
             if (lotusPaneli) lotusPaneli.style.display = 'none';
             if (korgoPaneli) korgoPaneli.style.display = 'none';
+            const haritaPaneli = document.getElementById('haritaPaneli');
+            if (haritaPaneli) haritaPaneli.style.display = 'none';
             const kasahaberleriPaneli = document.getElementById('kasahaberleriPaneli');
             if (ticketraporPaneli) ticketraporPaneli.style.display = 'none';
             if (kasahaberleriPaneli) kasahaberleriPaneli.style.display = 'none';
@@ -3199,6 +3348,23 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 if(lacashPaneli) lacashPaneli.style.display = 'none';
                 if(lotusPaneli) lotusPaneli.style.display = 'none';
                 if (typeof loadTseCustomers === 'function') loadTseCustomers();
+            } else if (tab === 'harita') {
+                filterPanel.style.display = 'none';
+                listPanel.style.display   = 'none';
+                satisPaneli.style.display = 'none';
+                if(tsePaneli) tsePaneli.style.display = 'none';
+                teslimatPaneli.style.display = 'none';
+                formHubPaneli.style.display = 'none';
+                lisansPaneli.style.display = 'none';
+                ticketsPaneli.style.display = 'none';
+                elsterPaneli.style.display = 'none';
+                rmaPaneli.style.display = 'none';
+                katalogPaneli.style.display = 'none';
+                if(posPaneli) posPaneli.style.display = 'none';
+                if(lacashPaneli) lacashPaneli.style.display = 'none';
+                if(lotusPaneli) lotusPaneli.style.display = 'none';
+                if(haritaPaneli) haritaPaneli.style.display = 'flex';
+                if (typeof initHaritaTab === 'function') initHaritaTab();
             } else if (tab === 'kasahaberleri') {
                 filterPanel.style.display = 'none';
                 listPanel.style.display   = 'none';

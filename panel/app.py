@@ -3202,5 +3202,331 @@ def api_wiki_create_page():
     })
 
 
+# ==============================================================================
+# CUSTOMER GEOCODING CACHE & INCREMENTAL BATCH SCANNER (Müşteri Haritası)
+# ==============================================================================
+GEOCODE_CACHE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'geocode_cache.json')
+_geocode_lock = threading.Lock()
+_geocode_cache_mem = None
+_geocode_job = {
+    "running": False,
+    "stop_requested": False,
+    "total": 0,
+    "processed": 0,
+    "found": 0,
+    "not_found": 0,
+    "errors": 0,
+    "current_label": "",
+    "started_at": None,
+    "finished_at": None,
+}
+
+
+def _load_geocode_cache():
+    global _geocode_cache_mem
+    with _geocode_lock:
+        if _geocode_cache_mem is not None:
+            return _geocode_cache_mem
+        if os.path.exists(GEOCODE_CACHE_FILE):
+            try:
+                with open(GEOCODE_CACHE_FILE, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                    if isinstance(data, dict):
+                        _geocode_cache_mem = data
+                        return _geocode_cache_mem
+            except Exception as e:
+                print(f"Geocode cache load error: {e}")
+        _geocode_cache_mem = {}
+        return _geocode_cache_mem
+
+
+def _save_geocode_cache():
+    with _geocode_lock:
+        if _geocode_cache_mem is None:
+            return
+        tmp_path = GEOCODE_CACHE_FILE + '.tmp'
+        try:
+            with open(tmp_path, 'w', encoding='utf-8') as f:
+                json.dump(_geocode_cache_mem, f, ensure_ascii=False, indent=2)
+            os.replace(tmp_path, GEOCODE_CACHE_FILE)
+        except Exception as e:
+            print(f"Geocode cache save error: {e}")
+
+
+def _clean_street_for_geocode(strasse):
+    s = str(strasse or '').strip()
+    if not s:
+        return ''
+    # Remove common extra annotations like "c/o ...", "(...)", "EG", "OG", "HH"
+    s = re.sub(r'\(.*?\)', '', s)
+    s = re.sub(r'\bc/o\b.*', '', s, flags=re.IGNORECASE)
+    s = re.sub(r'\s+', ' ', s).strip(' ,;-')
+    return s
+
+
+def _http_get_json(url, timeout=10):
+    req = _urllib_req.Request(
+        url,
+        headers={
+            'User-Agent': 'KassenKeskinDashboard/1.0 (Berlin Customer Map)',
+            'Accept': 'application/json',
+        }
+    )
+    with _urllib_req.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode('utf-8', errors='replace')
+        return json.loads(raw)
+
+
+def _geocode_via_photon(query_str):
+    q = _urllib_parse.quote(query_str)
+    # Bias towards Berlin (52.52, 13.405)
+    url = f"https://photon.komoot.io/api/?q={q}&limit=3&lang=de&lat=52.5200&lon=13.4050"
+    data = _http_get_json(url, timeout=10)
+    features = (data or {}).get('features') or []
+    for feat in features:
+        props = feat.get('properties') or {}
+        coords = (feat.get('geometry') or {}).get('coordinates') or []
+        if len(coords) < 2:
+            continue
+        country = str(props.get('countrycode') or props.get('country') or '').upper()
+        if country and country not in ('DE', 'GERMANY', 'DEUTSCHLAND'):
+            continue
+        lng, lat = float(coords[0]), float(coords[1])
+        # Sanity bounds for Germany
+        if 47.0 <= lat <= 55.5 and 5.5 <= lng <= 15.5:
+            parts = [
+                props.get('street') or props.get('name') or '',
+                props.get('housenumber') or '',
+                props.get('postcode') or '',
+                props.get('city') or ''
+            ]
+            display = ' '.join(p for p in parts if p).strip()
+            return {"lat": round(lat, 6), "lng": round(lng, 6), "display_name": display, "source": "photon"}
+    return None
+
+
+def _geocode_via_nominatim(strasse, plz, ort):
+    params = {
+        'format': 'json',
+        'limit': '1',
+        'countrycodes': 'de',
+    }
+    if strasse and (plz or ort):
+        params['street'] = strasse
+        if plz:
+            params['postalcode'] = plz
+        if ort:
+            params['city'] = ort
+    else:
+        q_parts = [p for p in [strasse, plz, ort, 'Deutschland'] if p]
+        params['q'] = ', '.join(q_parts)
+
+    url = "https://nominatim.openstreetmap.org/search?" + _urllib_parse.urlencode(params)
+    data = _http_get_json(url, timeout=10)
+    if isinstance(data, list) and len(data) > 0:
+        item = data[0]
+        lat = float(item['lat'])
+        lng = float(item['lon'])
+        if 47.0 <= lat <= 55.5 and 5.5 <= lng <= 15.5:
+            return {
+                "lat": round(lat, 6),
+                "lng": round(lng, 6),
+                "display_name": item.get('display_name', ''),
+                "source": "nominatim"
+            }
+    return None
+
+
+def _geocode_single_address(strasse, plz, ort):
+    s_raw = str(strasse or '').strip()
+    s_clean = _clean_street_for_geocode(s_raw)
+    p = str(plz or '').strip()
+    o = str(ort or '').strip()
+
+    if not s_clean and not p:
+        return None
+
+    # 1) Try Photon with full address
+    query_parts = [x for x in [s_clean, f"{p} {o}".strip(), "Deutschland"] if x]
+    try:
+        res = _geocode_via_photon(', '.join(query_parts))
+        if res:
+            return res
+    except Exception:
+        pass
+
+    # 2) Fallback to Nominatim structured query
+    time.sleep(1.05)
+    try:
+        res = _geocode_via_nominatim(s_clean, p, o)
+        if res:
+            return res
+    except Exception:
+        pass
+
+    # 3) Fallback to Nominatim free-text query if street had special chars
+    if s_clean and o:
+        time.sleep(1.05)
+        try:
+            res = _geocode_via_nominatim('', '', f"{s_clean}, {o}")
+            if res:
+                return res
+        except Exception:
+            pass
+
+    return None
+
+
+def _run_geocode_batch_worker(items):
+    cache = _load_geocode_cache()
+    try:
+        for idx, item in enumerate(items):
+            if _geocode_job["stop_requested"]:
+                break
+
+            key = item["key"]
+            strasse = item.get("strasse", "")
+            plz = item.get("plz", "")
+            ort = item.get("ort", "")
+            label = item.get("label", key)
+
+            _geocode_job["current_label"] = label
+
+            try:
+                res = _geocode_single_address(strasse, plz, ort)
+                now_iso = datetime.datetime.now().isoformat(timespec='seconds')
+                with _geocode_lock:
+                    if res:
+                        cache[key] = {
+                            "lat": res["lat"],
+                            "lng": res["lng"],
+                            "status": "ok",
+                            "display_name": res.get("display_name", ""),
+                            "source": res.get("source", ""),
+                            "updated_at": now_iso,
+                        }
+                        _geocode_job["found"] += 1
+                    else:
+                        cache[key] = {
+                            "lat": None,
+                            "lng": None,
+                            "status": "not_found",
+                            "updated_at": now_iso,
+                        }
+                        _geocode_job["not_found"] += 1
+            except Exception as e:
+                print(f"Geocode item error ({label}): {e}")
+                _geocode_job["errors"] += 1
+
+            _geocode_job["processed"] = idx + 1
+
+            # Persist every 5 items so progress is never lost
+            if (idx + 1) % 5 == 0:
+                _save_geocode_cache()
+
+            # Polite delay between requests
+            time.sleep(0.45)
+    finally:
+        _save_geocode_cache()
+        _geocode_job["running"] = False
+        _geocode_job["stop_requested"] = False
+        _geocode_job["current_label"] = ""
+        _geocode_job["finished_at"] = datetime.datetime.now().isoformat(timespec='seconds')
+
+
+@app.route('/api/geocode/cache', methods=['GET'])
+def api_geocode_cache():
+    cache = _load_geocode_cache()
+    with _geocode_lock:
+        cache_copy = dict(cache)
+    return jsonify({
+        "cache": cache_copy,
+        "count": len(cache_copy),
+        "job": dict(_geocode_job),
+    })
+
+
+@app.route('/api/geocode/status', methods=['GET'])
+def api_geocode_status():
+    cache = _load_geocode_cache()
+    return jsonify({
+        "job": dict(_geocode_job),
+        "cache_count": len(cache),
+    })
+
+
+@app.route('/api/geocode/stop', methods=['POST'])
+def api_geocode_stop():
+    if _geocode_job["running"]:
+        _geocode_job["stop_requested"] = True
+    return jsonify({"success": True, "job": dict(_geocode_job)})
+
+
+@app.route('/api/geocode/batch', methods=['POST'])
+def api_geocode_batch():
+    if _geocode_job["running"]:
+        return jsonify({"error": "Tarama zaten devam ediyor.", "job": dict(_geocode_job)}), 409
+
+    payload = request.get_json(silent=True) or {}
+    raw_items = payload.get("items") or []
+    limit = int(payload.get("limit") or 50)
+    limit = max(1, min(limit, 300))
+    retry_not_found = bool(payload.get("retry_not_found", False))
+
+    cache = _load_geocode_cache()
+    queue = []
+    seen_keys = set()
+
+    for it in raw_items:
+        key = str(it.get("key") or "").strip()
+        if not key or key in seen_keys:
+            continue
+        existing = cache.get(key)
+        if existing:
+            if existing.get("status") == "ok":
+                continue
+            if existing.get("status") == "not_found" and not retry_not_found:
+                continue
+        seen_keys.add(key)
+        queue.append({
+            "key": key,
+            "strasse": str(it.get("strasse") or "").strip(),
+            "plz": str(it.get("plz") or "").strip(),
+            "ort": str(it.get("ort") or "").strip(),
+            "label": str(it.get("label") or key).strip(),
+        })
+        if len(queue) >= limit:
+            break
+
+    if not queue:
+        return jsonify({
+            "started": False,
+            "message": "Taranacak yeni adres bulunamadı.",
+            "job": dict(_geocode_job),
+        })
+
+    _geocode_job.update({
+        "running": True,
+        "stop_requested": False,
+        "total": len(queue),
+        "processed": 0,
+        "found": 0,
+        "not_found": 0,
+        "errors": 0,
+        "current_label": queue[0]["label"],
+        "started_at": datetime.datetime.now().isoformat(timespec='seconds'),
+        "finished_at": None,
+    })
+
+    t = threading.Thread(target=_run_geocode_batch_worker, args=(queue,), daemon=True)
+    t.start()
+
+    return jsonify({
+        "started": True,
+        "queued": len(queue),
+        "job": dict(_geocode_job),
+    })
+
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', debug=False, port=3000)

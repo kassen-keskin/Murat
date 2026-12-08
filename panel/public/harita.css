@@ -1,0 +1,655 @@
+/* ===== MÜŞTERİ HARİTASI & ROTA MODÜLÜ ===== */
+
+.harita-panel {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    height: calc(100vh - 82px);
+    padding: 10px 14px 12px 14px;
+    gap: 8px;
+    overflow: hidden;
+    background: var(--bg-color, #121212);
+    color: var(--text-color, #e0e0e0);
+}
+
+/* Top Filter & Geocode Bar */
+.harita-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px 12px;
+    background: var(--card-bg, #1e1e1e);
+    border: 1px solid var(--border-color, #333);
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.harita-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.harita-filter-group label {
+    font-size: 0.78rem;
+    color: #aaa;
+    white-space: nowrap;
+}
+
+.harita-input,
+.harita-select {
+    background: #141414;
+    border: 1px solid #3a3a3a;
+    color: #f0f0f0;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 0.82rem;
+    outline: none;
+}
+
+.harita-input:focus,
+.harita-select:focus {
+    border-color: var(--primary-color, #bb86fc);
+}
+
+.harita-input {
+    width: 190px;
+}
+
+.harita-select {
+    max-width: 210px;
+}
+
+.harita-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #2a2a2a;
+    color: #eee;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.harita-btn:hover:not(:disabled) {
+    background: #363636;
+    border-color: #666;
+}
+
+.harita-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.harita-btn.primary {
+    background: #7c4dff;
+    border-color: #9e7bff;
+    color: #fff;
+}
+
+.harita-btn.primary:hover:not(:disabled) {
+    background: #6c3ce8;
+}
+
+.harita-btn.route-active {
+    background: #ff9800;
+    border-color: #ffb74d;
+    color: #111;
+    box-shadow: 0 0 10px rgba(255, 152, 0, 0.45);
+}
+
+.harita-btn.whatsapp {
+    background: #25D366;
+    border-color: #2ee673;
+    color: #0b2615;
+}
+
+.harita-btn.whatsapp:hover:not(:disabled) {
+    background: #1ebe5b;
+}
+
+.harita-btn.gmaps {
+    background: #1a73e8;
+    border-color: #4285f4;
+    color: #fff;
+}
+
+.harita-btn.gmaps:hover:not(:disabled) {
+    background: #155ec0;
+}
+
+.harita-btn.danger {
+    background: #c62828;
+    border-color: #e53935;
+    color: #fff;
+}
+
+.harita-btn.danger:hover:not(:disabled) {
+    background: #a81f1f;
+}
+
+.harita-stats-badge {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: #bbb;
+    white-space: nowrap;
+}
+
+.harita-stats-badge strong {
+    color: var(--primary-color, #bb86fc);
+}
+
+/* Geocode progress bar */
+.harita-geo-bar {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    background: #1a2332;
+    border: 1px solid #2c4364;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.harita-geo-bar.visible {
+    display: flex;
+}
+
+.harita-geo-progress-track {
+    flex: 1;
+    max-width: 260px;
+    height: 8px;
+    background: #0f1722;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.harita-geo-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #42a5f5, #26c6da);
+    transition: width 0.25s ease;
+}
+
+/* Split Container (Top 50% List, Bottom 50% Map + Route) */
+.harita-split {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 0;
+}
+
+.harita-top-pane {
+    flex: 0 0 44%;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg, #1e1e1e);
+    border: 1px solid var(--border-color, #333);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.harita-resizer {
+    height: 8px;
+    cursor: row-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.harita-resizer::after {
+    content: "";
+    width: 48px;
+    height: 3px;
+    border-radius: 2px;
+    background: #444;
+    transition: background 0.15s;
+}
+
+.harita-resizer:hover::after {
+    background: var(--primary-color, #bb86fc);
+}
+
+.harita-table-wrap {
+    flex: 1;
+    overflow: auto;
+    min-height: 0;
+}
+
+.harita-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.harita-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #252525;
+    color: #ccc;
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 1px solid #383838;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.harita-table tbody tr {
+    border-bottom: 1px solid #2a2a2a;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.harita-table tbody tr:hover {
+    background: #2a2a38;
+}
+
+.harita-table tbody tr.in-route {
+    background: rgba(255, 152, 0, 0.14);
+}
+
+.harita-table tbody tr.in-route:hover {
+    background: rgba(255, 152, 0, 0.22);
+}
+
+.harita-table tbody td {
+    padding: 6px 9px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 240px;
+}
+
+.harita-route-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 11px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #333;
+    color: #aaa;
+    border: 1px solid #4a4a4a;
+}
+
+.harita-route-pill.selected {
+    background: #ff9800;
+    color: #111;
+    border-color: #ffb74d;
+}
+
+.harita-geo-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.harita-geo-dot.ok { background: #4caf50; }
+.harita-geo-dot.pending { background: #9e9e9e; }
+.harita-geo-dot.not_found { background: #ef5350; }
+
+/* Bottom Pane: Map + Route Drawer */
+.harita-bottom-pane {
+    flex: 1;
+    min-height: 220px;
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+}
+
+.harita-map-wrapper {
+    flex: 1;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color, #333);
+    background: #1a1a1a;
+    min-width: 0;
+}
+
+#haritaMap {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.harita-map-overlay-hint {
+    position: absolute;
+    top: 10px;
+    left: 52px;
+    z-index: 450;
+    background: rgba(18, 18, 18, 0.88);
+    border: 1px solid #ff9800;
+    color: #ffd180;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    pointer-events: none;
+    display: none;
+}
+
+.harita-map-overlay-hint.visible {
+    display: block;
+}
+
+/* Route Builder Side Panel */
+.harita-route-pane {
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg, #1e1e1e);
+    border: 1px solid var(--border-color, #333);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.harita-route-header {
+    padding: 8px 10px;
+    background: #252525;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.harita-route-header h3 {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.harita-route-origin {
+    padding: 7px 10px;
+    background: rgba(26, 115, 232, 0.14);
+    border-bottom: 1px solid #2e3b4e;
+    font-size: 0.76rem;
+    color: #b3d4fc;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.harita-route-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 0;
+}
+
+.harita-route-empty {
+    color: #888;
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 20px 10px;
+    line-height: 1.45;
+}
+
+.harita-stop-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    background: #262626;
+    border: 1px solid #383838;
+    border-radius: 6px;
+    font-size: 0.78rem;
+}
+
+.harita-stop-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ff9800;
+    color: #111;
+    font-weight: 800;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.harita-stop-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.harita-stop-name {
+    font-weight: 600;
+    color: #f5f5f5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.harita-stop-addr {
+    font-size: 0.71rem;
+    color: #aaa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.harita-stop-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.harita-icon-btn {
+    background: #333;
+    border: 1px solid #444;
+    color: #ddd;
+    border-radius: 4px;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.72rem;
+    padding: 0;
+}
+
+.harita-icon-btn:hover {
+    background: #484848;
+}
+
+.harita-icon-btn.del:hover {
+    background: #c62828;
+    border-color: #ef5350;
+    color: #fff;
+}
+
+.harita-route-footer {
+    padding: 8px 10px;
+    border-top: 1px solid #333;
+    background: #222;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.harita-route-footer-row {
+    display: flex;
+    gap: 6px;
+}
+
+.harita-route-footer-row .harita-btn {
+    flex: 1;
+    justify-content: center;
+}
+
+.harita-route-warn {
+    font-size: 0.72rem;
+    color: #ffb74d;
+    display: none;
+}
+
+.harita-route-warn.visible {
+    display: block;
+}
+
+/* Custom Leaflet Markers */
+.harita-hq-marker {
+    background: #1a73e8;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 30px !important;
+    height: 30px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.harita-route-marker {
+    background: #ff9800;
+    color: #111;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 28px !important;
+    height: 28px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.harita-pin-marker {
+    background: #7c4dff;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 14px !important;
+    height: 14px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Leaflet popup readability */
+.leaflet-popup-content {
+    color: #1e1e1e;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.harita-popup-title {
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 3px;
+    color: #111;
+}
+
+.harita-popup-meta {
+    color: #444;
+    font-size: 0.78rem;
+    margin-bottom: 6px;
+}
+
+.harita-popup-btn {
+    width: 100%;
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: none;
+    background: #ff9800;
+    color: #111;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.harita-popup-btn.remove {
+    background: #e53935;
+    color: #fff;
+}
+
+/* Custom Leaflet Fullscreen Button (Google Maps style) */
+.harita-fs-control {
+    background: #fff;
+    border: 2px solid rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #222;
+    font-size: 18px;
+    line-height: 1;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+    transition: background 0.15s;
+}
+
+.harita-fs-control:hover {
+    background: #f0f0f0;
+}
+
+/* Fullscreen container styles (both native API and CSS fallback) */
+.harita-bottom-pane:fullscreen,
+.harita-bottom-pane:-webkit-full-screen,
+.harita-bottom-pane.harita-is-fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    z-index: 9999 !important;
+    background: #121212;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 0;
+}
+
+.harita-bottom-pane:fullscreen .harita-map-wrapper,
+.harita-bottom-pane:-webkit-full-screen .harita-map-wrapper,
+.harita-bottom-pane.harita-is-fullscreen .harita-map-wrapper {
+    height: 100%;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .harita-bottom-pane {
+        flex-direction: column;
+    }
+    .harita-route-pane {
+        width: 100%;
+        max-height: 210px;
+    }
+}
