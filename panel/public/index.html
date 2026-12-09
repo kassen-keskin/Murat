@@ -1470,10 +1470,10 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-    <link rel="stylesheet" href="/harita.css?v=1.2">
+    <link rel="stylesheet" href="/harita.css?v=1.5">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
-    <script src="/harita.js?v=1.3" defer></script>
+    <script src="/harita.js?v=1.7" defer></script>
 </head>
 
 <body>
@@ -2503,6 +2503,9 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 <button type="button" id="haritaBtnScan" class="harita-btn primary" onclick="haritaStartBatchScan(false)" title="Filtrelenen listedeki taranmamış adresleri koordinata çevirir">
                     📍 Konum Tara
                 </button>
+                <button type="button" id="haritaBtnRetry" class="harita-btn" onclick="haritaStartBatchScan(true)" title="Bulunamayan adresleri geliştirilmiş yazım düzeltmeli tarayıcı ile yeniden dener">
+                    🔄 Bulunamayanları Tara
+                </button>
                 <button type="button" id="haritaBtnStop" class="harita-btn danger" style="display:none;" onclick="haritaStopBatchScan()">
                     ⏹ Durdur
                 </button>
@@ -2569,7 +2572,6 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                         </div>
                     </div>
                     <div class="harita-route-origin">
-                        <span>🏠</span>
                         <span><strong>Başlangıç:</strong> Kassen Keskin (Stülpnagelstr. 3, 14059)</span>
                     </div>
                     <div id="haritaRouteList" class="harita-route-list">
@@ -2593,6 +2595,30 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 <button type="button" id="haritaRouteReopenTab" class="harita-route-reopen-tab" onclick="haritaToggleRoutePane(false)" title="Rota Panelini Aç">
                     ❮ 🛣️ Rota (<span id="haritaRouteTabCount">0</span>)
                 </button>
+            </div>
+        </div>
+
+        <!-- Manuel Konum Düzeltme Modalı -->
+        <div id="haritaManualModal" class="harita-modal-backdrop" onclick="if(event.target===this) haritaCloseManualFix()">
+            <div class="harita-modal">
+                <h3 id="haritaManualTitle">📍 Konum Düzelt</h3>
+                <div class="harita-modal-sub">
+                    <strong>Mevcut Adres:</strong> <span id="haritaManualCurrentAddr"></span>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="harita-btn gmaps" style="flex:1; justify-content:center;" onclick="haritaOpenManualInGoogleMaps()">
+                        🔍 Google Maps'te Aç
+                    </button>
+                </div>
+                <div class="harita-modal-hint">
+                    Google Maps'te noktaya <strong>sağ tıklayıp koordinatı kopyalayın</strong> (örn: <code>52.5105, 13.2834</code>) veya adres çubuğundaki <strong>Google Maps linkini</strong> ya da <strong>düzeltilmiş adresi</strong> aşağıya yapıştırın:
+                </div>
+                <input type="text" id="haritaManualInput" class="harita-input" style="width:100%; box-sizing:border-box; padding:8px 10px;" placeholder="52.5105, 13.2834 veya Google Maps linki veya düzeltilmiş adres..." onkeydown="if(event.key==='Enter') haritaSaveManualFix()">
+                <div id="haritaManualErr" class="harita-modal-err"></div>
+                <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
+                    <button type="button" class="harita-btn" onclick="haritaCloseManualFix()">İptal</button>
+                    <button type="button" id="haritaManualSaveBtn" class="harita-btn primary" onclick="haritaSaveManualFix()">💾 Kaydet ve Haritada Göster</button>
+                </div>
             </div>
         </div>
     </div>

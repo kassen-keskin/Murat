@@ -146,21 +146,55 @@ function haritaInitMap() {
 
     HARITA_STATE.routeLayer = L.layerGroup().addTo(map);
 
-    // Kassen Keskin HQ Marker
+    // Kassen Keskin HQ Marker — only visible when zoomed in closely (zoom >= 13) so it never covers customer clusters
     const hqIcon = L.divIcon({
         className: 'harita-hq-marker',
-        html: '🏠',
+        html: 'KK',
         iconSize: [30, 30],
         iconAnchor: [15, 15]
     });
     HARITA_STATE.hqMarker = L.marker([HARITA_ORIGIN.lat, HARITA_ORIGIN.lng], {
         icon: hqIcon,
-        zIndexOffset: 1000
-    }).addTo(map);
+        zIndexOffset: 0
+    });
     HARITA_STATE.hqMarker.bindPopup(
-        `<div class="harita-popup-title">🏠 ${haritaEscapeHtml(HARITA_ORIGIN.name)} (Başlangıç)</div>` +
+        `<div class="harita-popup-title">${haritaEscapeHtml(HARITA_ORIGIN.name)} (Başlangıç)</div>` +
         `<div class="harita-popup-meta">${haritaEscapeHtml(HARITA_ORIGIN.shortAddress)}</div>`
     );
+
+    const updateHqVisibility = () => {
+        if (!HARITA_STATE.hqMarker || !HARITA_STATE.map) return;
+        const shouldShow = HARITA_STATE.map.getZoom() >= 13;
+        const isShown = HARITA_STATE.map.hasLayer(HARITA_STATE.hqMarker);
+        if (shouldShow && !isShown) {
+            HARITA_STATE.hqMarker.addTo(HARITA_STATE.map);
+        } else if (!shouldShow && isShown) {
+            HARITA_STATE.map.removeLayer(HARITA_STATE.hqMarker);
+        }
+    };
+    map.on('zoomend', updateHqVisibility);
+    updateHqVisibility();
+
+    // Home Control (below Zoom + / - on top-left) — centers map on Kassen Keskin
+    const HomeControl = L.Control.extend({
+        options: { position: 'topleft' },
+        onAdd: function () {
+            const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control harita-home-bar');
+            const btn = L.DomUtil.create('a', 'harita-home-btn', container);
+            btn.href = '#';
+            btn.role = 'button';
+            btn.title = 'Kassen Keskin Konumuna Dön';
+            btn.setAttribute('aria-label', 'Kassen Keskin Konumuna Dön');
+            btn.innerHTML = '🏠';
+            L.DomEvent.disableClickPropagation(container);
+            L.DomEvent.on(btn, 'click', (e) => {
+                L.DomEvent.preventDefault(e);
+                haritaGoHome();
+            });
+            return container;
+        }
+    });
+    map.addControl(new HomeControl());
 
     // Google Maps-style Fullscreen Control (top-right)
     const FullscreenControl = L.Control.extend({
@@ -239,6 +273,11 @@ async function haritaResolveOriginCoords() {
             }
         }
     } catch (_) {}
+}
+
+function haritaGoHome() {
+    if (!HARITA_STATE.map) return;
+    HARITA_STATE.map.setView([HARITA_ORIGIN.lat, HARITA_ORIGIN.lng], 14, { animate: true });
 }
 
 function haritaIsFullscreen() {
@@ -437,7 +476,7 @@ function haritaRenderTable() {
         } else if (geo && geo.status === 'ok') {
             geoBadge = '<span class="harita-geo-dot ok" title="Haritada işaretli"></span>Haritada';
         } else if (geo && geo.status === 'not_found') {
-            geoBadge = '<span class="harita-geo-dot not_found" title="Adres bulunamadı"></span>Bulunamadı';
+            geoBadge = `<button type="button" class="harita-fix-btn" onclick="event.stopPropagation(); haritaOpenManualFix('${haritaEscapeHtml(id)}')" title="Google Maps'ten bulup kaydet">Bulunamadı ✏️</button>`;
         }
 
         html += `
@@ -850,7 +889,7 @@ function haritaShareWhatsApp() {
 
     const lines = [
         '🚗 *Günlük Müşteri Ziyaret Rotası*',
-        `🏠 Başlangıç: ${HARITA_ORIGIN.name} (${HARITA_ORIGIN.shortAddress})`,
+        `Başlangıç: ${HARITA_ORIGIN.name} (${HARITA_ORIGIN.shortAddress})`,
         ''
     ];
 
@@ -882,7 +921,11 @@ async function haritaStartBatchScan(retryNotFound = false) {
         if (!key || seen.has(key)) return;
         const existing = HARITA_STATE.geoCache[key];
         if (existing && existing.status === 'ok') return;
-        if (existing && existing.status === 'not_found' && !retryNotFound) return;
+        if (retryNotFound) {
+            if (!existing || existing.status !== 'not_found') return;
+        } else {
+            if (existing && existing.status === 'not_found') return;
+        }
 
         seen.add(key);
         items.push({
@@ -895,7 +938,9 @@ async function haritaStartBatchScan(retryNotFound = false) {
     });
 
     if (items.length === 0) {
-        alert('Filtrelenen listede taranacak yeni adres yok.');
+        alert(retryNotFound
+            ? 'Filtrelenen listede "Bulunamadı" durumunda adres yok.'
+            : 'Filtrelenen listede taranacak yeni adres yok.');
         return;
     }
 
@@ -1033,4 +1078,99 @@ function haritaBindResizer() {
     });
 
     HARITA_STATE.resizerBound = true;
+}
+
+// ===== MANUAL GEOCODE FIX MODAL (Google Maps'ten Konum Düzelt) =====
+
+let _haritaManualFixRow = null;
+
+function haritaOpenManualFix(id) {
+    const row = haritaFindCustomerById(id);
+    if (!row) return;
+    _haritaManualFixRow = row;
+
+    const modal = document.getElementById('haritaManualModal');
+    const titleEl = document.getElementById('haritaManualTitle');
+    const addrEl = document.getElementById('haritaManualCurrentAddr');
+    const inputEl = document.getElementById('haritaManualInput');
+    const errEl = document.getElementById('haritaManualErr');
+
+    const addr = haritaFormatAddress(row);
+    if (titleEl) titleEl.textContent = `📍 Konum Düzelt — ${row.KundenNr ? row.KundenNr + ' - ' : ''}${row.Firma || ''}`;
+    if (addrEl) addrEl.textContent = addr || 'Adres bilgisi boş';
+    if (inputEl) inputEl.value = '';
+    if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.remove('visible');
+    }
+    if (modal) modal.classList.add('open');
+    setTimeout(() => inputEl && inputEl.focus(), 60);
+}
+
+function haritaCloseManualFix() {
+    const modal = document.getElementById('haritaManualModal');
+    if (modal) modal.classList.remove('open');
+    _haritaManualFixRow = null;
+}
+
+function haritaOpenManualInGoogleMaps() {
+    if (!_haritaManualFixRow) return;
+    const addr = haritaFormatAddress(_haritaManualFixRow);
+    const q = encodeURIComponent(`${addr}, Deutschland`);
+    window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank', 'noopener,noreferrer');
+}
+
+async function haritaSaveManualFix() {
+    if (!_haritaManualFixRow) return;
+    const key = haritaNormalizeGeoKey(_haritaManualFixRow);
+    const inputEl = document.getElementById('haritaManualInput');
+    const errEl = document.getElementById('haritaManualErr');
+    const saveBtn = document.getElementById('haritaManualSaveBtn');
+    const rawVal = (inputEl?.value || '').trim();
+
+    if (!rawVal) {
+        if (errEl) {
+            errEl.textContent = 'Lütfen Google Maps linki, koordinat (örn: 52.5105, 13.2834) veya düzeltilmiş adresi girin.';
+            errEl.classList.add('visible');
+        }
+        return;
+    }
+
+    if (errEl) errEl.classList.remove('visible');
+    if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Kaydediliyor...';
+    }
+
+    try {
+        const resp = await fetch('/api/geocode/manual', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key, input: rawVal })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.success) {
+            if (errEl) {
+                errEl.textContent = data.error || 'Konum kaydedilemedi.';
+                errEl.classList.add('visible');
+            }
+            return;
+        }
+
+        HARITA_STATE.geoCache[key] = data.entry;
+        const fixedRow = _haritaManualFixRow;
+        haritaCloseManualFix();
+        haritaApplyFilters(false);
+        haritaFocusStop(fixedRow, 15);
+    } catch (err) {
+        if (errEl) {
+            errEl.textContent = 'Sunucuya bağlanılamadı.';
+            errEl.classList.add('visible');
+        }
+    } finally {
+        if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = '💾 Kaydet ve Haritada Göster';
+        }
+    }
 }

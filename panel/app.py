@@ -3257,11 +3257,30 @@ def _clean_street_for_geocode(strasse):
     s = str(strasse or '').strip()
     if not s:
         return ''
-    # Remove common extra annotations like "c/o ...", "(...)", "EG", "OG", "HH"
+    # Remove common extra annotations like "c/o ...", "(...)", "ggü", "u-bhf", "u7"
     s = re.sub(r'\(.*?\)', '', s)
     s = re.sub(r'\bc/o\b.*', '', s, flags=re.IGNORECASE)
+    s = re.sub(r'\bggü\.?\b', '', s, flags=re.IGNORECASE)
+    s = re.sub(r'\bu-?bhf\.?\b', '', s, flags=re.IGNORECASE)
+    s = re.sub(r'\bs-?bhf\.?\b', '', s, flags=re.IGNORECASE)
+    s = re.sub(r'\bu\d+\b', '', s, flags=re.IGNORECASE)
+    # Insert missing space between letter/dot and house number (e.g. "allee27" -> "allee 27", "str.54" -> "str. 54")
+    s = re.sub(r'([A-Za-zÄÖÜäöüß\.])(\d+)', r'\1 \2', s)
+    # Expand common German street abbreviations
+    s = re.sub(r'str\.(?=\s|$)', 'straße', s, flags=re.IGNORECASE)
+    s = re.sub(r'\bstr(?=\s+\d)', 'straße', s, flags=re.IGNORECASE)
     s = re.sub(r'\s+', ' ', s).strip(' ,;-')
     return s
+
+
+def _clean_city_for_geocode(ort):
+    o = str(ort or '').strip()
+    if not o:
+        return ''
+    # Remove Ortsteil suffix like "Groß Kreuz OT Jeserig" -> "Groß Kreuz"
+    o = re.sub(r'\bOT\b.*', '', o, flags=re.IGNORECASE)
+    o = re.sub(r'\s+', ' ', o).strip(' ,;-')
+    return o
 
 
 def _http_get_json(url, timeout=10):
@@ -3337,16 +3356,51 @@ def _geocode_via_nominatim(strasse, plz, ort):
     return None
 
 
+def _geocode_via_arcgis(query_str):
+    # Free ArcGIS World Geocoder with strong fuzzy typo tolerance for German addresses
+    params = {
+        'SingleLine': query_str,
+        'countryCode': 'DEU',
+        'f': 'json',
+        'maxLocations': '1',
+        'outFields': 'Match_addr,Addr_type,Postal',
+    }
+    url = "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?" + _urllib_parse.urlencode(params)
+    data = _http_get_json(url, timeout=10)
+    cands = (data or {}).get('candidates') or []
+    if not cands:
+        return None
+    best = cands[0]
+    score = float(best.get('score') or 0)
+    attrs = best.get('attributes') or {}
+    addr_type = str(attrs.get('Addr_type') or '')
+    # Reject very vague city/postal-only fallback matches when score is low
+    if score < 72 or addr_type in ('Locality', 'Postal', 'PostalExt', 'Subadmin', 'Admin'):
+        return None
+    loc = best.get('location') or {}
+    lat = float(loc.get('y', 0))
+    lng = float(loc.get('x', 0))
+    if 47.0 <= lat <= 55.5 and 5.5 <= lng <= 15.5:
+        return {
+            "lat": round(lat, 6),
+            "lng": round(lng, 6),
+            "display_name": best.get('address', ''),
+            "source": f"arcgis({int(score)})"
+        }
+    return None
+
+
 def _geocode_single_address(strasse, plz, ort):
     s_raw = str(strasse or '').strip()
     s_clean = _clean_street_for_geocode(s_raw)
     p = str(plz or '').strip()
-    o = str(ort or '').strip()
+    o_raw = str(ort or '').strip()
+    o = _clean_city_for_geocode(o_raw)
 
     if not s_clean and not p:
         return None
 
-    # 1) Try Photon with full address
+    # 1) Try Photon with full cleaned address
     query_parts = [x for x in [s_clean, f"{p} {o}".strip(), "Deutschland"] if x]
     try:
         res = _geocode_via_photon(', '.join(query_parts))
@@ -3355,7 +3409,25 @@ def _geocode_single_address(strasse, plz, ort):
     except Exception:
         pass
 
-    # 2) Fallback to Nominatim structured query
+    # 2) Try Photon with Street + PLZ only (avoids misspelled city names like "Henningsdorf", "Bergfelder")
+    if s_clean and p:
+        try:
+            res = _geocode_via_photon(f"{s_clean}, {p}")
+            if res:
+                return res
+        except Exception:
+            pass
+
+    # 3) Try ArcGIS free fuzzy geocoder (handles German typos like "Panierstraße", "Rodower Straße", "Kaiser-Frierich-Str.")
+    try:
+        arcgis_q = ', '.join([x for x in [s_clean, p, o, 'Deutschland'] if x])
+        res = _geocode_via_arcgis(arcgis_q)
+        if res:
+            return res
+    except Exception:
+        pass
+
+    # 4) Fallback to Nominatim structured query
     time.sleep(1.05)
     try:
         res = _geocode_via_nominatim(s_clean, p, o)
@@ -3364,11 +3436,20 @@ def _geocode_single_address(strasse, plz, ort):
     except Exception:
         pass
 
-    # 3) Fallback to Nominatim free-text query if street had special chars
-    if s_clean and o:
+    # 5) Fallback to Nominatim free-text with compound-merged street (e.g. "Nonnendamm Allee" -> "Nonnendammallee")
+    s_merged = re.sub(r'\s+(allee|straße|strasse|weg|damm|platz)\b', r'\1', s_clean, flags=re.IGNORECASE)
+    if s_merged != s_clean:
+        try:
+            res = _geocode_via_arcgis(f"{s_merged}, {p} {o}, Deutschland")
+            if res:
+                return res
+        except Exception:
+            pass
+
+    if s_clean and (p or o):
         time.sleep(1.05)
         try:
-            res = _geocode_via_nominatim('', '', f"{s_clean}, {o}")
+            res = _geocode_via_nominatim('', '', f"{s_clean}, {p} {o}".strip())
             if res:
                 return res
         except Exception:
@@ -3525,6 +3606,73 @@ def api_geocode_batch():
         "started": True,
         "queued": len(queue),
         "job": dict(_geocode_job),
+    })
+
+
+@app.route('/api/geocode/manual', methods=['POST'])
+def api_geocode_manual():
+    payload = request.get_json(silent=True) or {}
+    key = str(payload.get("key") or "").strip()
+    if not key:
+        return jsonify({"error": "Adres anahtarı (key) gerekli."}), 400
+
+    lat = payload.get("lat")
+    lng = payload.get("lng")
+    raw_input = str(payload.get("input") or "").strip()
+    source = "manual"
+    display_name = ""
+
+    # Parse Google Maps URL or "lat, lng" string if provided
+    if (lat is None or lng is None) and raw_input:
+        # 1) Direct coordinates "52.5105, 13.2834"
+        m_coord = re.search(r'(-?\d{1,2}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)', raw_input)
+        # 2) Google Maps @lat,lng pattern
+        m_at = re.search(r'@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)', raw_input)
+        # 3) Google Maps !3dLAT!4dLNG exact pin pattern (prefer over @ viewport center!)
+        m_pin = re.search(r'!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)', raw_input)
+
+        if m_pin:
+            lat, lng = float(m_pin.group(1)), float(m_pin.group(2))
+            source = "manual_gmaps_url"
+        elif m_at:
+            lat, lng = float(m_at.group(1)), float(m_at.group(2))
+            source = "manual_gmaps_url"
+        elif m_coord and not raw_input.lower().startswith('http'):
+            lat, lng = float(m_coord.group(1)), float(m_coord.group(2))
+            source = "manual_coords"
+        else:
+            # Treat as a corrected free-text address and geocode it
+            res = _geocode_single_address(raw_input, '', '')
+            if res:
+                lat, lng = res["lat"], res["lng"]
+                display_name = res.get("display_name", raw_input)
+                source = f"manual_{res.get('source', 'search')}"
+            else:
+                return jsonify({"error": "Girilen adres veya linkten koordinat bulunamadı. Google Maps'ten doğrudan koordinat (örn: 52.5105, 13.2834) veya harita linkini yapıştırabilirsiniz."}), 404
+
+    if lat is None or lng is None:
+        return jsonify({"error": "Geçerli koordinat gerekli."}), 400
+
+    lat = round(float(lat), 6)
+    lng = round(float(lng), 6)
+    now_iso = datetime.datetime.now().isoformat(timespec='seconds')
+
+    cache = _load_geocode_cache()
+    with _geocode_lock:
+        cache[key] = {
+            "lat": lat,
+            "lng": lng,
+            "status": "ok",
+            "display_name": display_name or raw_input,
+            "source": source,
+            "updated_at": now_iso,
+        }
+    _save_geocode_cache()
+
+    return jsonify({
+        "success": True,
+        "key": key,
+        "entry": cache[key],
     })
 
 
