@@ -4,8 +4,8 @@ const HARITA_ORIGIN = {
     name: 'Kassen Keskin',
     address: 'Stülpnagelstraße 3, 14059 Berlin, Deutschland',
     shortAddress: 'Stülpnagelstraße 3, 14059 Berlin',
-    lat: 52.5177,
-    lng: 13.2856
+    lat: 52.5105,
+    lng: 13.2834
 };
 
 const HARITA_STATE = {
@@ -194,6 +194,51 @@ function haritaInitMap() {
     });
 
     HARITA_STATE.map = map;
+    haritaResolveOriginCoords();
+}
+
+async function haritaResolveOriginCoords() {
+    const cacheKey = 'haritaOriginCoords_Stuelpnagel3_14059';
+    try {
+        const saved = localStorage.getItem(cacheKey);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && typeof parsed.lat === 'number' && typeof parsed.lng === 'number') {
+                HARITA_ORIGIN.lat = parsed.lat;
+                HARITA_ORIGIN.lng = parsed.lng;
+                if (HARITA_STATE.hqMarker) {
+                    HARITA_STATE.hqMarker.setLatLng([parsed.lat, parsed.lng]);
+                }
+                return;
+            }
+        }
+    } catch (_) {}
+
+    try {
+        const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&street=' +
+            encodeURIComponent('Stülpnagelstraße 3') +
+            '&postalcode=14059&city=Berlin&countrycodes=de';
+        const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (Array.isArray(data) && data.length > 0) {
+            const lat = parseFloat(data[0].lat);
+            const lng = parseFloat(data[0].lon);
+            if (!isNaN(lat) && !isNaN(lng)) {
+                HARITA_ORIGIN.lat = lat;
+                HARITA_ORIGIN.lng = lng;
+                if (HARITA_STATE.hqMarker) {
+                    HARITA_STATE.hqMarker.setLatLng([lat, lng]);
+                }
+                try {
+                    localStorage.setItem(cacheKey, JSON.stringify({ lat, lng }));
+                } catch (_) {}
+                if (HARITA_STATE.routeStops.length > 0) {
+                    haritaRenderRoute();
+                }
+            }
+        }
+    } catch (_) {}
 }
 
 function haritaIsFullscreen() {
