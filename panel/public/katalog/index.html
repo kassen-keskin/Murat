@@ -1649,16 +1649,16 @@
                 </div>
                 <div class="text-right shrink-0">
                   <div class="text-sm md:text-base font-black text-gray-800">
-                    {{ selectedProductIds.includes(p.id) ? getLineMainDisplay(p) : (getProductMainRawPrice(p) || '-') }}
+                    {{ selectedProductIds.includes(p.id) ? getLineMainDisplay(p) : (formatUnitPriceDisplay(getProductMainRawPrice(p)) || '-') }}
                   </div>
                   <div v-if="selectedProductIds.includes(p.id) && getProductQty(p.id) > 1 && getProductMainRawPrice(p)" class="text-[10px] font-semibold text-gray-500">
-                    {{ getProductQty(p.id) }} × {{ getProductMainRawPrice(p) }}
+                    {{ getProductQty(p.id) }} × {{ formatUnitPriceDisplay(getProductMainRawPrice(p)) }}
                   </div>
                   <div v-if="getMonthlyPriceDisplay(p)" class="text-xs font-bold text-blue-700">
-                    {{ lang === 'tr' ? 'Aylık' : lang === 'de' ? 'Monatlich' : 'Monthly' }}: {{ selectedProductIds.includes(p.id) ? getLineMonthlyDisplay(p) : getMonthlyPriceDisplay(p) }}
+                    {{ lang === 'tr' ? 'Aylık' : lang === 'de' ? 'Monatlich' : 'Monthly' }}: {{ selectedProductIds.includes(p.id) ? getLineMonthlyDisplay(p) : formatUnitPriceDisplay(getMonthlyPriceDisplay(p)) }}
                   </div>
                   <div v-if="selectedProductIds.includes(p.id) && getProductQty(p.id) > 1 && getMonthlyPriceDisplay(p)" class="text-[9px] font-semibold text-blue-500">
-                    ({{ getProductQty(p.id) }} × {{ getMonthlyPriceDisplay(p) }})
+                    ({{ getProductQty(p.id) }} × {{ formatUnitPriceDisplay(getMonthlyPriceDisplay(p)) }})
                   </div>
                   <div class="text-[9px] md:text-[10px] font-bold text-gray-400 uppercase">
                     {{ filterPriceType === 'aylik' ? (lang === 'tr' ? 'Kiralık' : lang === 'de' ? 'Miete' : 'Rental') : filterPriceType === 'satis' ? (lang === 'tr' ? 'Satış' : lang === 'de' ? 'Kauf' : 'Sale') : (lang === 'tr' ? 'Hibrit/Leasing' : 'Hybrid/Leasing') }}
@@ -1751,7 +1751,7 @@
                 {{ getLineMainDisplay(p) }}
               </div>
               <div v-if="getProductQty(p.id) > 1 && getProductMainRawPrice(p)" class="compact-unit-hint">
-                {{ getProductQty(p.id) }} × {{ getProductMainRawPrice(p) }}
+                {{ getProductQty(p.id) }} × {{ formatUnitPriceDisplay(getProductMainRawPrice(p)) }}
               </div>
               <div v-if="getMonthlyPriceDisplay(p)" class="compact-item-monthly">
                 {{ lang === 'tr' ? 'Aylık' : lang === 'de' ? 'Monatlich' : 'Monthly' }}: {{ getLineMonthlyDisplay(p) }}
@@ -3501,24 +3501,33 @@
           return p.price || '';
         };
 
+        const formatUnitPriceDisplay = (raw) => {
+          const s = String(raw || '').trim();
+          if (!s) return '';
+          if (/^€?\s*\d[\d.,]*\s*€?$/.test(s)) {
+            return formatSummedPrice(parseNumericPrice(s));
+          }
+          return s;
+        };
+
         const getLineMainDisplay = (p) => {
           const raw = getProductMainRawPrice(p);
           if (!raw) return '-';
           const qty = getProductQty(p.id);
-          if (qty <= 1) return raw;
+          if (qty <= 1) return formatUnitPriceDisplay(raw);
           const num = parseNumericPrice(raw);
           if (num > 0) return formatSummedPrice(num * qty);
-          return `${qty} × ${raw}`;
+          return `${qty} × ${formatUnitPriceDisplay(raw)}`;
         };
 
         const getLineMonthlyDisplay = (p) => {
           const raw = getMonthlyPriceDisplay(p);
           if (!raw) return '';
           const qty = getProductQty(p.id);
-          if (qty <= 1) return raw;
+          if (qty <= 1) return formatUnitPriceDisplay(raw);
           const num = parseNumericPrice(raw);
           if (num > 0) return formatSummedPrice(num * qty);
-          return `${qty} × ${raw}`;
+          return `${qty} × ${formatUnitPriceDisplay(raw)}`;
         };
 
         const selectedTotals = computed(() => {
@@ -3720,7 +3729,7 @@
           getPriceTagFrontText, getPriceTagDetailText, togglePriceFlip, isPriceFlipped,
           selectedProductIds, selectedQuantities, isSelectionModalOpen, isSelectionOnlyMode, isCompactPrintMode, selectionSearch,
           getProductQty, setProductQty, changeProductQty, onQtyInput, onQtyBlur, totalSelectedUnits,
-          getProductMainRawPrice, getLineMainDisplay, getLineMonthlyDisplay,
+          getProductMainRawPrice, formatUnitPriceDisplay, getLineMainDisplay, getLineMonthlyDisplay,
           openSelectionModal, toggleProductSelection, selectAllProducts, deselectAllProducts,
           filteredModalProducts, selectedProductsForPrint, compactPrintDensityClass, compactPrintDate,
           applySelectionFilter, showAllProductsView,
