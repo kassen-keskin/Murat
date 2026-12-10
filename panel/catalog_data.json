@@ -2389,6 +2389,130 @@
                     "slogan": ""
                 }
             }
+        },
+        {
+            "brand": "Lacash",
+            "id": 1796901315768,
+            "imageFolder": "lacash_einzelhandel-cube-basic-kopya-1",
+            "images": [
+                "image/lacash_einzelhandel-mini/s-l1600-1.webp",
+                "image/lacash_einzelhandel-mini/s-l1600.webp",
+                "image/lacash_einzelhandel-mini/einzelhandel-kopya.png",
+                "image/lacash_einzelhandel-mini/lacash-basic-premium.jpg"
+            ],
+            "industries": [
+                "Market",
+                "Kiosk",
+                "Spätikauf",
+                "Imbiss",
+                "Cafe"
+            ],
+            "model": "Einzelhandel CUBE Basic Kopya 1",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "ANGEBOT-2025-128",
+            "price": "800",
+            "priceAylik": "90",
+            "priceDetay": "390+410",
+            "priceHibrit": "1180",
+            "priceHibritAylik": "50",
+            "priceHibritDetay": "",
+            "priceSatis": "2375 ",
+            "priceSatisAylik": "36",
+            "priceSatisDetay": "1870+505",
+            "priceType": "aylik",
+            "translations": {
+                "de": {
+                    "features": [
+                        "CUBE+BASIS-SOFTWARE+TSE!",
+                        "Bondrucker+Schublade+Scanner!",
+                        "Programmierung+Einweisung!",
+                        "Kassenmeldung beim FA!"
+                    ],
+                    "note": "Bitte wählen Sie Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Schüssel 490,00\n- Server-Client 490,00\n- Update kostenpflichtig\n- Service kostenpflichtig",
+                    "slogan": "Scannerkasse für den Einzelhandel!   1870+505=2375"
+                },
+                "en": {
+                    "features": [
+                        "CUBE+BASIS-SOFTWARE+TSE!",
+                        "Bondrucker+Schublade+Scanner!",
+                        "Programmierung+Einweisung!",
+                        "Kassenmeldung beim FA!"
+                    ],
+                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290.00\n- Lager 290.00\n- 2nd bowl 490.00\n- Server Client 490.00\n- Update kostenpflichtig\n- Service kostenpflichtig",
+                    "slogan": "Scannerkasse für den Einzelhandel!   1870+505=2375"
+                },
+                "tr": {
+                    "features": [
+                        "CUBE+BASIS-SOFTWARE+TSE!",
+                        "Bondrucker+Schublade+Scanner!",
+                        "Programmierung+Einweisung!",
+                        "Kassenmeldung beim FA!"
+                    ],
+                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Kasse 490,00\n- Server Client 490,00\n- Update kostenpflichtig\n- Service kostenpflichtig",
+                    "slogan": "Scannerkasse für den Einzelhandel!   1870+505=2375"
+                }
+            }
+        },
+        {
+            "brand": "Mobile APP",
+            "id": 1796905892256,
+            "imageFolder": "mobile-app_lpmobile-kopya-1",
+            "images": [
+                "image/mobile-app_lpmobile/lpmobileapp-kopya.jpg",
+                "image/mobile-app_lpmobile-kopya-1/kasse_iron_restaurant_handlennd_solo_2.jpeg"
+            ],
+            "industries": [
+                "Restaurant",
+                "Imbiss",
+                "Cafe"
+            ],
+            "model": "RCH Mobile 1xLizenz",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "",
+            "price": "",
+            "priceAylik": "",
+            "priceDetay": "",
+            "priceHibrit": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
+            "priceSatis": "350",
+            "priceSatisAylik": "10",
+            "priceSatisDetay": "",
+            "priceType": "aylik",
+            "translations": {
+                "de": {
+                    "features": [
+                        "LPMobile",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "en": {
+                    "features": [
+                        "LPMobile",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "tr": {
+                    "features": [
+                        "LPMobile ",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                }
+            }
         }
     ],
     "brands": [
@@ -2423,6 +2547,6 @@
         "Market",
         "Cafe"
     ],
-    "version": 1796899360114,
-    "lastModified": "2026-12-10T10:42:40.114255"
+    "version": 1796906038946,
+    "lastModified": "2026-12-10T12:33:58.946735"
 }
