@@ -936,6 +936,86 @@
         font-size: 0.95rem;
       }
     }
+    .admin-search-wrapper {
+      position: relative;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .admin-search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      font-size: 0.875rem;
+      pointer-events: none;
+    }
+    .admin-search-input {
+      width: 100%;
+      padding: 8px 34px 8px 34px;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #1f2937;
+      background-color: #f9fafb;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .admin-search-input:focus {
+      border-color: #3b82f6;
+      background-color: #ffffff;
+    }
+    .admin-search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 9999px;
+      background: #e5e7eb;
+      color: #4b5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .admin-search-clear:hover {
+      background: #d1d5db;
+      color: #111827;
+    }
+    .admin-item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .admin-copy-btn {
+      color: #9ca3af;
+      background: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      padding: 8px;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .admin-copy-btn:hover:not(:disabled) {
+      color: #2563eb;
+      background: #eff6ff;
+    }
+    .admin-copy-btn:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
   </style>
 </head>
 <body>
@@ -1466,10 +1546,33 @@
 
       <div class="admin-layout-grid grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div class="admin-list-card lg:col-span-1 bg-white p-4 rounded-xl shadow border border-gray-200 flex flex-col h-[75vh]">
-          <h3 class="font-bold text-lg border-b pb-2 mb-4 text-gray-700">{{ t('existingPages') }} ({{ products.length }})</h3>
+          <h3 class="font-bold text-lg border-b pb-2 mb-3 text-gray-700">
+            {{ t('existingPages') }} ({{ adminSearch.trim() ? filteredAdminProducts.length + ' / ' + products.length : products.length }})
+          </h3>
+          <div class="admin-search-wrapper">
+            <i class="fas fa-search admin-search-icon"></i>
+            <input type="text"
+                   v-model="adminSearch"
+                   :placeholder="t('adminSearchPlaceholder')"
+                   class="admin-search-input">
+            <button v-if="adminSearch"
+                    type="button"
+                    @click="adminSearch = ''"
+                    :title="t('clearFilter')"
+                    class="admin-search-clear">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
           <div class="overflow-y-auto flex-grow pr-2 space-y-2">
-            <div v-for="(p, index) in products" :key="p.id" 
-                 draggable="true"
+            <div v-if="filteredAdminProducts.length === 0" class="text-center py-8 text-gray-400">
+              <i class="fas fa-search text-2xl mb-2"></i>
+              <p class="text-sm font-semibold">{{ t('noProducts') }}</p>
+              <button v-if="adminSearch" type="button" @click="adminSearch = ''" class="mt-2 text-xs font-bold text-blue-600 cursor-pointer" style="background:none;border:none;text-decoration:underline;">
+                {{ t('clearFilter') }}
+              </button>
+            </div>
+            <div v-for="(p, index) in filteredAdminProducts" :key="p.id" 
+                 :draggable="!adminSearch.trim()"
                  @dragstart="onDragStart($event, index)"
                  @dragover.prevent="onDragOver($event, index)"
                  @dragenter.prevent="onDragEnter($event, index)"
@@ -1481,24 +1584,29 @@
                    dragOverIndex === index ? 'border-t-4 border-t-blue-500 -translate-y-1' : ''
                  ]"
                  @click="editProduct(p)">
-                 <div class="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity cursor-grab hover:text-gray-500">
+                 <div v-if="!adminSearch.trim()" class="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity cursor-grab hover:text-gray-500">
                    <i class="fas fa-grip-vertical"></i>
                  </div>
-              <div class="flex items-center gap-4">
+              <div class="flex items-center gap-4 min-w-0">
                 <div class="w-12 h-12 bg-gray-100 rounded flex items-center justify-center overflow-hidden shrink-0 border">
                   <img v-if="p.images && p.images.length > 0" :src="p.images[0]" class="w-full h-full object-cover">
                   <i v-else class="fas fa-box text-gray-400"></i>
                 </div>
-                <div>
-                  <div class="font-bold text-gray-800 text-lg">{{p.brand}} {{p.model}}</div>
+                <div class="min-w-0">
+                  <div class="font-bold text-gray-800 text-lg" style="word-break: break-word;">{{p.brand}} {{p.model}}</div>
                   <div class="text-xs font-semibold text-blue-600 bg-blue-100 px-2 py-0.5 rounded inline-block mt-1">
                     {{p.industries.length}} {{ t('sectors') }}
                   </div>
                 </div>
               </div>
-              <button @click.stop="deleteProduct(p.id)" class="text-gray-300 hover:text-red-600 transition-colors bg-white p-2 rounded-full hover:bg-red-50">
-                <i class="fas fa-trash-alt"></i>
-              </button>
+              <div class="admin-item-actions">
+                <button type="button" @click.stop="deleteProduct(p.id)" :title="t('delete')" class="text-gray-300 hover:text-red-600 transition-colors bg-white p-2 rounded-full hover:bg-red-50">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+                <button type="button" @click.stop="duplicateProduct(p)" :disabled="isDuplicating" :title="t('duplicateTooltip')" class="admin-copy-btn">
+                  <i class="fas" :class="duplicatingId === p.id ? 'fa-spinner fa-spin' : 'fa-copy'"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1717,7 +1825,11 @@
         selectedCount: 'ürün seçildi', searchProduct: 'Ürün ara (marka, model, sektör)...',
         showOnlySelected: 'Sayfada Göster', showAllCatalog: 'Tüm Kataloğu Göster',
         onlySelectedActive: 'Yalnızca seçili {count} ürün görüntüleniyor',
-        noProductsSelected: 'Henüz ürün seçilmedi. Lütfen listeden en az bir ürün seçin.'
+        noProductsSelected: 'Henüz ürün seçilmedi. Lütfen listeden en az bir ürün seçin.',
+        adminSearchPlaceholder: 'Ürün ara (isim, marka, model, özellik)...',
+        clearFilter: 'Filtreyi Temizle',
+        duplicate: 'Kopyala',
+        duplicateTooltip: 'Ürünü Kopyala / Çoğalt'
       },
       de: {
         title: 'KASSEN KESKİN KATALOG', catalogView: 'Katalog Ansicht', adminPanel: 'Admin Panel',
@@ -1744,7 +1856,11 @@
         selectedCount: 'ausgewählt', searchProduct: 'Produkt suchen (Marke, Modell, Branche)...',
         showOnlySelected: 'Auf Seite anzeigen', showAllCatalog: 'Gesamten Katalog anzeigen',
         onlySelectedActive: 'Nur {count} ausgewählte Produkte werden angezeigt',
-        noProductsSelected: 'Noch kein Produkt ausgewählt. Bitte wählen Sie mindestens ein Produkt.'
+        noProductsSelected: 'Noch kein Produkt ausgewählt. Bitte wählen Sie mindestens ein Produkt.',
+        adminSearchPlaceholder: 'Produkt suchen (Name, Marke, Modell, Merkmal)...',
+        clearFilter: 'Filter löschen',
+        duplicate: 'Kopieren',
+        duplicateTooltip: 'Produkt kopieren / duplizieren'
       },
       en: {
         title: 'KASSEN KESKİN CATALOG', catalogView: 'Catalog View', adminPanel: 'Admin Panel',
@@ -1771,7 +1887,11 @@
         selectedCount: 'selected', searchProduct: 'Search product (brand, model, industry)...',
         showOnlySelected: 'Show on Page', showAllCatalog: 'Show Entire Catalog',
         onlySelectedActive: 'Showing only {count} selected products',
-        noProductsSelected: 'No products selected yet. Please select at least one product.'
+        noProductsSelected: 'No products selected yet. Please select at least one product.',
+        adminSearchPlaceholder: 'Search product (name, brand, model, feature)...',
+        clearFilter: 'Clear Filter',
+        duplicate: 'Copy',
+        duplicateTooltip: 'Copy / Duplicate product'
       }
     };
 
@@ -2173,6 +2293,128 @@
         const editingProduct = ref(null);
         const isNew = ref(false);
         const editLang = ref('tr');
+        const adminSearch = ref('');
+        const isDuplicating = ref(false);
+        const duplicatingId = ref(null);
+
+        const normalizeSearchText = (val) => {
+          return String(val || '')
+            .replace(/İ/g, 'i')
+            .replace(/I/g, 'ı')
+            .toLocaleLowerCase('tr-TR')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/ı/g, 'i');
+        };
+
+        const filteredAdminProducts = computed(() => {
+          const rawQuery = (adminSearch.value || '').trim();
+          if (!rawQuery) return products.value;
+          const tokens = normalizeSearchText(rawQuery).split(/\s+/).filter(Boolean);
+          if (tokens.length === 0) return products.value;
+          return products.value.filter(p => {
+            const parts = [
+              p.brand || '',
+              p.model || '',
+              (p.industries || []).join(' '),
+              p.price || '',
+              p.priceAylik || '',
+              p.priceSatis || '',
+              p.priceHibrit || '',
+              p.offerNo || '',
+              p.offerNoSatis || '',
+              p.offerNoHibrit || ''
+            ];
+            if (p.translations) {
+              ['tr', 'de', 'en'].forEach(l => {
+                const tr = p.translations[l];
+                if (tr) {
+                  parts.push(tr.slogan || '');
+                  parts.push(tr.note || '');
+                  if (Array.isArray(tr.features)) {
+                    parts.push(tr.features.join(' '));
+                  }
+                }
+              });
+            }
+            const haystack = normalizeSearchText(parts.join(' '));
+            return tokens.every(tok => haystack.includes(tok));
+          });
+        });
+
+        const getNextCopyModelName = (brand, model) => {
+          const rawModel = String(model || '').trim() || 'Ürün';
+          const baseModel = rawModel.replace(/\s+Kopya\s+\d+$/i, '').trim() || rawModel;
+          const brandNorm = String(brand || '').trim().toLocaleLowerCase('tr-TR');
+          const existingModels = new Set(
+            products.value
+              .filter(item => String(item.brand || '').trim().toLocaleLowerCase('tr-TR') === brandNorm)
+              .map(item => String(item.model || '').trim().toLocaleLowerCase('tr-TR'))
+          );
+          let num = 1;
+          let candidate = `${baseModel} Kopya ${num}`;
+          while (existingModels.has(candidate.toLocaleLowerCase('tr-TR'))) {
+            num += 1;
+            candidate = `${baseModel} Kopya ${num}`;
+          }
+          return candidate;
+        };
+
+        const duplicateProduct = async (p) => {
+          if (!p || isDuplicating.value) return;
+          isDuplicating.value = true;
+          duplicatingId.value = p.id;
+          syncState.value = 'saving';
+
+          const copy = JSON.parse(JSON.stringify(p));
+          const maxExistingId = products.value.reduce((mx, item) => {
+            const n = Number(item.id);
+            return Number.isFinite(n) && n > mx ? n : mx;
+          }, 0);
+          copy.id = Math.max(Date.now(), maxExistingId + 1);
+          copy.model = getNextCopyModelName(copy.brand, copy.model);
+          copy.imageFolder = '';
+          normalizeProduct(copy);
+
+          try {
+            const res = await fetch('/api/catalog/product', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ product: copy })
+            });
+
+            if (!res.ok) {
+              const errData = await res.json().catch(() => ({}));
+              throw new Error(errData.error || 'Sunucu hatası: ' + res.status);
+            }
+
+            const data = await res.json();
+            if (data.version) currentVersion.value = data.version;
+            if (Array.isArray(data.brands)) brands.value = data.brands;
+            if (Array.isArray(data.industries)) industries.value = data.industries;
+
+            const savedCopy = data.product || copy;
+            normalizeProduct(savedCopy);
+
+            const currentProducts = [...products.value];
+            currentProducts.push(savedCopy);
+            products.value = currentProducts;
+
+            isNew.value = false;
+            editLang.value = 'tr';
+            editingProduct.value = JSON.parse(JSON.stringify(savedCopy));
+
+            syncState.value = 'synced';
+            syncMessage.value = '';
+          } catch (err) {
+            syncState.value = 'error';
+            syncMessage.value = err.message;
+            alert('HATA: Ürün kopyalanamadı! ' + err.message);
+          } finally {
+            isDuplicating.value = false;
+            duplicatingId.value = null;
+          }
+        };
 
         const addNewProduct = () => {
           isNew.value = true;
@@ -2343,16 +2585,22 @@
         const dragOverIndex = ref(null);
 
         const onDragStart = (e, index) => {
+          if (adminSearch.value.trim()) {
+            e.preventDefault();
+            return;
+          }
           draggedIndex.value = index;
           e.dataTransfer.effectAllowed = 'move';
           setTimeout(() => e.target.classList.add('opacity-50'), 0);
         };
 
         const onDragOver = (e, index) => {
+          if (adminSearch.value.trim()) return;
           e.preventDefault();
         };
 
         const onDragEnter = (e, index) => {
+          if (adminSearch.value.trim()) return;
           e.preventDefault();
           if (draggedIndex.value !== null && draggedIndex.value !== index) {
             dragOverIndex.value = index;
@@ -2360,6 +2608,7 @@
         };
 
         const onDrop = async (e, index) => {
+          if (adminSearch.value.trim()) return;
           e.preventDefault();
           if (draggedIndex.value !== null && draggedIndex.value !== index) {
             const arr = JSON.parse(JSON.stringify(products.value));
@@ -2790,6 +3039,8 @@
           isNearBottom, scrollNextProduct, scrollPrevProduct, jumpTopOrBottom,
           ecActiveIndex,
           editingProduct, isNew, editLang, isSaving,
+          adminSearch, filteredAdminProducts,
+          isDuplicating, duplicatingId, duplicateProduct,
           addNewProduct, editProduct, saveProduct, deleteProduct,
           handleImageUpload,
           draggedIndex, dragOverIndex, onDragStart, onDragOver, onDragEnter, onDrop, onDragEnd,
