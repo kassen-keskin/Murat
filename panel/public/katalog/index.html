@@ -1367,6 +1367,74 @@
       font-weight: 700;
       color: #475569;
     }
+    .qty-control-wrap {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid #93c5fd;
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .qty-step-btn {
+      width: 26px;
+      height: 28px;
+      border: none;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 900;
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+    .qty-step-btn:hover:not(:disabled) {
+      background: #dbeafe;
+    }
+    .qty-step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .qty-input {
+      width: 38px;
+      height: 28px;
+      border: none;
+      border-left: 1px solid #bfdbfe;
+      border-right: 1px solid #bfdbfe;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      background: #ffffff;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .compact-qty-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 9999px;
+      line-height: 1.2;
+    }
+    .compact-unit-hint {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.15;
+    }
   </style>
 </head>
 <body>
@@ -1563,19 +1631,41 @@
                 </div>
               </div>
 
-              <!-- Fiyat & Teklif No Bilgisi -->
-              <div class="text-right shrink-0">
-                <div class="text-sm md:text-base font-black text-gray-800">
-                  {{ filterPriceType === 'aylik' ? (p.price || '-') : filterPriceType === 'satis' ? (p.priceSatis || '-') : (p.priceHibrit || '-') }}
+              <!-- Adet & Fiyat & Teklif No Bilgisi -->
+              <div class="flex items-center gap-3 shrink-0">
+                <div v-if="selectedProductIds.includes(p.id)" class="flex flex-col items-center" @click.stop>
+                  <span class="text-[9px] font-bold text-blue-700 uppercase mb-0.5">{{ t('quantity') }}</span>
+                  <div class="qty-control-wrap">
+                    <button type="button" @click="changeProductQty(p.id, -1)" :disabled="getProductQty(p.id) <= 1" class="qty-step-btn" aria-label="-">−</button>
+                    <input type="number"
+                           min="1"
+                           max="999"
+                           :value="getProductQty(p.id)"
+                           @input="onQtyInput(p.id, $event)"
+                           @blur="onQtyBlur(p.id, $event)"
+                           class="qty-input">
+                    <button type="button" @click="changeProductQty(p.id, 1)" class="qty-step-btn" aria-label="+">+</button>
+                  </div>
                 </div>
-                <div v-if="getMonthlyPriceDisplay(p)" class="text-xs font-bold text-blue-700">
-                  {{ lang === 'tr' ? 'Aylık' : lang === 'de' ? 'Monatlich' : 'Monthly' }}: {{ getMonthlyPriceDisplay(p) }}
-                </div>
-                <div class="text-[9px] md:text-[10px] font-bold text-gray-400 uppercase">
-                  {{ filterPriceType === 'aylik' ? (lang === 'tr' ? 'Kiralık' : lang === 'de' ? 'Miete' : 'Rental') : filterPriceType === 'satis' ? (lang === 'tr' ? 'Satış' : lang === 'de' ? 'Kauf' : 'Sale') : (lang === 'tr' ? 'Hibrit/Leasing' : 'Hybrid/Leasing') }}
-                </div>
-                <div v-if="getOfferDisplay(p)" class="text-[10px] md:text-[11px] font-mono font-bold text-blue-600 mt-0.5">
-                  {{ getOfferDisplay(p) }}
+                <div class="text-right shrink-0">
+                  <div class="text-sm md:text-base font-black text-gray-800">
+                    {{ selectedProductIds.includes(p.id) ? getLineMainDisplay(p) : (getProductMainRawPrice(p) || '-') }}
+                  </div>
+                  <div v-if="selectedProductIds.includes(p.id) && getProductQty(p.id) > 1 && getProductMainRawPrice(p)" class="text-[10px] font-semibold text-gray-500">
+                    {{ getProductQty(p.id) }} × {{ getProductMainRawPrice(p) }}
+                  </div>
+                  <div v-if="getMonthlyPriceDisplay(p)" class="text-xs font-bold text-blue-700">
+                    {{ lang === 'tr' ? 'Aylık' : lang === 'de' ? 'Monatlich' : 'Monthly' }}: {{ selectedProductIds.includes(p.id) ? getLineMonthlyDisplay(p) : getMonthlyPriceDisplay(p) }}
+                  </div>
+                  <div v-if="selectedProductIds.includes(p.id) && getProductQty(p.id) > 1 && getMonthlyPriceDisplay(p)" class="text-[9px] font-semibold text-blue-500">
+                    ({{ getProductQty(p.id) }} × {{ getMonthlyPriceDisplay(p) }})
+                  </div>
+                  <div class="text-[9px] md:text-[10px] font-bold text-gray-400 uppercase">
+                    {{ filterPriceType === 'aylik' ? (lang === 'tr' ? 'Kiralık' : lang === 'de' ? 'Miete' : 'Rental') : filterPriceType === 'satis' ? (lang === 'tr' ? 'Satış' : lang === 'de' ? 'Kauf' : 'Sale') : (lang === 'tr' ? 'Hibrit/Leasing' : 'Hybrid/Leasing') }}
+                  </div>
+                  <div v-if="getOfferDisplay(p)" class="text-[10px] md:text-[11px] font-mono font-bold text-blue-600 mt-0.5">
+                    {{ getOfferDisplay(p) }}
+                  </div>
                 </div>
               </div>
             </div>
@@ -1585,6 +1675,9 @@
           <div class="p-3 md:p-4 border-t bg-gray-50 flex flex-wrap items-center justify-between gap-2 md:gap-3 shrink-0">
             <div class="text-xs md:text-sm font-bold text-gray-700">
               <span class="text-blue-600 font-black text-sm md:text-base">{{ selectedProductIds.length }}</span> / {{ products.length }} {{ t('selectedCount') }}
+              <span v-if="totalSelectedUnits > selectedProductIds.length" class="ml-1 text-blue-700">
+                ({{ totalSelectedUnits }} {{ t('unitsLabel') }})
+              </span>
             </div>
             <div class="flex flex-wrap items-center justify-end gap-2">
               <button type="button" @click="isSelectionModalOpen = false" class="px-3 md:px-4 py-2 md:py-2.5 rounded-lg font-bold text-gray-600 hover:bg-gray-200 text-xs md:text-sm transition-colors">
@@ -1617,7 +1710,9 @@
             <img src="logo.jpg" alt="Logo" class="compact-print-logo" onerror="this.style.display='none'">
             <div>
               <div class="compact-print-title">{{ t('title') }}</div>
-              <div class="compact-print-subtitle">{{ t('compactPrintTitle') }} ({{ selectedProductsForPrint.length }})</div>
+              <div class="compact-print-subtitle">
+                {{ t('compactPrintTitle') }} ({{ selectedProductsForPrint.length }}<span v-if="totalSelectedUnits > selectedProductsForPrint.length"> &bull; {{ totalSelectedUnits }} {{ t('unitsLabel') }}</span>)
+              </div>
             </div>
           </div>
           <div class="compact-print-header-right">
@@ -1640,6 +1735,7 @@
                 <div class="compact-item-title-row">
                   <span class="compact-item-brand">{{ p.brand }}</span>
                   <span class="compact-item-model">{{ p.model }}</span>
+                  <span v-if="getProductQty(p.id) > 1" class="compact-qty-badge">{{ getProductQty(p.id) }}x</span>
                 </div>
                 <div v-if="p.translations && p.translations[lang] && p.translations[lang].slogan" class="compact-item-slogan">
                   {{ p.translations[lang].slogan }}
@@ -1652,10 +1748,14 @@
             </div>
             <div class="compact-item-right">
               <div class="compact-item-price">
-                {{ filterPriceType === 'aylik' ? (p.price || '-') : filterPriceType === 'satis' ? (p.priceSatis || '-') : (p.priceHibrit || '-') }}
+                {{ getLineMainDisplay(p) }}
+              </div>
+              <div v-if="getProductQty(p.id) > 1 && getProductMainRawPrice(p)" class="compact-unit-hint">
+                {{ getProductQty(p.id) }} × {{ getProductMainRawPrice(p) }}
               </div>
               <div v-if="getMonthlyPriceDisplay(p)" class="compact-item-monthly">
-                {{ lang === 'tr' ? 'Aylık' : lang === 'de' ? 'Monatlich' : 'Monthly' }}: {{ getMonthlyPriceDisplay(p) }}
+                {{ lang === 'tr' ? 'Aylık' : lang === 'de' ? 'Monatlich' : 'Monthly' }}: {{ getLineMonthlyDisplay(p) }}
+                <span v-if="getProductQty(p.id) > 1"> ({{ getProductQty(p.id) }}×)</span>
               </div>
               <div class="compact-item-pricetype">
                 {{ filterPriceType === 'aylik' ? (lang === 'tr' ? 'Kiralık' : lang === 'de' ? 'Miete' : 'Rental') : filterPriceType === 'satis' ? (lang === 'tr' ? 'Satış' : lang === 'de' ? 'Kauf' : 'Sale') : (lang === 'tr' ? 'Hibrit/Leasing' : 'Hybrid/Leasing') }}
@@ -2277,6 +2377,7 @@
         selectionSubtitle: 'Katalogdan istediğiniz ürünleri seçerek yalnızca seçili sayfaları yazdırabilirsiniz.',
         selectAll: 'Tümünü Seç', deselectAll: 'Seçimi Kaldır', printSelected: 'Seçilenleri Yazdır',
         printSelectedCompact: 'Seçilenleri Küçük Yazdır', compactPrintTitle: 'Seçilen Ürünler Özet Listesi',
+        quantity: 'Adet', unitsLabel: 'adet',
         selectedCount: 'ürün seçildi', searchProduct: 'Ürün ara (marka, model, sektör)...',
         showOnlySelected: 'Sayfada Göster', showAllCatalog: 'Tüm Kataloğu Göster',
         onlySelectedActive: 'Yalnızca seçili {count} ürün görüntüleniyor',
@@ -2309,6 +2410,7 @@
         selectionSubtitle: 'Wählen Sie Produkte aus dem Katalog aus, um nur diese ausgewählten Seiten zu drucken.',
         selectAll: 'Alle auswählen', deselectAll: 'Auswahl aufheben', printSelected: 'Auswahl drucken',
         printSelectedCompact: 'Auswahl Kompakt Drucken', compactPrintTitle: 'Ausgewählte Produkte Übersicht',
+        quantity: 'Menge', unitsLabel: 'Stück',
         selectedCount: 'ausgewählt', searchProduct: 'Produkt suchen (Marke, Modell, Branche)...',
         showOnlySelected: 'Auf Seite anzeigen', showAllCatalog: 'Gesamten Katalog anzeigen',
         onlySelectedActive: 'Nur {count} ausgewählte Produkte werden angezeigt',
@@ -2341,6 +2443,7 @@
         selectionSubtitle: 'Select products from the catalog to print only the selected pages.',
         selectAll: 'Select All', deselectAll: 'Deselect All', printSelected: 'Print Selected',
         printSelectedCompact: 'Print Selected Compact', compactPrintTitle: 'Selected Products Summary',
+        quantity: 'Qty', unitsLabel: 'pcs',
         selectedCount: 'selected', searchProduct: 'Search product (brand, model, industry)...',
         showOnlySelected: 'Show on Page', showAllCatalog: 'Show Entire Catalog',
         onlySelectedActive: 'Showing only {count} selected products',
@@ -2581,6 +2684,7 @@
 
         // Selection & Selective Print State
         const selectedProductIds = ref([]);
+        const selectedQuantities = ref({});
         const isSelectionModalOpen = ref(false);
         const isSelectionOnlyMode = ref(false);
         const isCompactPrintMode = ref(false);
@@ -3354,25 +3458,79 @@
           return `${formatted} €`;
         };
 
+        const getProductQty = (id) => {
+          const n = parseInt(selectedQuantities.value[id], 10);
+          return Number.isFinite(n) && n >= 1 ? n : 1;
+        };
+
+        const setProductQty = (id, val) => {
+          const n = parseInt(val, 10);
+          const clamped = Number.isFinite(n) && n >= 1 ? Math.min(n, 999) : 1;
+          selectedQuantities.value[id] = clamped;
+        };
+
+        const changeProductQty = (id, delta) => {
+          setProductQty(id, getProductQty(id) + delta);
+        };
+
+        const onQtyInput = (id, e) => {
+          const raw = e && e.target ? e.target.value : '';
+          if (raw === '') return;
+          const n = parseInt(raw, 10);
+          if (Number.isFinite(n) && n >= 1) {
+            selectedQuantities.value[id] = Math.min(n, 999);
+          }
+        };
+
+        const onQtyBlur = (id, e) => {
+          const raw = e && e.target ? e.target.value : '';
+          const n = parseInt(raw, 10);
+          const clamped = Number.isFinite(n) && n >= 1 ? Math.min(n, 999) : 1;
+          selectedQuantities.value[id] = clamped;
+          if (e && e.target) e.target.value = String(clamped);
+        };
+
+        const totalSelectedUnits = computed(() => {
+          return selectedProductIds.value.reduce((sum, id) => sum + getProductQty(id), 0);
+        });
+
+        const getProductMainRawPrice = (p) => {
+          if (!p) return '';
+          if (filterPriceType.value === 'satis') return p.priceSatis || '';
+          if (filterPriceType.value === 'hibrit') return p.priceHibrit || '';
+          return p.price || '';
+        };
+
+        const getLineMainDisplay = (p) => {
+          const raw = getProductMainRawPrice(p);
+          if (!raw) return '-';
+          const qty = getProductQty(p.id);
+          if (qty <= 1) return raw;
+          const num = parseNumericPrice(raw);
+          if (num > 0) return formatSummedPrice(num * qty);
+          return `${qty} × ${raw}`;
+        };
+
+        const getLineMonthlyDisplay = (p) => {
+          const raw = getMonthlyPriceDisplay(p);
+          if (!raw) return '';
+          const qty = getProductQty(p.id);
+          if (qty <= 1) return raw;
+          const num = parseNumericPrice(raw);
+          if (num > 0) return formatSummedPrice(num * qty);
+          return `${qty} × ${raw}`;
+        };
+
         const selectedTotals = computed(() => {
           let mainSum = 0;
           let monthlySum = 0;
 
           filteredProducts.value.forEach(p => {
-            let mainRaw = '';
-            let monthlyRaw = '';
-            if (filterPriceType.value === 'satis') {
-              mainRaw = p.priceSatis || '';
-              monthlyRaw = p.priceSatisAylik || '';
-            } else if (filterPriceType.value === 'hibrit') {
-              mainRaw = p.priceHibrit || '';
-              monthlyRaw = p.priceHibritAylik || '';
-            } else {
-              mainRaw = p.price || '';
-              monthlyRaw = p.priceAylik || '';
-            }
-            mainSum += parseNumericPrice(mainRaw);
-            monthlySum += parseNumericPrice(monthlyRaw);
+            const qty = isSelectionOnlyMode.value ? getProductQty(p.id) : 1;
+            const mainRaw = getProductMainRawPrice(p);
+            const monthlyRaw = getMonthlyPriceDisplay(p);
+            mainSum += parseNumericPrice(mainRaw) * qty;
+            monthlySum += parseNumericPrice(monthlyRaw) * qty;
           });
 
           const mainVat = mainSum * 0.19;
@@ -3424,8 +3582,12 @@
           const idx = selectedProductIds.value.indexOf(id);
           if (idx > -1) {
             selectedProductIds.value.splice(idx, 1);
+            delete selectedQuantities.value[id];
           } else {
             selectedProductIds.value.push(id);
+            if (!selectedQuantities.value[id]) {
+              selectedQuantities.value[id] = 1;
+            }
           }
         };
 
@@ -3433,12 +3595,16 @@
           filteredModalProducts.value.forEach(p => {
             if (!selectedProductIds.value.includes(p.id)) {
               selectedProductIds.value.push(p.id);
+              if (!selectedQuantities.value[p.id]) {
+                selectedQuantities.value[p.id] = 1;
+              }
             }
           });
         };
 
         const deselectAllProducts = () => {
           selectedProductIds.value = [];
+          selectedQuantities.value = {};
           if (isSelectionOnlyMode.value) {
             isSelectionOnlyMode.value = false;
           }
@@ -3552,7 +3718,9 @@
           getMonthlyPriceDisplay, selectedTotals, totalBannerMainLabel, totalBannerMonthlyLabel,
           isTotalBannerFlipped, totalBannerVatPrefix, totalBannerGrossMainLabel, totalBannerGrossMonthlyLabel,
           getPriceTagFrontText, getPriceTagDetailText, togglePriceFlip, isPriceFlipped,
-          selectedProductIds, isSelectionModalOpen, isSelectionOnlyMode, isCompactPrintMode, selectionSearch,
+          selectedProductIds, selectedQuantities, isSelectionModalOpen, isSelectionOnlyMode, isCompactPrintMode, selectionSearch,
+          getProductQty, setProductQty, changeProductQty, onQtyInput, onQtyBlur, totalSelectedUnits,
+          getProductMainRawPrice, getLineMainDisplay, getLineMonthlyDisplay,
           openSelectionModal, toggleProductSelection, selectAllProducts, deselectAllProducts,
           filteredModalProducts, selectedProductsForPrint, compactPrintDensityClass, compactPrintDate,
           applySelectionFilter, showAllProductsView,
