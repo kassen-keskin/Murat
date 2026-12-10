@@ -339,6 +339,20 @@
         opacity: 1 !important; 
         z-index: 10 !important; 
       }
+      body.compact-print-active,
+      body.compact-print-active #app,
+      body.compact-print-active .min-h-screen {
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        overflow: hidden !important;
+      }
+      body.compact-print-active .no-print-bg {
+        display: none !important;
+      }
+      body.compact-print-active .compact-print-sheet {
+        display: flex !important;
+      }
     }
 
     /* Hand-drawn sketchy border with jitter */
@@ -682,6 +696,18 @@
     .modal-print-btn-active:hover {
       background-color: #047857 !important;
     }
+    .modal-compact-print-btn-active {
+      background-color: #4f46e5 !important;
+      color: #ffffff !important;
+      border: 1px solid #4338ca !important;
+      font-weight: 800 !important;
+      box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3) !important;
+      cursor: pointer !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+    }
+    .modal-compact-print-btn-active:hover {
+      background-color: #4338ca !important;
+    }
     .modal-print-btn-disabled {
       background-color: #e2e8f0 !important;
       color: #64748b !important;
@@ -1016,6 +1042,331 @@
       opacity: 0.5;
       cursor: wait;
     }
+
+    /* Compact Single-A4 Print Sheet */
+    .compact-print-sheet {
+      display: none;
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      padding: 9mm 11mm;
+      box-sizing: border-box;
+      flex-direction: column;
+      background: #ffffff;
+      color: #111827;
+      overflow: hidden;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .compact-print-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 2.5px solid #1d4ed8;
+      flex-shrink: 0;
+    }
+    .compact-print-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .compact-print-logo {
+      height: 36px;
+      object-fit: contain;
+    }
+    .compact-print-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #1e3a8a;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+    }
+    .compact-print-subtitle {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .compact-print-header-right {
+      text-align: right;
+    }
+    .compact-print-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .compact-print-date {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+      margin-top: 3px;
+    }
+    .compact-print-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow: hidden;
+    }
+    .compact-print-list.compact-density-tight {
+      gap: 4px;
+    }
+    .compact-print-list.compact-density-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      align-content: start;
+    }
+    .compact-print-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .compact-density-tight .compact-print-item {
+      padding: 4px 8px;
+      gap: 8px;
+      border-radius: 8px;
+    }
+    .compact-density-grid .compact-print-item {
+      padding: 4px 7px;
+      gap: 6px;
+      border-radius: 7px;
+    }
+    .compact-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .compact-density-tight .compact-item-left,
+    .compact-density-grid .compact-item-left {
+      gap: 6px;
+    }
+    .compact-item-thumb {
+      width: 46px;
+      height: 46px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 2px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .compact-density-tight .compact-item-thumb {
+      width: 34px;
+      height: 34px;
+    }
+    .compact-density-grid .compact-item-thumb {
+      width: 32px;
+      height: 32px;
+    }
+    .compact-item-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .compact-item-info {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .compact-item-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .compact-item-brand {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .compact-item-model {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2563eb;
+      line-height: 1.2;
+    }
+    .compact-density-tight .compact-item-brand,
+    .compact-density-grid .compact-item-brand {
+      font-size: 11px;
+    }
+    .compact-density-tight .compact-item-model,
+    .compact-density-grid .compact-item-model {
+      font-size: 10.5px;
+    }
+    .compact-item-slogan {
+      font-size: 10px;
+      color: #64748b;
+      font-weight: 500;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .compact-density-grid .compact-item-slogan {
+      font-size: 8.5px;
+    }
+    .compact-item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 3px;
+    }
+    .compact-density-tight .compact-item-tags,
+    .compact-density-grid .compact-item-tags {
+      display: none;
+    }
+    .compact-item-tag {
+      font-size: 8.5px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 1px 6px;
+      border-radius: 9999px;
+    }
+    .compact-item-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .compact-item-price {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.15;
+    }
+    .compact-density-tight .compact-item-price,
+    .compact-density-grid .compact-item-price {
+      font-size: 11px;
+    }
+    .compact-item-monthly {
+      font-size: 10px;
+      font-weight: 700;
+      color: #1d4ed8;
+      line-height: 1.2;
+    }
+    .compact-density-tight .compact-item-monthly,
+    .compact-density-grid .compact-item-monthly {
+      font-size: 9px;
+    }
+    .compact-item-pricetype {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .compact-item-offer {
+      font-size: 9.5px;
+      font-family: monospace;
+      font-weight: 700;
+      color: #2563eb;
+      margin-top: 1px;
+    }
+    .compact-density-grid .compact-item-offer {
+      font-size: 8px;
+    }
+    .compact-print-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      flex-shrink: 0;
+    }
+    .compact-totals-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      border: 2.5px solid #facc15;
+      border-radius: 12px;
+      padding: 10px 16px;
+      color: #ffffff;
+    }
+    .compact-totals-grid {
+      display: grid;
+      grid-template-columns: 1fr 2px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .compact-totals-divider {
+      width: 2px;
+      height: 100%;
+      min-height: 54px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+    }
+    .compact-totals-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .compact-totals-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .compact-totals-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #bfdbfe;
+      text-transform: uppercase;
+    }
+    .compact-totals-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .compact-totals-vat {
+      font-size: 10px;
+      font-weight: 600;
+      color: #fde047;
+    }
+    .compact-totals-gross-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      padding-top: 4px;
+      margin-top: 2px;
+    }
+    .compact-totals-gross-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef08a;
+      text-transform: uppercase;
+    }
+    .compact-totals-gross-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: #facc15;
+    }
+    .compact-totals-gross-val.monthly {
+      color: #ffffff;
+    }
+    .compact-contact-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #475569;
+    }
   </style>
 </head>
 <body>
@@ -1235,7 +1586,7 @@
             <div class="text-xs md:text-sm font-bold text-gray-700">
               <span class="text-blue-600 font-black text-sm md:text-base">{{ selectedProductIds.length }}</span> / {{ products.length }} {{ t('selectedCount') }}
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center justify-end gap-2">
               <button type="button" @click="isSelectionModalOpen = false" class="px-3 md:px-4 py-2 md:py-2.5 rounded-lg font-bold text-gray-600 hover:bg-gray-200 text-xs md:text-sm transition-colors">
                 {{ t('close') }}
               </button>
@@ -1249,7 +1600,110 @@
                       :class="selectedProductIds.length > 0 ? 'modal-print-btn-active' : 'modal-print-btn-disabled'">
                 <i class="fas fa-print"></i> <span>{{ t('printSelected') }} ({{ selectedProductIds.length }})</span>
               </button>
+              <button type="button" @click="printSelectedCompact" :disabled="selectedProductIds.length === 0" 
+                      class="px-4 md:px-5 py-2 md:py-2.5 rounded-lg font-black text-xs md:text-sm transition-all flex items-center gap-1.5 md:gap-2"
+                      :class="selectedProductIds.length > 0 ? 'modal-compact-print-btn-active' : 'modal-print-btn-disabled'">
+                <i class="fas fa-compress-alt"></i> <span>{{ t('printSelectedCompact') }} ({{ selectedProductIds.length }})</span>
+              </button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tek A4 Sayfa Küçük Özet Baskı Alanı -->
+      <div v-if="isCompactPrintMode && selectedProductsForPrint.length > 0" class="compact-print-sheet">
+        <div class="compact-print-header">
+          <div class="compact-print-header-left">
+            <img src="logo.jpg" alt="Logo" class="compact-print-logo" onerror="this.style.display='none'">
+            <div>
+              <div class="compact-print-title">{{ t('title') }}</div>
+              <div class="compact-print-subtitle">{{ t('compactPrintTitle') }} ({{ selectedProductsForPrint.length }})</div>
+            </div>
+          </div>
+          <div class="compact-print-header-right">
+            <div class="compact-print-badge">
+              {{ filterPriceType === 'aylik' ? t('ptMonthly') : filterPriceType === 'satis' ? t('ptPurchase') : t('ptHybrid') }}
+            </div>
+            <div class="compact-print-date">{{ compactPrintDate }}</div>
+          </div>
+        </div>
+
+        <div class="compact-print-list" :class="compactPrintDensityClass">
+          <div v-for="(p, idx) in selectedProductsForPrint" :key="'compact-' + p.id" class="compact-print-item">
+            <div class="compact-item-left">
+              <span class="selection-order-badge">{{ idx + 1 }}</span>
+              <div class="compact-item-thumb">
+                <img v-if="p.images && p.images.length > 0" :src="p.images[0]">
+                <i v-else class="fas fa-cash-register text-gray-300 text-lg"></i>
+              </div>
+              <div class="compact-item-info">
+                <div class="compact-item-title-row">
+                  <span class="compact-item-brand">{{ p.brand }}</span>
+                  <span class="compact-item-model">{{ p.model }}</span>
+                </div>
+                <div v-if="p.translations && p.translations[lang] && p.translations[lang].slogan" class="compact-item-slogan">
+                  {{ p.translations[lang].slogan }}
+                </div>
+                <div v-if="p.industries && p.industries.length > 0" class="compact-item-tags">
+                  <span v-for="ind in (p.industries || []).slice(0, 3)" :key="ind" class="compact-item-tag">{{ ind }}</span>
+                  <span v-if="(p.industries || []).length > 3" class="compact-item-tag">+{{ (p.industries || []).length - 3 }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="compact-item-right">
+              <div class="compact-item-price">
+                {{ filterPriceType === 'aylik' ? (p.price || '-') : filterPriceType === 'satis' ? (p.priceSatis || '-') : (p.priceHibrit || '-') }}
+              </div>
+              <div v-if="getMonthlyPriceDisplay(p)" class="compact-item-monthly">
+                {{ lang === 'tr' ? 'Aylık' : lang === 'de' ? 'Monatlich' : 'Monthly' }}: {{ getMonthlyPriceDisplay(p) }}
+              </div>
+              <div class="compact-item-pricetype">
+                {{ filterPriceType === 'aylik' ? (lang === 'tr' ? 'Kiralık' : lang === 'de' ? 'Miete' : 'Rental') : filterPriceType === 'satis' ? (lang === 'tr' ? 'Satış' : lang === 'de' ? 'Kauf' : 'Sale') : (lang === 'tr' ? 'Hibrit/Leasing' : 'Hybrid/Leasing') }}
+              </div>
+              <div v-if="getOfferDisplay(p)" class="compact-item-offer">
+                {{ getOfferDisplay(p) }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compact-print-footer">
+          <div class="compact-totals-box">
+            <div class="compact-totals-grid">
+              <div class="compact-totals-col">
+                <div class="compact-totals-row">
+                  <span class="compact-totals-label">{{ totalBannerMainLabel }}</span>
+                  <span class="compact-totals-val">{{ selectedTotals.mainDisplay }}</span>
+                </div>
+                <div class="compact-totals-row">
+                  <span class="compact-totals-vat">{{ totalBannerVatPrefix }}</span>
+                  <span class="compact-totals-vat">{{ selectedTotals.mainVatDisplay }}</span>
+                </div>
+                <div class="compact-totals-row compact-totals-gross-row">
+                  <span class="compact-totals-gross-label">{{ totalBannerGrossMainLabel }}</span>
+                  <span class="compact-totals-gross-val">{{ selectedTotals.mainGrossDisplay }}</span>
+                </div>
+              </div>
+              <div class="compact-totals-divider"></div>
+              <div class="compact-totals-col">
+                <div class="compact-totals-row">
+                  <span class="compact-totals-label">{{ totalBannerMonthlyLabel }}</span>
+                  <span class="compact-totals-val">{{ selectedTotals.monthlyDisplay }}</span>
+                </div>
+                <div class="compact-totals-row">
+                  <span class="compact-totals-vat">{{ totalBannerVatPrefix }}</span>
+                  <span class="compact-totals-vat">{{ selectedTotals.monthlyVatDisplay }}</span>
+                </div>
+                <div class="compact-totals-row compact-totals-gross-row">
+                  <span class="compact-totals-gross-label">{{ totalBannerGrossMonthlyLabel }}</span>
+                  <span class="compact-totals-gross-val monthly">{{ selectedTotals.monthlyGrossDisplay }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="compact-contact-bar">
+            <span><i class="fab fa-whatsapp"></i> +49 176 222 0 4117</span>
+            <span><i class="fas fa-map-marker-alt"></i> Stülpnagelstraße 3, 14059 Berlin</span>
           </div>
         </div>
       </div>
@@ -1822,6 +2276,7 @@
         selectProducts: 'Ürün Seç', selectionTitle: 'Ürün Seçimi & Özel Yazdırma',
         selectionSubtitle: 'Katalogdan istediğiniz ürünleri seçerek yalnızca seçili sayfaları yazdırabilirsiniz.',
         selectAll: 'Tümünü Seç', deselectAll: 'Seçimi Kaldır', printSelected: 'Seçilenleri Yazdır',
+        printSelectedCompact: 'Seçilenleri Küçük Yazdır', compactPrintTitle: 'Seçilen Ürünler Özet Listesi',
         selectedCount: 'ürün seçildi', searchProduct: 'Ürün ara (marka, model, sektör)...',
         showOnlySelected: 'Sayfada Göster', showAllCatalog: 'Tüm Kataloğu Göster',
         onlySelectedActive: 'Yalnızca seçili {count} ürün görüntüleniyor',
@@ -1853,6 +2308,7 @@
         selectProducts: 'Produkte Auswählen', selectionTitle: 'Produktauswahl & Drucken',
         selectionSubtitle: 'Wählen Sie Produkte aus dem Katalog aus, um nur diese ausgewählten Seiten zu drucken.',
         selectAll: 'Alle auswählen', deselectAll: 'Auswahl aufheben', printSelected: 'Auswahl drucken',
+        printSelectedCompact: 'Auswahl Kompakt Drucken', compactPrintTitle: 'Ausgewählte Produkte Übersicht',
         selectedCount: 'ausgewählt', searchProduct: 'Produkt suchen (Marke, Modell, Branche)...',
         showOnlySelected: 'Auf Seite anzeigen', showAllCatalog: 'Gesamten Katalog anzeigen',
         onlySelectedActive: 'Nur {count} ausgewählte Produkte werden angezeigt',
@@ -1884,6 +2340,7 @@
         selectProducts: 'Select Products', selectionTitle: 'Product Selection & Print',
         selectionSubtitle: 'Select products from the catalog to print only the selected pages.',
         selectAll: 'Select All', deselectAll: 'Deselect All', printSelected: 'Print Selected',
+        printSelectedCompact: 'Print Selected Compact', compactPrintTitle: 'Selected Products Summary',
         selectedCount: 'selected', searchProduct: 'Search product (brand, model, industry)...',
         showOnlySelected: 'Show on Page', showAllCatalog: 'Show Entire Catalog',
         onlySelectedActive: 'Showing only {count} selected products',
@@ -2126,6 +2583,7 @@
         const selectedProductIds = ref([]);
         const isSelectionModalOpen = ref(false);
         const isSelectionOnlyMode = ref(false);
+        const isCompactPrintMode = ref(false);
         const selectionSearch = ref('');
 
         const filteredProducts = computed(() => {
@@ -2273,6 +2731,7 @@
           window.addEventListener('scroll', updateScrollStatus, { passive: true });
           window.addEventListener('orientationchange', updateCatalogScale);
           window.addEventListener('focus', checkUpdates);
+          window.addEventListener('afterprint', handleAfterPrint);
           document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') checkUpdates();
           });
@@ -2287,6 +2746,7 @@
           window.removeEventListener('scroll', updateScrollStatus);
           window.removeEventListener('orientationchange', updateCatalogScale);
           window.removeEventListener('focus', checkUpdates);
+          window.removeEventListener('afterprint', handleAfterPrint);
         });
 
         // Admin State
@@ -3007,8 +3467,34 @@
           isSelectionOnlyMode.value = false;
         };
 
+        const selectedProductsForPrint = computed(() => {
+          return selectedProductIds.value
+            .map(id => products.value.find(p => String(p.id) === String(id)))
+            .filter(Boolean);
+        });
+
+        const compactPrintDensityClass = computed(() => {
+          const count = selectedProductsForPrint.value.length;
+          if (count >= 15) return 'compact-density-grid';
+          if (count >= 11) return 'compact-density-tight';
+          return 'compact-density-normal';
+        });
+
+        const compactPrintDate = computed(() => {
+          const d = new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+        });
+
+        const handleAfterPrint = () => {
+          isCompactPrintMode.value = false;
+          document.body.classList.remove('compact-print-active');
+        };
+
         const printSelected = async () => {
           if (selectedProductIds.value.length === 0) return;
+          isCompactPrintMode.value = false;
+          document.body.classList.remove('compact-print-active');
           isSelectionModalOpen.value = false;
           isSelectionOnlyMode.value = true;
           await nextTick();
@@ -3017,7 +3503,21 @@
           }, 150);
         };
 
+        const printSelectedCompact = async () => {
+          if (selectedProductIds.value.length === 0) return;
+          isSelectionModalOpen.value = false;
+          isSelectionOnlyMode.value = true;
+          isCompactPrintMode.value = true;
+          document.body.classList.add('compact-print-active');
+          await nextTick();
+          setTimeout(() => {
+            window.print();
+          }, 150);
+        };
+
         const printAll = async () => {
+          isCompactPrintMode.value = false;
+          document.body.classList.remove('compact-print-active');
           isSelectionOnlyMode.value = false;
           await nextTick();
           setTimeout(() => {
@@ -3052,10 +3552,11 @@
           getMonthlyPriceDisplay, selectedTotals, totalBannerMainLabel, totalBannerMonthlyLabel,
           isTotalBannerFlipped, totalBannerVatPrefix, totalBannerGrossMainLabel, totalBannerGrossMonthlyLabel,
           getPriceTagFrontText, getPriceTagDetailText, togglePriceFlip, isPriceFlipped,
-          selectedProductIds, isSelectionModalOpen, isSelectionOnlyMode, selectionSearch,
+          selectedProductIds, isSelectionModalOpen, isSelectionOnlyMode, isCompactPrintMode, selectionSearch,
           openSelectionModal, toggleProductSelection, selectAllProducts, deselectAllProducts,
-          filteredModalProducts, applySelectionFilter, showAllProductsView,
-          printSelected, printAll
+          filteredModalProducts, selectedProductsForPrint, compactPrintDensityClass, compactPrintDate,
+          applySelectionFilter, showAllProductsView,
+          printSelected, printSelectedCompact, printAll
         };
       }
     }).mount('#app')
