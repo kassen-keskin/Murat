@@ -1,4 +1,4 @@
-﻿window.KATALOG_DATA = {
+window.KATALOG_DATA = {
     "products": [
         {
             "brand": "Noris",
@@ -76,14 +76,14 @@
             "offerNo": "",
             "offerNoHibrit": "",
             "offerNoSatis": "AN-2024-61",
-            "price": "",
-            "priceAylik": "",
+            "price": "400",
+            "priceAylik": "35",
             "priceDetay": "",
-            "priceHibrit": "",
-            "priceHibritAylik": "",
+            "priceHibrit": "290",
+            "priceHibritAylik": "45",
             "priceHibritDetay": "",
             "priceSatis": "1009",
-            "priceSatisAylik": "",
+            "priceSatisAylik": "15",
             "priceSatisDetay": "749+260",
             "translations": {
                 "de": {
@@ -139,11 +139,11 @@
             "price": "500",
             "priceAylik": "40",
             "priceDetay": "290+210",
-            "priceHibrit": "",
-            "priceHibritAylik": "",
+            "priceHibrit": "390",
+            "priceHibritAylik": "50",
             "priceHibritDetay": "",
             "priceSatis": "1309",
-            "priceSatisAylik": "20",
+            "priceSatisAylik": "15",
             "priceSatisDetay": "774+535",
             "translations": {
                 "de": {
@@ -197,14 +197,14 @@
             "offerNo": "",
             "offerNoHibrit": "",
             "offerNoSatis": "AN-2025-88",
-            "price": "600",
+            "price": "500",
             "priceAylik": "50",
             "priceDetay": "290+210",
-            "priceHibrit": "",
-            "priceHibritAylik": "",
+            "priceHibrit": "390",
+            "priceHibritAylik": "60",
             "priceHibritDetay": "",
             "priceSatis": "1420",
-            "priceSatisAylik": "30",
+            "priceSatisAylik": "15",
             "priceSatisDetay": "1005+415",
             "translations": {
                 "de": {
@@ -259,13 +259,13 @@
             "offerNoHibrit": "",
             "offerNoSatis": "AN-2025-94",
             "price": "600",
-            "priceAylik": "70",
+            "priceAylik": "60",
             "priceDetay": "290+210",
-            "priceHibrit": "",
-            "priceHibritAylik": "",
+            "priceHibrit": "390",
+            "priceHibritAylik": "70",
             "priceHibritDetay": "",
             "priceSatis": "1825",
-            "priceSatisAylik": "30",
+            "priceSatisAylik": "15",
             "priceSatisDetay": "1410+415",
             "translations": {
                 "de": {
@@ -322,14 +322,14 @@
             "offerNo": "",
             "offerNoHibrit": "",
             "offerNoSatis": "AN-2025-89",
-            "price": "600",
-            "priceAylik": "80",
+            "price": "500",
+            "priceAylik": "70",
             "priceDetay": "290+210",
-            "priceHibrit": "",
-            "priceHibritAylik": "",
+            "priceHibrit": "390",
+            "priceHibritAylik": "80",
             "priceHibritDetay": "",
             "priceSatis": "2315",
-            "priceSatisAylik": "30",
+            "priceSatisAylik": "15",
             "priceSatisDetay": "1750+565",
             "translations": {
                 "de": {
@@ -389,11 +389,11 @@
             "price": "600",
             "priceAylik": "80",
             "priceDetay": "290+210",
-            "priceHibrit": "",
-            "priceHibritAylik": "",
+            "priceHibrit": "390",
+            "priceHibritAylik": "90",
             "priceHibritDetay": "",
             "priceSatis": "2515",
-            "priceSatisAylik": "30",
+            "priceSatisAylik": "15",
             "priceSatisDetay": "1950+565",
             "translations": {
                 "de": {
@@ -514,7 +514,7 @@
             "priceHibritAylik": "",
             "priceHibritDetay": "",
             "priceSatis": "2145",
-            "priceSatisAylik": "30",
+            "priceSatisAylik": "15",
             "priceSatisDetay": "1640+505",
             "translations": {
                 "de": {
@@ -803,7 +803,9 @@
             "images": [
                 "image/quorion_quorion-invictus-15/quorion-invictus-vorderseite.jpg",
                 "image/quorion_quorion-invictus-15/invictus_ansicht_schnittstellen-oben.png",
-                "image/quorion_quorion-invictus-15/invictus-kundenanzeige-kassensystem.png"
+                "image/quorion_quorion-invictus-15/invictus-kundenanzeige-kassensystem.png",
+                "image/quorion_quorion-invictus-15/invictus-scanner.jpg",
+                "image/quorion_quorion-invictus-15/ec-ger-t.jpg"
             ],
             "industries": [
                 "Imbiss",
@@ -818,15 +820,21 @@
             "offerNoHibrit": "",
             "offerNoSatis": "ANGEBOT-2025-126",
             "price": "800",
+            "priceAylik": "100",
+            "priceDetay": "290+410",
             "priceHibrit": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
             "priceSatis": "2650",
+            "priceSatisAylik": "30",
+            "priceSatisDetay": "2000+650",
             "priceType": "aylik",
             "translations": {
                 "de": {
                     "features": [
-                        "Quorion Invictus 15 + TSE 3 Jahre",
-                        "Drucker+Kundendisplay+Schublade",
-                        "Programmierung, Menükarte und Schulung",
+                        "Quorion Invictus 15 + TSE 3 Jahre+EC-Gerät",
+                        "Drucker+Kundendisplay (optional)+Schublade",
+                        "Programmierung und Bildung",
                         "Kassenmeldung an das Finanzamt"
                     ],
                     "note": "",
@@ -834,9 +842,9 @@
                 },
                 "en": {
                     "features": [
-                        "Quorion Invictus 15 + TSE 3 years",
-                        "Printer+Customer Display+Cash Drawer",
-                        "Programming, Menucard and Training",
+                        "Quorion Invictus 15 + TSE 3 years+EC-Gerät",
+                        "Printer+Customer Display (optional)+Cash Drawer",
+                        "Programming and Education",
                         "Cash register notification to the tax office"
                     ],
                     "note": "",
@@ -844,21 +852,15 @@
                 },
                 "tr": {
                     "features": [
-                        "Quorion Invictus 15 + TSE 3 senelik",
-                        "Yazici+Müsteri Ekrani+Cekmece",
-                        "Programlama, Menükarti ve Egitim",
+                        "Quorion Invictus 15 + TSE 3 senelik+EC-Gerät",
+                        "Yazici+Müsteri Ekrani (opyisonal)+Cekmece",
+                        "Programlama ve Egitim",
                         "Vergi dairesine kasa bildirimi"
                     ],
                     "note": "",
                     "slogan": "INViCTUS – das Android-Kassensystem für den professionellen Einsatz!"
                 }
-            },
-            "priceAylik": "100",
-            "priceDetay": "290+410",
-            "priceSatisAylik": "",
-            "priceSatisDetay": "2000+650",
-            "priceHibritAylik": "",
-            "priceHibritDetay": ""
+            }
         },
         {
             "brand": "Quorion",
@@ -1022,7 +1024,7 @@
                         "Programmierung+Einweisung!",
                         "Kassenmeldung beim FA!"
                     ],
-                    "note": "",
+                    "note": "Bitte wählen Sie Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Schüssel 490,00\n- Server-Client 490,00\n- Update kostenpflichtig\n- Service kostenpflichtig",
                     "slogan": "Scannerkasse für den Einzelhandel!   1870+505=2375"
                 },
                 "en": {
@@ -1032,7 +1034,7 @@
                         "Programmierung+Einweisung!",
                         "Kassenmeldung beim FA!"
                     ],
-                    "note": "",
+                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290.00\n- Lager 290.00\n- 2nd bowl 490.00\n- Server Client 490.00\n- Update kostenpflichtig\n- Service kostenpflichtig",
                     "slogan": "Scannerkasse für den Einzelhandel!   1870+505=2375"
                 },
                 "tr": {
@@ -1042,13 +1044,13 @@
                         "Programmierung+Einweisung!",
                         "Kassenmeldung beim FA!"
                     ],
-                    "note": "",
+                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Kasse 490,00\n- Server Client 490,00\n- Update kostenpflichtig\n- Service kostenpflichtig",
                     "slogan": "Scannerkasse für den Einzelhandel!   1870+505=2375"
                 }
             }
         },
         {
-            "brand": "POS",
+            "brand": "Drucker ",
             "id": 1792152356107,
             "imageFolder": "pos_80d",
             "images": [
@@ -1066,13 +1068,19 @@
                 "Market",
                 "Berber"
             ],
-            "model": "80D",
+            "model": "POS 80D",
             "offerNo": "1",
             "offerNoHibrit": "3",
             "offerNoSatis": "2",
             "price": "",
+            "priceAylik": "6",
+            "priceDetay": "",
             "priceHibrit": "180",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
             "priceSatis": "180",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "",
             "priceType": "aylik",
             "translations": {
                 "de": {
@@ -1105,16 +1113,10 @@
                     "note": "Cubic and fashionable design\nLow printing noise\nCutter jam auto-elimination\n80 mm paper\nTop/Front paper loading/exit\nVery compact : 132 (D) x 134.8 (W) x 132 (H) mm\nPrint speed 260 mm/sec\nLED Indicators of printer status\nIncluded power supply, serial & USB cable\nInterface : RS232, USB, LAN (RJ45)\nAvailable in various drivers/SDK for different platforms, such as Windows, MAC, iOS, Android, Linux, OPOS, and JavaPOS.",
                     "slogan": "Kompakt kübik yazıcı"
                 }
-            },
-            "priceAylik": "6",
-            "priceDetay": "",
-            "priceSatisAylik": "",
-            "priceSatisDetay": "",
-            "priceHibritAylik": "",
-            "priceHibritDetay": ""
+            }
         },
         {
-            "brand": "Honeywell",
+            "brand": "Scanner",
             "id": 1792152922933,
             "imageFolder": "honeywell_orbit-7190g",
             "images": [
@@ -1129,13 +1131,19 @@
                 "Market",
                 "Berber"
             ],
-            "model": "Orbit 7190g",
+            "model": "Honeywell Orbit 7190g",
             "offerNo": "11",
             "offerNoHibrit": "33",
             "offerNoSatis": "22",
             "price": "",
+            "priceAylik": "5",
+            "priceDetay": "",
             "priceHibrit": "150",
+            "priceHibritAylik": "3",
+            "priceHibritDetay": "",
             "priceSatis": "250",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "",
             "priceType": "aylik",
             "translations": {
                 "de": {
@@ -1145,7 +1153,7 @@
                         "Wählt automatisch den richtigen Scanmodus aus",
                         "Laserscanner-Kombination"
                     ],
-                    "note": "Kombination aus Laserscanner und Area Imager für Einzelhandel und Gastronomie\nFür 1D-Barcodes in der Kasse und 2D-Barcodes für Kundenanwendungen\nDrehbare Montageplatte zur einfachen Drehung zum Kunden hin\nWählt automatisch den richtigen Scanmodus aus\n1.120 Scans pro Sekunde\nUSB-Ausgang\nFarbe: Schwarz oder Weiß",
+                    "note": "Kombination aus Laserscanner und Area Imager für Einzelhandel und Gastronomie\nFür 1D-Barcodes im Kassenbereich und 2D-Barcodes für Kundenanwendungen\nDrehbare Montageplatte zur einfachen Drehung zum Kunden hin\nWählt automatisch den richtigen Scanmodus aus\n1.120 Scans pro Sekunde\nUSB-Ausgang\nFarbe: Schwarz oder Weiß",
                     "slogan": "Vielseitiger Präsentationsbrowser"
                 },
                 "en": {
@@ -1155,7 +1163,7 @@
                         "Automatically selects the correct scan mode",
                         "Laser scanner combination"
                     ],
-                    "note": "Combination of laser scanner and area imager for retail and hospitality\nFor 1D barcodes in the cash register and 2D barcodes for customer applications\nRotatable mounting plate for easy rotation towards the customer\nAutomatically selects the correct scan mode\n1,120 scans per second\nUSB output\nColor: black or white",
+                    "note": "Combination of laser scanner and area imager for retail and hospitality\nFor 1D barcodes in the checkout area and 2D barcodes for customer applications\nRotatable mounting plate for easy rotation towards the customer\nAutomatically selects the correct scan mode\n1,120 scans per second\nUSB output\nColor: black or white",
                     "slogan": "Versatile presentation browser"
                 },
                 "tr": {
@@ -1168,16 +1176,10 @@
                     "note": "Perakende ve konaklama sektörü için lazer tarayıcı ve alan görüntüleyicinin birleşimi\nKasa alanında 1D barkodlar ve müşteri uygulamaları için 2D barkodlar için\nMüşteriye doğru kolayca çevrilebilmesi için dönebilen montaj plakası\nDoğru tarama modunu otomatik olarak seçer\nSaniyede 1.120 tarama\nUSB çıkışı\nRenk: siyah veya beyaz",
                     "slogan": "Çok yönlü sunum tarayıcısı"
                 }
-            },
-            "priceAylik": "5",
-            "priceDetay": "",
-            "priceSatisAylik": "",
-            "priceSatisDetay": "",
-            "priceHibritAylik": "3",
-            "priceHibritDetay": ""
+            }
         },
         {
-            "brand": "Honeywell",
+            "brand": "Scanner",
             "id": 1792153436580,
             "imageFolder": "honeywell_1200g",
             "images": [
@@ -1192,7 +1194,7 @@
                 "Market",
                 "Berber"
             ],
-            "model": "1200g",
+            "model": "Honeywell 1200g",
             "offerNo": "33",
             "offerNoHibrit": "33",
             "offerNoSatis": "33",
@@ -1231,7 +1233,13 @@
                     "note": "",
                     "slogan": "Barkod Okuyucular"
                 }
-            }
+            },
+            "priceAylik": "",
+            "priceDetay": "",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": ""
         },
         {
             "id": 1792153734616,
@@ -1330,7 +1338,7 @@
                         "Programmierung+Einweisung!",
                         "Kassenmeldung beim FA!"
                     ],
-                    "note": "Bitte wählen Sie Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Schüssel 490,00\n- Server-Client 490,00\n- Update 11.00 Basic\n- Aktualisieren Sie Basic Plus 16.00",
+                    "note": "Bitte wählen Sie Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Schüssel 490,00\n- Server-Client 490,00\n- Update kostenpflichtig\n- Service kostenpflichtig",
                     "slogan": "Komplette Scannerkasse für den EH-BASIC!"
                 },
                 "en": {
@@ -1340,7 +1348,7 @@
                         "Programmierung+Einweisung!",
                         "Kassenmeldung beim FA!"
                     ],
-                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290.00\n- Lager 290.00\n- 2nd bowl 490.00\n- Server Client 490.00\n- Update 11.00 Basic\n- Update Basic Plus 16.00",
+                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290.00\n- Lager 290.00\n- 2nd bowl 490.00\n- Server Client 490.00\n- Update kostenpflichtig\n- Service kostenpflichtig",
                     "slogan": "Komplete Scannerkasse für den EH-BASIC!"
                 },
                 "tr": {
@@ -1350,7 +1358,7 @@
                         "Programmierung+Einweisung!",
                         "Kassenmeldung beim FA!"
                     ],
-                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Kasse 490,00\n- Server Client 490,00\n- Update 11,00 Basic\n- Update Basic Plus 16,00\n",
+                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Kasse 490,00\n- Server Client 490,00\n- Update kostenpflichtig\n- Service kostenpflichtig",
                     "slogan": "Komplette Scannerkasse für den EH-BASIC!   "
                 }
             }
@@ -1371,9 +1379,15 @@
             "offerNo": "",
             "offerNoHibrit": "",
             "offerNoSatis": "",
-            "price": "50",
+            "price": "120",
+            "priceAylik": "5",
+            "priceDetay": "",
             "priceHibrit": "10",
+            "priceHibritAylik": "5",
+            "priceHibritDetay": "",
             "priceSatis": "290",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "",
             "priceType": "aylik",
             "translations": {
                 "de": {
@@ -1406,13 +1420,7 @@
                     "note": "",
                     "slogan": "Zusatzmodul für erweiterten Funktion. der Basissoftware"
                 }
-            },
-            "priceAylik": "5",
-            "priceDetay": "",
-            "priceSatisAylik": "",
-            "priceSatisDetay": "",
-            "priceHibritAylik": "5",
-            "priceHibritDetay": ""
+            }
         },
         {
             "brand": "LaCash Modüle",
@@ -1433,9 +1441,15 @@
             "offerNo": "",
             "offerNoHibrit": "",
             "offerNoSatis": "",
-            "price": "50",
-            "priceHibrit": "5",
+            "price": "120",
+            "priceAylik": "5",
+            "priceDetay": "",
+            "priceHibrit": "150",
+            "priceHibritAylik": "5",
+            "priceHibritDetay": "",
             "priceSatis": "290,00",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "",
             "priceType": "aylik",
             "translations": {
                 "de": {
@@ -1468,13 +1482,7 @@
                     "note": "",
                     "slogan": ""
                 }
-            },
-            "priceAylik": "5",
-            "priceDetay": "",
-            "priceSatisAylik": "",
-            "priceSatisDetay": "",
-            "priceHibritAylik": "",
-            "priceHibritDetay": ""
+            }
         },
         {
             "brand": "LaCash Modüle",
@@ -1495,9 +1503,15 @@
             "offerNo": "",
             "offerNoHibrit": "",
             "offerNoSatis": "",
-            "price": "5",
-            "priceHibrit": "5",
+            "price": "120",
+            "priceAylik": "5",
+            "priceDetay": "",
+            "priceHibrit": "150",
+            "priceHibritAylik": "5",
+            "priceHibritDetay": "",
             "priceSatis": "290,00",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "",
             "priceType": "aylik",
             "translations": {
                 "de": {
@@ -1543,8 +1557,14 @@
             "offerNoHibrit": "",
             "offerNoSatis": "",
             "price": "",
-            "priceHibrit": "",
+            "priceAylik": "5",
+            "priceDetay": "",
+            "priceHibrit": "150",
+            "priceHibritAylik": "5",
+            "priceHibritDetay": "",
             "priceSatis": "250",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "",
             "priceType": "aylik",
             "translations": {
                 "de": {
@@ -1577,16 +1597,10 @@
                     "note": "",
                     "slogan": ""
                 }
-            },
-            "priceAylik": "",
-            "priceDetay": "",
-            "priceSatisAylik": "",
-            "priceSatisDetay": "",
-            "priceHibritAylik": "",
-            "priceHibritDetay": ""
+            }
         },
         {
-            "brand": "Miete Kundendisplay",
+            "brand": "Kundendisplay",
             "id": 1792509025449,
             "imageFolder": "miete-kundendisplay_vfd",
             "images": [
@@ -1598,15 +1612,22 @@
                 "Cafe",
                 "Kiosk",
                 "Spätikauf",
-                "Berber"
+                "Berber",
+                "Restaurant"
             ],
             "model": "VFD",
             "offerNo": "",
             "offerNoHibrit": "",
             "offerNoSatis": "",
-            "price": "5",
+            "price": "",
+            "priceAylik": "5",
+            "priceDetay": "",
             "priceHibrit": "50",
+            "priceHibritAylik": "5",
+            "priceHibritDetay": "",
             "priceSatis": "150",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "",
             "priceType": "aylik",
             "translations": {
                 "de": {
@@ -1642,17 +1663,12 @@
             }
         },
         {
-            "id": 1792510530513,
             "brand": "Miete Kundendisplay",
-            "model": "Kundenmonitor",
+            "id": 1792510530513,
             "imageFolder": "miete-kundendisplay_kundenmonitor",
-            "price": "10",
-            "priceSatis": "250",
-            "priceHibrit": "100",
-            "offerNo": "",
-            "offerNoSatis": "",
-            "offerNoHibrit": "",
-            "priceType": "aylik",
+            "images": [
+                "image/miete-kundendisplay_kundenmonitor/pt58-kundenmonitor.jpg"
+            ],
             "industries": [
                 "Imbiss",
                 "Market",
@@ -1661,39 +1677,50 @@
                 "Spätikauf",
                 "Berber"
             ],
-            "images": [
-                "image/miete-kundendisplay_kundenmonitor/pt58-kundenmonitor.jpg"
-            ],
+            "model": "Kundenmonitor",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "",
+            "price": "",
+            "priceAylik": "10",
+            "priceDetay": "",
+            "priceHibrit": "200",
+            "priceHibritAylik": "10",
+            "priceHibritDetay": "",
+            "priceSatis": "250",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "",
+            "priceType": "aylik",
             "translations": {
-                "tr": {
-                    "slogan": "Kundenanzeige 10 Zoll für  Transpanrenz!",
-                    "note": "",
-                    "features": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ]
-                },
                 "de": {
-                    "slogan": "Kundenanzeige 10 Zoll für Transpanrenz!",
-                    "note": "",
                     "features": [
                         "",
                         "",
                         "",
                         ""
-                    ]
+                    ],
+                    "note": "",
+                    "slogan": "Kundenanzeige 10 Zoll für  Transpanrenz!"
                 },
                 "en": {
-                    "slogan": "Kundenanzeige 10 Zoll für Transpanrenz!",
-                    "note": "",
                     "features": [
                         "",
                         "",
                         "",
                         ""
-                    ]
+                    ],
+                    "note": "",
+                    "slogan": "Kundenanzeige 10 Zoll für Transpanrenz!"
+                },
+                "tr": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": "Kundenanzeige 10 Zoll für  Transpanrenz!"
                 }
             }
         },
@@ -1717,9 +1744,15 @@
             "offerNo": "",
             "offerNoHibrit": "",
             "offerNoSatis": "",
-            "price": "90",
+            "price": "800",
+            "priceAylik": "90",
+            "priceDetay": "390+410",
             "priceHibrit": "1460",
+            "priceHibritAylik": "50",
+            "priceHibritDetay": "",
             "priceSatis": "2655",
+            "priceSatisAylik": "36",
+            "priceSatisDetay": "2150+505",
             "priceType": "aylik",
             "translations": {
                 "de": {
@@ -1729,7 +1762,7 @@
                         "PROGRAMMIERUNG UND EINWEISUNG!",
                         "Kassenmeldung beim FA!"
                     ],
-                    "note": "Optional:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Schüssel 490,00\n- Server-Client 490,00\n- Update 11.00 Basic\n- Aktualisieren Sie Basic Plus 16.00",
+                    "note": "Bitte wählen Sie Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Schüssel 490,00\n- Server-Client 490,00\n- Update kostenpflichtig\n- Service kostenpflichtig",
                     "slogan": "Komplette Scannerkasse für den EH-BASIC!   2150+505=2655"
                 },
                 "en": {
@@ -1739,7 +1772,7 @@
                         "PROGRAMMIERUNG UND EINWEISUNG!",
                         "Kassenmeldung beim FA!"
                     ],
-                    "note": "Optional:\n- Update auf Basic PLUS 290,00\n- ZVT 290.00\n- Lager 290.00\n- 2nd bowl 490.00\n- Server Client 490.00\n- Update 11.00 Basic\n- Update Basic Plus 16.00",
+                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290.00\n- Lager 290.00\n- 2nd bowl 490.00\n- Server Client 490.00\n- Update kostenpflichtig\n- Service kostenpflichtig",
                     "slogan": "Komplete Scannerkasse für den EH-BASIC!   2150+505=2655"
                 },
                 "tr": {
@@ -1749,77 +1782,71 @@
                         "PROGRAMMIERUNG UND EINWEISUNG!",
                         "Kassenmeldung beim FA!"
                     ],
-                    "note": "Optional:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Kasse 490,00\n- Server Client 490,00\n- Update 11,00 Basic\n- Update Basic Plus 16,00\n",
+                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Kasse 490,00\n- Server Client 490,00\n- Update kostenpflichtig\n- Service kostenpflichtig",
                     "slogan": "Komplette Scannerkasse für den EH-BASIC!   2150+505=2655"
-                }
-            },
-            "priceAylik": "",
-            "priceDetay": "390+410",
-            "priceSatisAylik": "36",
-            "priceSatisDetay": "2150+505",
-            "priceHibritAylik": "50",
-            "priceHibritDetay": ""
-        },
-        {
-            "id": 1792606323366,
-            "brand": "Quorion",
-            "model": "Handelnd",
-            "imageFolder": "quorion_handeld",
-            "price": "50",
-            "priceAylik": "20",
-            "priceDetay": "",
-            "priceSatis": "250",
-            "priceSatisAylik": "5",
-            "priceSatisDetay": "",
-            "priceHibrit": "",
-            "priceHibritAylik": "",
-            "priceHibritDetay": "",
-            "offerNo": "",
-            "offerNoSatis": "",
-            "offerNoHibrit": "",
-            "priceType": "aylik",
-            "industries": [
-                "Restaurant",
-                "Cafe"
-            ],
-            "images": [
-                "image/quorion_handeld/kasse_iron_restaurant_handlennd_solo_2.jpeg"
-            ],
-            "translations": {
-                "tr": {
-                    "slogan": "",
-                    "note": "",
-                    "features": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ]
-                },
-                "de": {
-                    "slogan": "",
-                    "note": "",
-                    "features": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ]
-                },
-                "en": {
-                    "slogan": "",
-                    "note": "",
-                    "features": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ]
                 }
             }
         },
         {
-            "brand": "Quorion",
+            "brand": "Mobile Kellner-Handy",
+            "id": 1792606323366,
+            "imageFolder": "quorion_handeld",
+            "images": [
+                "image/quorion_handeld/kasse_iron_restaurant_handlennd_solo_2.jpeg"
+            ],
+            "industries": [
+                "Restaurant",
+                "Cafe"
+            ],
+            "model": "Handelnd",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "",
+            "price": "50",
+            "priceAylik": "15",
+            "priceDetay": "",
+            "priceHibrit": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
+            "priceSatis": "250",
+            "priceSatisAylik": "5",
+            "priceSatisDetay": "",
+            "priceType": "aylik",
+            "translations": {
+                "de": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "en": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "tr": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                }
+            }
+        },
+        {
+            "brand": "Quorion Q Order",
             "id": 1792606487021,
             "imageFolder": "quorion_q-order",
             "images": [
@@ -1834,7 +1861,7 @@
             "offerNoHibrit": "",
             "offerNoSatis": "",
             "price": "100",
-            "priceAylik": "10",
+            "priceAylik": "20",
             "priceDetay": "",
             "priceHibrit": "",
             "priceHibritAylik": "",
@@ -1875,6 +1902,617 @@
                     "slogan": ""
                 }
             }
+        },
+        {
+            "id": 1796658306031,
+            "brand": "RCH",
+            "model": "Iron+PRINT",
+            "imageFolder": "rch_iron",
+            "price": "",
+            "priceAylik": "",
+            "priceDetay": "",
+            "priceSatis": "2703",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "2138/565",
+            "priceHibrit": "390",
+            "priceHibritAylik": "90",
+            "priceHibritDetay": "",
+            "offerNo": "",
+            "offerNoSatis": "",
+            "offerNoHibrit": "",
+            "priceType": "aylik",
+            "industries": [
+                "Imbiss",
+                "Restaurant",
+                "Cafe"
+            ],
+            "images": [
+                "image/rch_iron/cassa-at15-iron-print-rt-rch-compatta.webp"
+            ],
+            "translations": {
+                "tr": {
+                    "slogan": "",
+                    "note": "Inkl. Programmierung und Schulung",
+                    "features": [
+                        "RCH + Print 15 Zoll",
+                        "Bondrucker Integriert",
+                        "Kassenlade",
+                        "TSE 5 Jahre"
+                    ]
+                },
+                "de": {
+                    "slogan": "",
+                    "note": "inkl. Programmierung und Schulung",
+                    "features": [
+                        "RCH + Druck 15 Zoll",
+                        "Bondrucker Integriert",
+                        "kassenlade",
+                        "TSE 5 Jahre"
+                    ]
+                },
+                "en": {
+                    "slogan": "",
+                    "note": "Incl. Programmierung and Schulung",
+                    "features": [
+                        "RCH + Print 15 Zoll",
+                        "Bondrucker Integriert",
+                        "kassenlade",
+                        "TSE 5 Jahre"
+                    ]
+                }
+            }
+        },
+        {
+            "id": 1796658773823,
+            "brand": "RCH",
+            "model": "IRON",
+            "imageFolder": "rch_iron",
+            "price": "",
+            "priceAylik": "",
+            "priceDetay": "",
+            "priceSatis": "2703",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "2138/565",
+            "priceHibrit": "800",
+            "priceHibritAylik": "90",
+            "priceHibritDetay": "",
+            "offerNo": "",
+            "offerNoSatis": "",
+            "offerNoHibrit": "",
+            "priceType": "aylik",
+            "industries": [
+                "Imbiss",
+                "Restaurant",
+                "Cafe",
+                "Kiosk",
+                "Spätikauf"
+            ],
+            "images": [
+                "image/rch_iron/at15iron800x600-copertinapng-800x580-c-center.webp"
+            ],
+            "translations": {
+                "tr": {
+                    "slogan": "",
+                    "note": "Inkl. Programmierung und Schulung",
+                    "features": [
+                        "IRON 15 Zoll + Externer Bondrucker",
+                        "TSE 5 Jahre",
+                        "Kassenlade",
+                        ""
+                    ]
+                },
+                "de": {
+                    "slogan": "",
+                    "note": "inkl. Programmierung und Schulung",
+                    "features": [
+                        "IRON 15 Zoll + Externer Bondrucker",
+                        "TSE 5 Jahre",
+                        "kassenlade",
+                        ""
+                    ]
+                },
+                "en": {
+                    "slogan": "",
+                    "note": "Incl. Programmierung and Schulung",
+                    "features": [
+                        "IRON 15 Zoll + Externer Bondrucker",
+                        "TSE 5 Jahre",
+                        "kassenlade",
+                        ""
+                    ]
+                }
+            }
+        },
+        {
+            "brand": "Netzwerk ",
+            "id": 1796818644229,
+            "imageFolder": "netzwerk_netzwereinstellung",
+            "images": [
+                "image/netzwerk_netzwereinstellung/netzwerk.jpg"
+            ],
+            "industries": [
+                "Restaurant",
+                "Cafe",
+                "Imbiss"
+            ],
+            "model": "Netzwereinstellung",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "",
+            "price": "",
+            "priceAylik": "",
+            "priceDetay": "",
+            "priceHibrit": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
+            "priceSatis": "250,0",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "",
+            "priceType": "aylik",
+            "translations": {
+                "de": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "en": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "tr": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                }
+            }
+        },
+        {
+            "brand": "Leasingrückläufer",
+            "id": 1796892475418,
+            "imageFolder": "leasingruckl-ufer_olympia-touch-200",
+            "images": [
+                "image/leasingruckl-ufer_olympia-touch-200/touch_200_black_vorne_tse.jpg"
+            ],
+            "industries": [
+                "Imbiss",
+                "Spätikauf",
+                "Restaurant",
+                "Berber",
+                "Cafe"
+            ],
+            "model": "Olympia Touch 200",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "",
+            "price": "",
+            "priceAylik": "",
+            "priceDetay": "",
+            "priceHibrit": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
+            "priceSatis": "900",
+            "priceSatisAylik": "",
+            "priceSatisDetay": "585/315",
+            "priceType": "aylik",
+            "translations": {
+                "de": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "en": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "tr": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                }
+            }
+        },
+        {
+            "brand": "Angebot des Monats",
+            "id": 1796893632073,
+            "imageFolder": "leasingruckl-ufer_rch-iron-15-zoll",
+            "images": [
+                "image/leasingruckl-ufer_rch-iron-15-zoll/at15iron800x600-de5.webp",
+                "image/leasingruckl-ufer_rch-iron-15-zoll/kasse_iron_restaurant_drucker.jpeg",
+                "image/leasingruckl-ufer_rch-iron-15-zoll/at15iron800x600-copertinapng-800x580-c-center.webp"
+            ],
+            "industries": [
+                "Imbiss",
+                "Restaurant",
+                "Kiosk",
+                "Spätikauf",
+                "Berber",
+                "Cafe"
+            ],
+            "model": "RCH IRON 15 Zoll",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "",
+            "price": "",
+            "priceAylik": "",
+            "priceDetay": "",
+            "priceHibrit": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
+            "priceSatis": "2403",
+            "priceSatisAylik": "30",
+            "priceSatisDetay": "1838/565",
+            "priceType": "aylik",
+            "translations": {
+                "de": {
+                    "features": [
+                        "RCH Eisen 15 Zoll",
+                        "Bondrucker+Kassenlade",
+                        "TSE für Jahre",
+                        "Einstellung+Kassenmeldung"
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "en": {
+                    "features": [
+                        "RCH Iron 15 Zoll",
+                        "Bondrucker+Kassenlade",
+                        "TSE for Jahre",
+                        "Einstellung+Kassenmeldung"
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "tr": {
+                    "features": [
+                        "RCH Iron 15 Zoll",
+                        "Bondrucker+Kassenlade",
+                        "TSE für Jahre",
+                        "Einstellung+Kassenmeldung"
+                    ],
+                    "note": "",
+                    "slogan": ""
+                }
+            }
+        },
+        {
+            "id": 1796896448008,
+            "brand": "Angebot des Monats",
+            "model": "RCH IRON+Print",
+            "imageFolder": "angebot-des-monats_rch-iron-print",
+            "price": "",
+            "priceAylik": "",
+            "priceDetay": "",
+            "priceSatis": "2403",
+            "priceSatisAylik": "30",
+            "priceSatisDetay": "1838/565",
+            "priceHibrit": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
+            "offerNo": "",
+            "offerNoSatis": "",
+            "offerNoHibrit": "",
+            "priceType": "aylik",
+            "industries": [
+                "Imbiss",
+                "Restaurant",
+                "Spätikauf",
+                "Berber",
+                "Cafe"
+            ],
+            "images": [
+                "image/angebot-des-monats_rch-iron-print/at15ironprint_png960x960_cover-lbox-600x600-ffffff.jpg",
+                "image/angebot-des-monats_rch-iron-print/at15_iron_print_800x600-04.jpg",
+                "image/angebot-des-monats_rch-iron-print/at15_iron_print_800x600-02.jpg"
+            ],
+            "translations": {
+                "tr": {
+                    "slogan": "",
+                    "note": "",
+                    "features": [
+                        "RCH Iron+Print",
+                        "Kassenlade",
+                        "TSE 5 Jahre ",
+                        "Einstellung+Kassenmeldung"
+                    ]
+                },
+                "de": {
+                    "slogan": "",
+                    "note": "",
+                    "features": [
+                        "RCH Eisen+Druck",
+                        "kassenlade",
+                        "TSE 5 Jahre",
+                        "Einstellung+Kassenmeldung"
+                    ]
+                },
+                "en": {
+                    "slogan": "",
+                    "note": "",
+                    "features": [
+                        "RCH Iron+Print",
+                        "kassenlade",
+                        "TSE 5 Jahre",
+                        "Einstellung+Kassenmeldung"
+                    ]
+                }
+            }
+        },
+        {
+            "brand": "Mobile APP",
+            "id": 1796896867657,
+            "imageFolder": "mobile-app_lpmobile",
+            "images": [
+                "image/mobile-app_lpmobile/lpmobileapp-kopya.jpg"
+            ],
+            "industries": [
+                "Restaurant",
+                "Imbiss",
+                "Cafe"
+            ],
+            "model": "LpMobile",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "",
+            "price": "100",
+            "priceAylik": "20",
+            "priceDetay": "",
+            "priceHibrit": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
+            "priceSatis": "600",
+            "priceSatisAylik": "10",
+            "priceSatisDetay": "",
+            "priceType": "aylik",
+            "translations": {
+                "de": {
+                    "features": [
+                        "LPMobile",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "en": {
+                    "features": [
+                        "LPMobile",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "tr": {
+                    "features": [
+                        "LPMobile ",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                }
+            }
+        },
+        {
+            "brand": "Mobile APP",
+            "id": 1796898691321,
+            "imageFolder": "mobile-app_q-order-1-lizenz",
+            "images": [
+                "image/mobile-app_q-order-1-lizenz/qorder.png",
+                "image/mobile-app_q-order-1-lizenz/q-order.jpg",
+                "image/mobile-app_q-order-1-lizenz/qorder.webp"
+            ],
+            "industries": [
+                "Restaurant",
+                "Imbiss",
+                "Cafe"
+            ],
+            "model": "Q-Order 1 Lizenz",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "",
+            "price": "100",
+            "priceAylik": "20",
+            "priceDetay": "",
+            "priceHibrit": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
+            "priceSatis": "600",
+            "priceSatisAylik": "10",
+            "priceSatisDetay": "",
+            "priceType": "aylik",
+            "translations": {
+                "de": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "en": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "tr": {
+                    "features": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                }
+            }
+        },
+        {
+            "brand": "Lacash",
+            "id": 1796901315768,
+            "imageFolder": "lacash_einzelhandel-cube-basic-kopya-1",
+            "images": [
+                "image/lacash_einzelhandel-mini/s-l1600-1.webp",
+                "image/lacash_einzelhandel-mini/s-l1600.webp",
+                "image/lacash_einzelhandel-mini/einzelhandel-kopya.png",
+                "image/lacash_einzelhandel-mini/lacash-basic-premium.jpg"
+            ],
+            "industries": [
+                "Market",
+                "Kiosk",
+                "Spätikauf",
+                "Imbiss",
+                "Cafe"
+            ],
+            "model": "Einzelhandel CUBE Basic Kopya 1",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "ANGEBOT-2025-128",
+            "price": "800",
+            "priceAylik": "90",
+            "priceDetay": "390+410",
+            "priceHibrit": "1180",
+            "priceHibritAylik": "50",
+            "priceHibritDetay": "",
+            "priceSatis": "2375 ",
+            "priceSatisAylik": "36",
+            "priceSatisDetay": "1870+505",
+            "priceType": "aylik",
+            "translations": {
+                "de": {
+                    "features": [
+                        "CUBE+BASIS-SOFTWARE+TSE!",
+                        "Bondrucker+Schublade+Scanner!",
+                        "Programmierung+Einweisung!",
+                        "Kassenmeldung beim FA!"
+                    ],
+                    "note": "Bitte wählen Sie Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Schüssel 490,00\n- Server-Client 490,00\n- Update kostenpflichtig\n- Service kostenpflichtig",
+                    "slogan": "Scannerkasse für den Einzelhandel!   1870+505=2375"
+                },
+                "en": {
+                    "features": [
+                        "CUBE+BASIS-SOFTWARE+TSE!",
+                        "Bondrucker+Schublade+Scanner!",
+                        "Programmierung+Einweisung!",
+                        "Kassenmeldung beim FA!"
+                    ],
+                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290.00\n- Lager 290.00\n- 2nd bowl 490.00\n- Server Client 490.00\n- Update kostenpflichtig\n- Service kostenpflichtig",
+                    "slogan": "Scannerkasse für den Einzelhandel!   1870+505=2375"
+                },
+                "tr": {
+                    "features": [
+                        "CUBE+BASIS-SOFTWARE+TSE!",
+                        "Bondrucker+Schublade+Scanner!",
+                        "Programmierung+Einweisung!",
+                        "Kassenmeldung beim FA!"
+                    ],
+                    "note": "Bitte wähle Optionen aus:\n- Update auf Basic PLUS 290,00\n- ZVT 290,00\n- Lager 290,00\n- 2. Kasse 490,00\n- Server Client 490,00\n- Update kostenpflichtig\n- Service kostenpflichtig",
+                    "slogan": "Scannerkasse für den Einzelhandel!   1870+505=2375"
+                }
+            }
+        },
+        {
+            "brand": "Mobile APP",
+            "id": 1796905892256,
+            "imageFolder": "mobile-app_lpmobile-kopya-1",
+            "images": [
+                "image/mobile-app_lpmobile/lpmobileapp-kopya.jpg",
+                "image/mobile-app_lpmobile-kopya-1/kasse_iron_restaurant_handlennd_solo_2.jpeg"
+            ],
+            "industries": [
+                "Restaurant",
+                "Imbiss",
+                "Cafe"
+            ],
+            "model": "RCH Mobile 1xLizenz",
+            "offerNo": "",
+            "offerNoHibrit": "",
+            "offerNoSatis": "",
+            "price": "",
+            "priceAylik": "",
+            "priceDetay": "",
+            "priceHibrit": "",
+            "priceHibritAylik": "",
+            "priceHibritDetay": "",
+            "priceSatis": "350",
+            "priceSatisAylik": "10",
+            "priceSatisDetay": "",
+            "priceType": "aylik",
+            "translations": {
+                "de": {
+                    "features": [
+                        "LPMobile",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "en": {
+                    "features": [
+                        "LPMobile",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                },
+                "tr": {
+                    "features": [
+                        "LPMobile ",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "note": "",
+                    "slogan": ""
+                }
+            }
         }
     ],
     "brands": [
@@ -1889,7 +2527,16 @@
         "Honeywell",
         "Epson",
         "LaCash Modüle",
-        "Miete Kundendisplay"
+        "Miete Kundendisplay",
+        "Scanner",
+        "Kundendisplay",
+        "Quorion Q Order",
+        "Drucker ",
+        "Netzwerk ",
+        "Mobile Kellner-Handy",
+        "Leasingrückläufer",
+        "Angebot des Monats",
+        "Mobile APP"
     ],
     "industries": [
         "Imbiss",
@@ -1900,6 +2547,6 @@
         "Market",
         "Cafe"
     ],
-    "version": 1792606757669,
-    "lastModified": "2026-10-21T18:19:17.669784"
+    "version": 1796906038946,
+    "lastModified": "2026-12-10T12:33:58.946735"
 };
