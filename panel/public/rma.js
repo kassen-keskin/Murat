@@ -180,14 +180,27 @@ async function generateRmaPdfDoc() {
         });
     }
 
-    // Set Signature Block
+    // Set Signature & Stamp Block
     const imzaEkleChecked = document.getElementById('rmaImzaEkle')?.checked;
     const signatureBlock = document.getElementById('rmaPrintSignatureBlock');
+    const signatureInner = document.getElementById('rmaPrintSignatureInner');
     const sigImg = document.getElementById('rmaPrintSignatureImg');
     const sigName = document.getElementById('rmaPrintSignatureName');
-    
+    const stampWrap = document.getElementById('rmaPrintStampWrap');
+    const stampImg = document.getElementById('rmaPrintStampImg');
+
+    if (imzaEkleChecked || rmaDamgaSelected) {
+        if (signatureBlock) signatureBlock.style.display = 'flex';
+    } else {
+        if (signatureBlock) signatureBlock.style.display = 'none';
+    }
+
+    if (stampWrap) {
+        stampWrap.style.display = rmaDamgaSelected ? 'block' : 'none';
+    }
+
     if (imzaEkleChecked) {
-        if (signatureBlock) signatureBlock.style.display = 'block';
+        if (signatureInner) signatureInner.style.display = 'inline-block';
         if (sigName) {
             const personelName = document.getElementById('rmaImzaPersonel')?.value || getRmaLoggedInUserName();
             sigName.textContent = personelName;
@@ -199,8 +212,15 @@ async function generateRmaPdfDoc() {
             sigImg.style.display = 'none';
         }
     } else {
-        if (signatureBlock) signatureBlock.style.display = 'none';
+        if (signatureInner) signatureInner.style.display = 'none';
         if (sigImg) sigImg.style.display = 'none';
+    }
+
+    if (rmaDamgaSelected && stampImg && !stampImg.complete) {
+        await new Promise((resolve) => {
+            stampImg.onload = resolve;
+            stampImg.onerror = resolve;
+        });
     }
 
     // Make visible briefly for html2canvas
@@ -545,11 +565,31 @@ function onRmaCustomerChange() {
     }
 }
 
-// ---- RMA Signature Canvas & User Helpers ----
+// ---- RMA Signature Canvas, Stamp & User Helpers ----
 let rmaImzaCanvas = null;
 let rmaImzaCtx = null;
 let rmaImzaDrawing = false;
 let rmaImzaInited = false;
+let rmaDamgaSelected = false;
+
+function toggleRmaDamga() {
+    rmaDamgaSelected = !rmaDamgaSelected;
+    const btn = document.getElementById('btnRmaDamga');
+    if (btn) {
+        btn.setAttribute('aria-pressed', rmaDamgaSelected ? 'true' : 'false');
+        if (rmaDamgaSelected) {
+            btn.classList.remove('secondary');
+            btn.classList.add('primary');
+            btn.style.boxShadow = '0 0 0 2px var(--secondary-color)';
+            btn.innerHTML = '✅ Kassen Keskin Damga';
+        } else {
+            btn.classList.remove('primary');
+            btn.classList.add('secondary');
+            btn.style.boxShadow = '';
+            btn.innerHTML = '🔖 Kassen Keskin Damga';
+        }
+    }
+}
 
 function getRmaLoggedInUserName() {
     try {

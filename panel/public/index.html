@@ -2390,6 +2390,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 <div class="pdf-row" style="margin-top: 25px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
                     <button class="btn-s teal lg" onclick="rmaPdfOlustur()">📄 PDF Oluştur ve İndir</button>
                     <button class="btn-s secondary lg" id="btnRmaSaveServer" onclick="rmaKlasoruneKaydet()">📁 RMA Klasörüne Kaydet</button>
+                    <button type="button" class="btn-s secondary lg" id="btnRmaDamga" aria-pressed="false" onclick="toggleRmaDamga()">🔖 Kassen Keskin Damga</button>
                 </div>
                 
                 <div id="rmaSavedPathContainer" style="display:none; margin-top: 15px; padding: 12px 18px; border-radius: 8px; background: rgba(0, 150, 136, 0.08); border: 1px solid rgba(0, 150, 136, 0.35); text-align: left; font-size: 13px; line-height: 1.5; color: var(--text-color, #222); word-break: break-all;">
@@ -2427,9 +2428,12 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                         <ol id="rmaPrintItemsList" style="margin: 0; padding-left: 20px; font-size: 12pt; line-height: 1.4;"></ol>
                     </div>
 
-                    <!-- İmza Bölümü (PDF) -->
-                    <div id="rmaPrintSignatureBlock" style="display: none; margin-top: 30px; text-align: right;">
-                        <div style="display: inline-block; text-align: center; min-width: 220px;">
+                    <!-- İmza ve Damga Bölümü (PDF) -->
+                    <div id="rmaPrintSignatureBlock" style="display: none; margin-top: 30px; justify-content: flex-end; align-items: flex-end; gap: 24px;">
+                        <div id="rmaPrintStampWrap" style="display: none; text-align: center;">
+                            <img id="rmaPrintStampImg" src="/stempeln.png" style="width: 39mm; max-width: 150px; height: auto; display: block;" alt="Kassen Keskin Damga">
+                        </div>
+                        <div id="rmaPrintSignatureInner" style="display: none; text-align: center; min-width: 220px;">
                             <div id="rmaPrintSignatureImgWrap" style="margin-bottom: 5px;">
                                 <img id="rmaPrintSignatureImg" src="" style="max-height: 70px; max-width: 200px; display: none; margin: 0 auto;">
                             </div>
