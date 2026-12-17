@@ -3702,10 +3702,10 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 return ['BelgeNo', 'BelgeTarigi', 'KundenNo', 'Firma', 'InhabeName', 'FirmaAdress', 'BorcToplami'];
             }
             if (currentTab === 'custom') {
-                return ['KundenNr', 'Firma', 'InhabeName', 'KundenKategorie', 'KundenGruppe', 'TamKontrolTarihi', 'TSEBitisTarihi', 'EcCihazi', 'Servis', 'KasaSayisi', 'SeriKodluKasaSayisi', 'ElsterSayisi', 'BorcToplami', 'BorcTarihi', 'BorcTarihiGunSayisi', 'AuftragSayisi'];
+                return ['KundenNr', 'Firma', 'InhabeName', 'KundenKategorie', 'KundenGruppe', 'TamKontrolTarihi', 'TSEBitisTarihi', 'ElsterDurumu', 'EcCihazi', 'Servis', 'KasaSayisi', 'SeriKodluKasaSayisi', 'ElsterSayisi', 'BorcToplami', 'BorcTarihi', 'BorcTarihiGunSayisi', 'AuftragSayisi'];
             }
             // For rental tab, use specific ordering and exclude Tel/Mobil
-            return ['KundenNr', 'Firma', 'InhabeName', 'KundenKategorie', 'KundenGruppe', 'TamKontrolTarihi', 'TSEBitisTarihi', 'EcCihazi', 'Servis', 'PLZ', 'Strasse', 'LisansNo'];
+            return ['KundenNr', 'Firma', 'InhabeName', 'KundenKategorie', 'KundenGruppe', 'TamKontrolTarihi', 'TSEBitisTarihi', 'ElsterDurumu', 'EcCihazi', 'Servis', 'PLZ', 'Strasse', 'LisansNo'];
         }
 
         function renderCards(data) {
