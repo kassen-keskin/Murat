@@ -93,8 +93,9 @@ select
     KK.cName as KundenKategorie,    
     FORMAT(CAST(ISNULL(KEF246.dWertDateTime,'') AS DATETIME), 'dd.MM.yyyy') as [TSEBitisTarihi],
     ISNULL(RIGHT(KEF247.cWertVarchar, 9),'') as [TSEBIS],
-    (KEF248.cWertVarchar + '-' + KEF252.cWertVarchar) as [EcCihazi]
-
+    (KEF248.cWertVarchar + '-' + KEF252.cWertVarchar) as [EcCihazi],
+    K.kKundenGruppe,
+    (KEF255.cWertVarchar) as [ElsterDurumu]
 FROM dbo.tkunde as K with(nolock)
 INNER JOIN dbo.tAdresse as KA with(nolock) ON (KA.kKunde = K.kKunde) AND (KA.nStandard = 1) AND (KA.nTyp = 1)
 LEFT OUTER JOIN dbo.tKundenKategorie as KK with(nolock) on KK.kKundenKategorie = K.kKundenKategorie
@@ -105,9 +106,8 @@ LEFT OUTER JOIN [Kunde].[tKundeEigenesFeld] 	as KEF246 with(nolock) on KEF246.kK
 LEFT OUTER JOIN [Kunde].[tKundeEigenesFeld] 	as KEF247 with(nolock) on KEF247.kKunde = K.kKunde and KEF247.kAttribut = 247
 LEFT OUTER JOIN [Kunde].[tKundeEigenesFeld] 	as KEF248 with(nolock) on KEF248.kKunde = K.kKunde and KEF248.kAttribut = 248
 LEFT OUTER JOIN [Kunde].[tKundeEigenesFeld] 	as KEF252 with(nolock) on KEF252.kKunde = K.kKunde and KEF252.kAttribut = 252
+LEFT OUTER JOIN [Kunde].[tKundeEigenesFeld] 	as KEF255 with(nolock) on KEF255.kKunde = K.kKunde and KEF255.kAttribut = 255
 where 1=1
 --and K.cKundenNr = '2932'
 --order by kKunde desc
 GO
-
-

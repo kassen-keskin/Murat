@@ -25,6 +25,7 @@ SELECT
 			when 250 then A.cGruppeName + ' ' + ATS.cName + ' = ' + KEF.cWertVarchar --EC-IP
 			when 251 then A.cGruppeName + ' ' + ATS.cName + ' = ' + KEF.cWertVarchar --EC-pass
 			when 252 then A.cGruppeName + ' ' + ATS.cName + ' = ' + KEF.cWertVarchar --EC-model
+			when 255 then A.cGruppeName + ' ' + ATS.cName + ' = ' + KEF.cWertVarchar --ELSTER Durumu
 		else ATS.cName
 		end 
 		 + CHAR(13) + CHAR(10)

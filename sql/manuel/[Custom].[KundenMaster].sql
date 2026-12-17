@@ -46,7 +46,14 @@ SELECT
 		from [Custom].[KundenEcCihazi] as EC with(nolock)
 		where EC.kKunde = M.kKunde
 
-	) as EcCihazi    
+	) as EcCihazi,
+
+    (
+		select top 1 ED.ElsterDurumu
+		from [Custom].[ElsterDurumu] as ED with(nolock)
+		where ED.kKunde = M.kKunde
+
+	) as ElsterDurumu
 
 
 FROM Kunde.lvKunde AS M WITH (NOLOCK)
