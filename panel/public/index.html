@@ -1506,6 +1506,7 @@
                             <option value="harita">🗺️ Müşteri Haritası</option>
                             <option value="aylik">🧾 Aylık Fatura</option>
                             <option value="faturasizlar">📝 AF / FS</option>
+                            <option value="ayinodemeleri">💰 Ayın Ödemeleri</option>
                         </optgroup>
                         <optgroup label="SATIŞ &amp; BELGELER">
                             <option value="satis">🛒 Satış</option>
@@ -1559,6 +1560,11 @@
                             <div id="tabFaturasizlar" class="tab-item module-menu-item" data-tab="faturasizlar" onclick="selectModule('faturasizlar')">
                                 <span class="item-icon">📝</span>
                                 <span class="item-name">AF / FS</span>
+                                <span class="item-check">✓</span>
+                            </div>
+                            <div id="tabAyinOdemeleri" class="tab-item module-menu-item" data-tab="ayinodemeleri" onclick="selectModule('ayinodemeleri')">
+                                <span class="item-icon">💰</span>
+                                <span class="item-name">Ayın Ödemeleri</span>
                                 <span class="item-check">✓</span>
                             </div>
 
@@ -1676,6 +1682,42 @@
 
                 <input type="radio" id="modeAcikFatura" name="faturasizMode" value="acikfatura" class="toggle-option" onchange="switchFaturasizMode(this.value)">
                 <label for="modeAcikFatura" class="toggle-label">Açık Faturalar</label>
+            </div>
+
+            <div id="ayinOdemeleriControls" style="display: none; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <div class="filter-group" style="margin: 0;">
+                    <label class="filter-label" for="ayinOdemeYil">Yıl</label>
+                    <select id="ayinOdemeYil" class="filter-select" onchange="onAyinOdemeFilterChange()"></select>
+                </div>
+                <div class="filter-group" style="margin: 0;">
+                    <label class="filter-label" for="ayinOdemeAy">Ay</label>
+                    <select id="ayinOdemeAy" class="filter-select" onchange="onAyinOdemeFilterChange()">
+                        <option value="1">01 - Ocak</option>
+                        <option value="2">02 - Şubat</option>
+                        <option value="3">03 - Mart</option>
+                        <option value="4">04 - Nisan</option>
+                        <option value="5">05 - Mayıs</option>
+                        <option value="6">06 - Haziran</option>
+                        <option value="7">07 - Temmuz</option>
+                        <option value="8">08 - Ağustos</option>
+                        <option value="9">09 - Eylül</option>
+                        <option value="10">10 - Ekim</option>
+                        <option value="11">11 - Kasım</option>
+                        <option value="12">12 - Aralık</option>
+                    </select>
+                </div>
+                <div class="filter-group" style="margin: 0;">
+                    <label class="filter-label" style="display: flex; align-items: center; gap: 6px; cursor: pointer;" title="Seçilen ayın 1'inden önce kesilmiş faturaların bu ay yapılan ödemeleri">
+                        <input type="checkbox" id="ayinOdemeOncekiFatura" style="width: 18px; height: 18px; cursor: pointer;" onchange="onAyinOdemeModeToggle('previous')">
+                        Önceki Ayların Faturaları
+                    </label>
+                </div>
+                <div class="filter-group" style="margin: 0;">
+                    <label class="filter-label" style="display: flex; align-items: center; gap: 6px; cursor: pointer;" title="Seçilen ay içinde kesilmiş faturaların yine bu ay yapılan ödemeleri">
+                        <input type="checkbox" id="ayinOdemeAyniAyFatura" style="width: 18px; height: 18px; cursor: pointer;" onchange="onAyinOdemeModeToggle('same')">
+                        Aynı Ayın Faturaları
+                    </label>
+                </div>
             </div>
 
             <div class="filter-group">
@@ -2753,8 +2795,63 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             rental: [],
             custom: [],
             aylik: [],
-            faturasizlar: []
+            faturasizlar: [],
+            ayinodemeleri: []
         };
+        let ayinOdemeInitialized = false;
+
+        function initAyinOdemeleriControls() {
+            if (ayinOdemeInitialized) return;
+            const yilSelect = document.getElementById('ayinOdemeYil');
+            const aySelect = document.getElementById('ayinOdemeAy');
+            if (!yilSelect || !aySelect) return;
+
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const currentMonth = now.getMonth() + 1;
+
+            yilSelect.innerHTML = '';
+            for (let y = currentYear + 1; y >= 2020; y--) {
+                const opt = document.createElement('option');
+                opt.value = String(y);
+                opt.textContent = String(y);
+                yilSelect.appendChild(opt);
+            }
+            yilSelect.value = String(currentYear);
+            aySelect.value = String(currentMonth);
+            ayinOdemeInitialized = true;
+        }
+
+        function getAyinOdemeParams() {
+            initAyinOdemeleriControls();
+            const now = new Date();
+            const year = document.getElementById('ayinOdemeYil')?.value || String(now.getFullYear());
+            const month = document.getElementById('ayinOdemeAy')?.value || String(now.getMonth() + 1);
+            const prevChecked = document.getElementById('ayinOdemeOncekiFatura')?.checked;
+            const sameChecked = document.getElementById('ayinOdemeAyniAyFatura')?.checked;
+            let mode = 'all';
+            if (prevChecked) mode = 'previous';
+            else if (sameChecked) mode = 'same';
+            return { year, month, mode };
+        }
+
+        async function onAyinOdemeModeToggle(source) {
+            const prevEl = document.getElementById('ayinOdemeOncekiFatura');
+            const sameEl = document.getElementById('ayinOdemeAyniAyFatura');
+            if (source === 'previous' && prevEl?.checked && sameEl) {
+                sameEl.checked = false;
+            } else if (source === 'same' && sameEl?.checked && prevEl) {
+                prevEl.checked = false;
+            }
+            await onAyinOdemeFilterChange();
+        }
+
+        async function onAyinOdemeFilterChange() {
+            if (currentTab !== 'ayinodemeleri') return;
+            columnFilters = {};
+            await loadTabDataIfNeeded('ayinodemeleri');
+            applyFilters();
+        }
         let currentTab = 'tickets';
         let currentViewMode = 'listgrid';
         let faturasizSubMode = 'faturasiz'; // 'faturasiz' | 'acikfatura'
@@ -2801,6 +2898,12 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 await fetchData('faturasizlar', url);
                 return;
             }
+            if (tab === 'ayinodemeleri') {
+                const { year, month, mode } = getAyinOdemeParams();
+                const url = `/api/ayin-odemeleri?year=${encodeURIComponent(year)}&month=${encodeURIComponent(month)}&mode=${encodeURIComponent(mode)}`;
+                await fetchData('ayinodemeleri', url);
+                return;
+            }
         }
 
         async function switchFaturasizMode(mode) {
@@ -2828,6 +2931,10 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             } else if (currentTab === 'faturasizlar') {
                 const url = faturasizSubMode === 'acikfatura' ? '/api/acik-faturalar' : '/api/faturasiz-siparisler';
                 await fetchData('faturasizlar', url);
+            } else if (currentTab === 'ayinodemeleri') {
+                const { year, month, mode } = getAyinOdemeParams();
+                const url = `/api/ayin-odemeleri?year=${encodeURIComponent(year)}&month=${encodeURIComponent(month)}&mode=${encodeURIComponent(mode)}`;
+                await fetchData('ayinodemeleri', url);
             } else if (currentTab === 'harita') {
                 if (typeof initHaritaTab === 'function') await initHaritaTab(true);
                 return;
@@ -2929,6 +3036,26 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                             row['BelgeTarigi'] = `${dd}-${mm}-${yyyy}`;
                         }
                     }
+                    if (row['ZahlungDatum']) {
+                        const d = parseTRDate(row['ZahlungDatum']);
+                        if (d && !isNaN(d)) {
+                            row[`_ZahlungDatum_Sort`] = d.getTime();
+                            const dd = String(d.getDate()).padStart(2, '0');
+                            const mm = String(d.getMonth() + 1).padStart(2, '0');
+                            const yyyy = d.getFullYear();
+                            row['ZahlungDatum'] = `${dd}-${mm}-${yyyy}`;
+                        }
+                    }
+                    if (row['RechnungDatum']) {
+                        const d = parseTRDate(row['RechnungDatum']);
+                        if (d && !isNaN(d)) {
+                            row[`_RechnungDatum_Sort`] = d.getTime();
+                            const dd = String(d.getDate()).padStart(2, '0');
+                            const mm = String(d.getMonth() + 1).padStart(2, '0');
+                            const yyyy = d.getFullYear();
+                            row['RechnungDatum'] = `${dd}-${mm}-${yyyy}`;
+                        }
+                    }
                 });
 
                 datasets[key] = data;
@@ -2943,6 +3070,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             'harita':   { icon: '🗺️', label: 'Müşteri Haritası' },
             'aylik':    { icon: '🧾', label: 'Aylık Fatura' },
             'faturasizlar': { icon: '📝', label: 'AF / FS' },
+            'ayinodemeleri': { icon: '💰', label: 'Ayın Ödemeleri' },
             'satis':    { icon: '🛒', label: 'Satış' },
             'teslimat': { icon: '📦', label: 'Kasa Teslimat' },
             'formhub':  { icon: '📄', label: 'Dokümanlar' },
@@ -2960,7 +3088,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             'kasahaberleri': { icon: '📰', label: 'Kasa Haberleri & Mevzuat' }
         };
 
-        const moduleOrder = ['rental', 'custom', 'harita', 'aylik', 'faturasizlar', 'satis', 'teslimat', 'formhub', 'katalog', 'tickets', 'ticketrapor', 'rma', 'elster', 'pos', 'lacash', 'lotus', 'korgo', 'tse', 'lisans', 'kasahaberleri'];
+        const moduleOrder = ['rental', 'custom', 'harita', 'aylik', 'faturasizlar', 'ayinodemeleri', 'satis', 'teslimat', 'formhub', 'katalog', 'tickets', 'ticketrapor', 'rma', 'elster', 'pos', 'lacash', 'lotus', 'korgo', 'tse', 'lisans', 'kasahaberleri'];
 
         function updateModuleComboboxUI(tab) {
             const meta = moduleMeta[tab] || { icon: '📋', label: tab };
@@ -3089,6 +3217,8 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 columnFilters = {};
                 if (tab === 'faturasizlar') {
                     currentSort = { column: 'BelgeTarigi', direction: 'desc' };
+                } else if (tab === 'ayinodemeleri') {
+                    currentSort = { column: 'ZahlungDatum', direction: 'asc' };
                 } else if (tab === 'custom' || tab === 'rental') {
                     currentSort = { column: 'KundenNr', direction: 'desc' };
                 }
@@ -3098,6 +3228,18 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             if (faturasizToggle) {
                 faturasizToggle.style.display = tab === 'faturasizlar' ? 'flex' : 'none';
             }
+
+            const ayinOdemeleriControls = document.getElementById('ayinOdemeleriControls');
+            if (ayinOdemeleriControls) {
+                ayinOdemeleriControls.style.display = tab === 'ayinodemeleri' ? 'flex' : 'none';
+                if (tab === 'ayinodemeleri') initAyinOdemeleriControls();
+            }
+
+            // Hide customer-specific filters on Ayın Ödemeleri tab
+            ['filterKundenKategorie', 'filterElster', 'filterTSE', 'filterGunSayisi'].forEach(id => {
+                const grp = document.getElementById(id)?.closest('.filter-group');
+                if (grp) grp.style.display = tab === 'ayinodemeleri' ? 'none' : '';
+            });
 
             // Update Combobox UI
             updateModuleComboboxUI(tab);
@@ -3110,6 +3252,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             document.getElementById('tabTeslimat')?.classList.toggle('active', tab === 'teslimat');
             document.getElementById('tabAylik')?.classList.toggle('active',  tab === 'aylik');
             document.getElementById('tabFaturasizlar')?.classList.toggle('active', tab === 'faturasizlar');
+            document.getElementById('tabAyinOdemeleri')?.classList.toggle('active', tab === 'ayinodemeleri');
             document.getElementById('tabFormHub')?.classList.toggle('active', tab === 'formhub');
             document.getElementById('tabLisans')?.classList.toggle('active', tab === 'lisans');
             document.getElementById('tabTickets')?.classList.toggle('active', tab === 'tickets');
@@ -3551,26 +3694,29 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 const nr = String(row['KundenNr'] || row['Kundennummer'] || row['KundenNo'] || '').toLowerCase();
                 const firma = String(row['Firma'] || row['K_Firma'] || '').toLowerCase();
                 const inhabe = row['InhabeName'] ? String(row['InhabeName']).toLowerCase() : '';
-                const belgeNo = String(row['BelgeNo'] || row['Auftrag'] || '').toLowerCase();
-                if (kundenNrVal && !nr.includes(kundenNrVal) && !firma.includes(kundenNrVal) && !inhabe.includes(kundenNrVal) && !belgeNo.includes(kundenNrVal)) return false;
-                if (kundenKategorieVal && row['KundenKategorie'] != kundenKategorieVal) return false;
+                const belgeNo = String(row['BelgeNo'] || row['Auftrag'] || row['RechnungNr'] || '').toLowerCase();
+                const zahlungArt = String(row['ZahlungArt'] || '').toLowerCase();
+                if (kundenNrVal && !nr.includes(kundenNrVal) && !firma.includes(kundenNrVal) && !inhabe.includes(kundenNrVal) && !belgeNo.includes(kundenNrVal) && !zahlungArt.includes(kundenNrVal)) return false;
+                if (currentTab !== 'ayinodemeleri') {
+                    if (kundenKategorieVal && row['KundenKategorie'] != kundenKategorieVal) return false;
 
-                // Elster Filter: Only if checked, filter for Elster == 1
-                if (elsterOnly && row['Elster'] != 1) return false;
+                    // Elster Filter: Only if checked, filter for Elster == 1
+                    if (elsterOnly && row['Elster'] != 1) return false;
 
-                // TSE Filter: Only if checked, filter for TSEBitisTarihi <= 30 days
-                if (tseOnly) {
-                    if (!row['_TSEBitisTarihi_Sort']) return false;
-                    const now = new Date().getTime();
-                    const diffDays = (row['_TSEBitisTarihi_Sort'] - now) / (1000 * 3600 * 24);
-                    if (diffDays > 30) return false;
-                }
+                    // TSE Filter: Only if checked, filter for TSEBitisTarihi <= 30 days
+                    if (tseOnly) {
+                        if (!row['_TSEBitisTarihi_Sort']) return false;
+                        const now = new Date().getTime();
+                        const diffDays = (row['_TSEBitisTarihi_Sort'] - now) / (1000 * 3600 * 24);
+                        if (diffDays > 30) return false;
+                    }
 
-                // BorcTarihiGunSayisi Global Numeric Filter (gte)
-                if (minGunSayisi !== null && !isNaN(minGunSayisi)) {
-                    const rowGunSayisi = row['BorcTarihiGunSayisi'] !== null && row['BorcTarihiGunSayisi'] !== undefined ? parseInt(row['BorcTarihiGunSayisi'], 10) : null;
-                    if (rowGunSayisi === null || isNaN(rowGunSayisi) || rowGunSayisi < minGunSayisi) {
-                        return false;
+                    // BorcTarihiGunSayisi Global Numeric Filter (gte)
+                    if (minGunSayisi !== null && !isNaN(minGunSayisi)) {
+                        const rowGunSayisi = row['BorcTarihiGunSayisi'] !== null && row['BorcTarihiGunSayisi'] !== undefined ? parseInt(row['BorcTarihiGunSayisi'], 10) : null;
+                        if (rowGunSayisi === null || isNaN(rowGunSayisi) || rowGunSayisi < minGunSayisi) {
+                            return false;
+                        }
                     }
                 }
 
@@ -3586,7 +3732,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             });
 
             // Sayısal sıralama yapılacak sütunlar
-            const NUMERIC_COLUMNS = ['BorcToplami', 'BorcTarihiGunSayisi', 'KasaSayisi', 'SeriKodluKasaSayisi', 'ElsterSayisi', 'AuftragSayisi', 'KundenNr', 'KundenNo', 'Brutto-VK', 'Menge'];
+            const NUMERIC_COLUMNS = ['BorcToplami', 'BorcTarihiGunSayisi', 'KasaSayisi', 'SeriKodluKasaSayisi', 'ElsterSayisi', 'AuftragSayisi', 'KundenNr', 'KundenNo', 'Brutto-VK', 'Menge', 'Zahlung'];
 
             function parseNumeric(val) {
                 if (val === null || val === undefined || val === '') return null;
@@ -3645,6 +3791,11 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                     const val = parseFloat(String(row['Brutto-VK'] || row['BruttoVK'] || row['BruttoVK'] || 0).toString().replace(',', '.'));
                     return sum + (isNaN(val) ? 0 : val);
                 }, 0);
+            } else if (currentTab === 'ayinodemeleri') {
+                totalValue = filtered.reduce((sum, row) => {
+                    const val = parseNumeric(row['Zahlung']);
+                    return sum + (val === null ? 0 : val);
+                }, 0);
             } else {
                 totalValue = filtered.reduce((sum, row) => {
                     let val = parseFloat(row['BorcToplami']);
@@ -3657,7 +3808,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 }, 0);
             }
             const formattedTotal = totalValue.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            const label = currentTab === 'aylik' ? 'Toplam Brutto-VK' : 'Toplam Borç';
+            const label = currentTab === 'aylik' ? 'Toplam Brutto-VK' : (currentTab === 'ayinodemeleri' ? 'Toplam Ödeme' : 'Toplam Borç');
             document.getElementById('recordCount').textContent = `Result: ${recordCount}   |   ${label}: ${formattedTotal}`;
 
             if (currentTab === 'aylik') {
@@ -3700,6 +3851,9 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             }
             if (currentTab === 'faturasizlar') {
                 return ['BelgeNo', 'BelgeTarigi', 'KundenNo', 'Firma', 'InhabeName', 'FirmaAdress', 'BorcToplami'];
+            }
+            if (currentTab === 'ayinodemeleri') {
+                return ['RechnungNr', 'ZahlungDatum', 'RechnungDatum', 'KundenNr', 'Firma', 'ZahlungArt', 'Zahlung'];
             }
             if (currentTab === 'custom') {
                 return ['KundenNr', 'Firma', 'InhabeName', 'KundenKategorie', 'KundenGruppe', 'TamKontrolTarihi', 'TSEBitisTarihi', 'ElsterDurumu', 'EcCihazi', 'Servis', 'KasaSayisi', 'SeriKodluKasaSayisi', 'ElsterSayisi', 'BorcToplami', 'BorcTarihi', 'BorcTarihiGunSayisi', 'AuftragSayisi'];
@@ -3866,7 +4020,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
         let columnSortableInstance = null;
 
         function openColumnManager() {
-            if (currentTab !== 'custom' && currentTab !== 'rental' && currentTab !== 'faturasizlar') return;
+            if (currentTab !== 'custom' && currentTab !== 'rental' && currentTab !== 'faturasizlar' && currentTab !== 'ayinodemeleri') return;
             const config = listColumnConfig[currentTab];
             if (!config) return;
 
@@ -3993,7 +4147,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             // Toggle visibility of extra controls based on currentViewMode and tab
             const extraControls = document.getElementById('listExtraControls');
             if (extraControls) {
-                if ((currentTab === 'custom' || currentTab === 'rental' || currentTab === 'faturasizlar') && currentViewMode === 'listgrid') {
+                if ((currentTab === 'custom' || currentTab === 'rental' || currentTab === 'faturasizlar' || currentTab === 'ayinodemeleri') && currentViewMode === 'listgrid') {
                     extraControls.style.display = 'flex';
                     const colBtn = extraControls.querySelector('button.primary');
                     if (colBtn) colBtn.style.display = 'inline-block';
@@ -4093,7 +4247,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 let borcAmount = parseFloat(borcAmountStr);
 
                 // Cross-reference Master dataset if no direct debt value
-                if (isNaN(borcAmount) || borcAmount === 0) {
+                if (currentTab !== 'ayinodemeleri' && (isNaN(borcAmount) || borcAmount === 0)) {
                     const masterMatch = datasets.custom.find(c => c['KundenNr'] === row['KundenNr']);
                     if (masterMatch) {
                         const mBorc = parseFloat(String(masterMatch['BorcToplami'] || '0').replace(',', '.'));
@@ -4103,7 +4257,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                     }
                 }
 
-                if (!isNaN(borcAmount) && borcAmount > 0) {
+                if (currentTab !== 'ayinodemeleri' && !isNaN(borcAmount) && borcAmount > 0) {
                     tr.classList.add('has-debt');
                 }
 
@@ -4118,10 +4272,10 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                         value = row[key] == 1 ? 'Var' : 'Yok';
                     }
                     td.textContent = value;
-                    if (key === 'BorcToplami') {
+                    if (key === 'BorcToplami' || key === 'Zahlung') {
                         td.style.textAlign = 'right';
                     }
-                    if (key === 'BelgeNo' || key === 'BelgeTarigi') {
+                    if (key === 'BelgeNo' || key === 'BelgeTarigi' || key === 'RechnungNr' || key === 'ZahlungDatum' || key === 'RechnungDatum') {
                         td.style.whiteSpace = 'nowrap';
                     }
                     if (key === 'TamKontrolTarihi') {
@@ -4426,7 +4580,12 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `MusteriListesi_${new Date().toISOString().slice(0,10)}.xls`;
+            if (currentTab === 'ayinodemeleri') {
+                const { year, month } = getAyinOdemeParams();
+                a.download = `AyinOdemeleri_${year}-${String(month).padStart(2, '0')}.xls`;
+            } else {
+                a.download = `MusteriListesi_${new Date().toISOString().slice(0,10)}.xls`;
+            }
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -4453,7 +4612,12 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             // simple table generation
             pdf.setFontSize(10);
             let y = 10;
-            pdf.text('Müşteri Listesi', 10, y);
+            if (currentTab === 'ayinodemeleri') {
+                const { year, month } = getAyinOdemeParams();
+                pdf.text(`Ayin Odemeleri (${year}-${String(month).padStart(2, '0')})`, 10, y);
+            } else {
+                pdf.text('Müşteri Listesi', 10, y);
+            }
             y += 10;
 
             const colWidth = 280 / keys.length;
@@ -4499,7 +4663,12 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 y += maxHeight + 2;
             });
             
-            pdf.save(`MusteriListesi_${new Date().toISOString().slice(0,10)}.pdf`);
+            if (currentTab === 'ayinodemeleri') {
+                const { year, month } = getAyinOdemeParams();
+                pdf.save(`AyinOdemeleri_${year}-${String(month).padStart(2, '0')}.pdf`);
+            } else {
+                pdf.save(`MusteriListesi_${new Date().toISOString().slice(0,10)}.pdf`);
+            }
         }
 
         function exportAylikToExcel() {
@@ -4821,10 +4990,26 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
 
             // Reset Excel-style states
             columnFilters = {};
-            currentSort = currentTab === 'faturasizlar' ? { column: 'BelgeTarigi', direction: 'desc' } : { column: 'KundenNr', direction: 'desc' };
+            currentSort = currentTab === 'faturasizlar'
+                ? { column: 'BelgeTarigi', direction: 'desc' }
+                : (currentTab === 'ayinodemeleri'
+                    ? { column: 'ZahlungDatum', direction: 'asc' }
+                    : { column: 'KundenNr', direction: 'desc' });
 
             // Optional: You could update UI for columnFilterDropdown if it's currently open
             closeColumnFilter();
+
+            if (currentTab === 'ayinodemeleri') {
+                const prevEl = document.getElementById('ayinOdemeOncekiFatura');
+                const sameEl = document.getElementById('ayinOdemeAyniAyFatura');
+                const modeWasSet = Boolean(prevEl?.checked || sameEl?.checked);
+                if (prevEl) prevEl.checked = false;
+                if (sameEl) sameEl.checked = false;
+                if (modeWasSet) {
+                    onAyinOdemeFilterChange();
+                    return;
+                }
+            }
 
             // Reapply constraints
             applyFilters();

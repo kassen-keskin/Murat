@@ -500,6 +500,84 @@ def get_acik_faturalar():
     finally:
         conn.close()
 
+@app.route('/api/ayin-odemeleri')
+def get_ayin_odemeleri():
+    now = datetime.date.today()
+    try:
+        year = int(request.args.get('year', now.year))
+        month = int(request.args.get('month', now.month))
+        if year < 2000 or year > 2100 or month < 1 or month > 12:
+            return jsonify({"error": "Geçersiz yıl veya ay parametresi"}), 400
+    except (TypeError, ValueError):
+        return jsonify({"error": "Geçersiz yıl veya ay parametresi"}), 400
+
+    mode = (request.args.get('mode') or 'all').strip().lower()
+    if mode not in ('all', 'previous', 'same'):
+        mode = 'all'
+
+    start_date = datetime.date(year, month, 1)
+    if month == 12:
+        end_date = datetime.date(year + 1, 1, 1)
+    else:
+        end_date = datetime.date(year, month + 1, 1)
+
+    start_str = start_date.strftime('%Y-%m-%d')
+    end_str = end_date.strftime('%Y-%m-%d')
+
+    conn = get_db_connection()
+    if not conn:
+        return jsonify({"error": "Database connection failed"}), 500
+
+    cursor = conn.cursor()
+    try:
+        where_clauses = [
+            "Z.dDatum >= CAST(? AS DATE) AND Z.dDatum < CAST(? AS DATE)"
+        ]
+        params = [start_str, end_str]
+
+        if mode == 'previous':
+            where_clauses.append("R.dErstellt < CAST(? AS DATE)")
+            params.append(start_str)
+        elif mode == 'same':
+            where_clauses.append("R.dErstellt >= CAST(? AS DATE) AND R.dErstellt < CAST(? AS DATE)")
+            params.extend([start_str, end_str])
+
+        query = f"""
+        SELECT
+            R.kKunde,
+            R.cRechnungsnr AS RechnungNr,
+            CAST(Z.dDatum AS DATE) AS ZahlungDatum,
+            CAST(R.dErstellt AS DATE) AS RechnungDatum,
+            R.cKundennr AS KundenNr,
+            K.cFirma AS Firma,
+            ZA.cName AS ZahlungArt,
+            REPLACE(CAST(CAST(SUM(Z.fBetrag) AS DECIMAL(13,2)) AS NVARCHAR), '.', ',') AS Zahlung
+        FROM tZahlung AS Z WITH (NOLOCK)
+        INNER JOIN Rechnung.tRechnung AS R WITH (NOLOCK) ON R.kRechnung = Z.kRechnung
+        INNER JOIN Kunde.lvKunde AS K WITH (NOLOCK) ON R.kKunde = K.kKunde
+        INNER JOIN tZahlungsart AS ZA WITH (NOLOCK) ON ZA.kZahlungsart = Z.kZahlungsart
+        WHERE 1 = 1
+          AND {' AND '.join(where_clauses)}
+        GROUP BY R.kKunde, R.cRechnungsnr, Z.dDatum, R.cKundennr, K.cFirma, ZA.cName, R.dErstellt
+        ORDER BY Z.dDatum
+        """
+        cursor.execute(query, params)
+        columns = [column[0] for column in cursor.description]
+        results = []
+        for row in cursor.fetchall():
+            row_dict = dict(zip(columns, row))
+            for date_col in ('ZahlungDatum', 'RechnungDatum'):
+                if isinstance(row_dict.get(date_col), (datetime.datetime, datetime.date)):
+                    row_dict[date_col] = row_dict[date_col].strftime('%Y-%m-%d')
+            results.append(row_dict)
+
+        return jsonify(results)
+    except Exception as e:
+        print(f"Query failed: {e}")
+        return jsonify({"error": str(e)}), 500
+    finally:
+        conn.close()
+
 @app.route('/api/lotus-lisans')
 def get_lotus_lisans():
     conn = get_db_connection()
