@@ -1,0 +1,15 @@
+# .NET
+backend/**/bin/
+backend/**/obj/
+backend/**/storage/
+*.user
+*.suo
+
+# Flutter / Android
+mobile/**/.dart_tool/
+mobile/**/build/
+mobile/**/.flutter-plugins
+mobile/**/.flutter-plugins-dependencies
+mobile/**/android/local.properties
+*.apk
+*.aab
