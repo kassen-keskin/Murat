@@ -20,6 +20,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   String? _testResult;
   bool _testing = false;
+  bool _showStaffKey = false;
+  bool _showKioskKey = false;
+  bool _showPin = false;
 
   @override
   void initState() {
@@ -86,9 +89,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           _field(_shopNameCtrl, 'Firma Adı (QR Kartında Görünür)'),
           _field(_urlCtrl, 'Ofis Sunucu Adresi', hint: 'http://192.168.1.100:5050'),
-          _field(_staffKeyCtrl, 'Personel API Anahtarı (X-Api-Key)', obscure: true),
-          _field(_kioskKeyCtrl, 'Kiosk Tablet API Anahtarı', obscure: true),
-          _field(_pinCtrl, 'Kiosk Modundan Çıkış PIN Kodu', obscure: true),
+          _field(
+            _staffKeyCtrl,
+            'Personel API Anahtarı (X-Api-Key)',
+            obscure: true,
+            isVisible: _showStaffKey,
+            onToggleVisibility: () => setState(() => _showStaffKey = !_showStaffKey),
+          ),
+          _field(
+            _kioskKeyCtrl,
+            'Kiosk Tablet API Anahtarı',
+            obscure: true,
+            isVisible: _showKioskKey,
+            onToggleVisibility: () => setState(() => _showKioskKey = !_showKioskKey),
+          ),
+          _field(
+            _pinCtrl,
+            'Kiosk Modundan Çıkış PIN Kodu',
+            obscure: true,
+            isVisible: _showPin,
+            onToggleVisibility: () => setState(() => _showPin = !_showPin),
+          ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: _testing ? null : _testConnection,
@@ -118,16 +139,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Widget _field(TextEditingController c, String label, {String? hint, bool obscure = false}) {
+  Widget _field(
+    TextEditingController c,
+    String label, {
+    String? hint,
+    bool obscure = false,
+    bool isVisible = false,
+    VoidCallback? onToggleVisibility,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: TextField(
         controller: c,
-        obscureText: obscure,
+        obscureText: obscure && !isVisible,
         decoration: InputDecoration(
           labelText: label,
           hintText: hint,
           border: const OutlineInputBorder(),
+          suffixIcon: obscure
+              ? IconButton(
+                  icon: Icon(isVisible ? Icons.visibility_off : Icons.visibility),
+                  tooltip: isVisible ? 'Gizle' : 'Göster',
+                  onPressed: onToggleVisibility,
+                )
+              : null,
         ),
       ),
     );

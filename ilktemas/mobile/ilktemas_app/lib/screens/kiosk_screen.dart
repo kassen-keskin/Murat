@@ -148,26 +148,34 @@ class _KioskScreenState extends State<KioskScreen> {
 
   Future<void> _requestExitWithPin() async {
     final pinCtrl = TextEditingController();
+    bool showPin = false;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Personel Çıkış PIN'),
-        content: TextField(
-          controller: pinCtrl,
-          obscureText: true,
-          keyboardType: TextInputType.number,
-          decoration: const InputDecoration(
-            labelText: 'PIN Kodu',
-            border: OutlineInputBorder(),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: const Text('Personel Çıkış PIN'),
+          content: TextField(
+            controller: pinCtrl,
+            obscureText: !showPin,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              labelText: 'PIN Kodu',
+              border: const OutlineInputBorder(),
+              suffixIcon: IconButton(
+                icon: Icon(showPin ? Icons.visibility_off : Icons.visibility),
+                tooltip: showPin ? 'Gizle' : 'Göster',
+                onPressed: () => setDialogState(() => showPin = !showPin),
+              ),
+            ),
           ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('İptal')),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, pinCtrl.text.trim() == widget.settings.kioskPin),
+              child: const Text('Çıkış'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('İptal')),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, pinCtrl.text.trim() == widget.settings.kioskPin),
-            child: const Text('Çıkış'),
-          ),
-        ],
       ),
     );
     if (ok == true && mounted) {
