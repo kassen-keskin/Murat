@@ -22,8 +22,31 @@ const translations = {
         infoCard2Text: 'Unser spezielles Support-Team steht bereit, um alle technischen Probleme schnell zu lösen. Wir bieten sowohl Fern- als auch Vor-Ort-Support, um Ausfallzeiten zu minimieren und einen reibungslosen Ablauf Ihrer Arbeit zu gewährleisten.',
         infoCard3Title: 'Regelmäßige Wartungsdienste',
         infoCard3Text: 'Halten Sie Ihre Systeme mit unseren Wartungsdienstleistungen in Topform. Regelmäßige Kontrollen verhindern unerwartete Ausfälle, verlängern die Lebensdauer Ihrer Geräte und sorgen für optimale Leistung.',
+        aboutMapsEyebrow: 'Unsere Präsenz',
+        aboutMapsTitle: 'Stark in Berlin & ganz Deutschland',
+        aboutMapsSubtitle: 'Klicken Sie auf eine Karte, um sie vergrößert anzuzeigen und unsere Kundenstandorte im Detail zu entdecken.',
+        aboutMapZoomHint: 'Vergrößern',
+        aboutMapBerlinTitle: 'Berlin & Umgebung',
+        aboutMapBerlinDesc: 'Hohe Kundendichte in allen Berliner Bezirken sowie im direkten Umland.',
+        aboutMapDeTitle: 'Deutschlandweit',
+        aboutMapDeDesc: 'Zuverlässige Kassensysteme und persönlicher Service für Betriebe in ganz Deutschland.',
+        aboutTeamEyebrow: 'Über uns',
+        aboutTeamTitle: 'Unser Team',
+        aboutTeamSubtitle: 'Persönliche Betreuung durch erfahrene Ansprechpartner – lernen Sie unser Team kennen.',
+        team1Name: 'Erol',
+        team1Role: 'Inhaber & Gründer',
+        team1Bio: 'Gründer und Herz von Kassen Keskin. Viele Jahre lang hat er den Betrieb ganz allein aufgebaut und getragen – heute ist er überglücklich, ein starkes und eingespieltes Team an seiner Seite zu haben.',
+        team2Name: 'Hasan',
+        team2Role: 'Technik & Systemlösungen',
+        team2Bio: 'Absolut lösungsorientiert mit einem tiefen und umfassenden technischen Verständnis. Mit seinem geschulten Blick für Details und seinem Perfektionismus sorgt er dafür, dass jedes System makellos läuft.',
+        team3Name: 'Murat',
+        team3Role: 'Software & Systembetreuung',
+        team3Bio: 'Ein echter Mann der Tat mit langjähriger Erfahrung im Softwarebereich. Durch seine ruhige, beständige und geduldige Art meistert er jede Aufgabe zuverlässig und findet stets den richtigen Weg.',
+        team4Name: 'Can',
+        team4Role: 'Kundenbetreuung & Nachwuchstalent',
+        team4Bio: 'Der Jüngste und Dynamischste im Team – wissbegierig, voller Energie und immer mit den richtigen Fragen parat. Mit seiner starken Kommunikationsfähigkeit bringt er frischen Wind in jedes Gespräch.',
         reviewScoreLabel: 'Ausgezeichnet',
-        reviewText: '5,0/5 · basierend auf <b>262 Bewertungen</b>',
+        reviewText: '5,0/5 · basierend auf <b>267 Bewertungen</b>',
         reviewLink: 'Alle ansehen',
         appointEyebrow: 'Persönlich sprechen',
         appointTitleA: 'Jetzt Ihren',
@@ -162,8 +185,31 @@ const translations = {
         infoCard2Text: 'Özel destek ekibimiz tüm teknik sorunları hızlıca çözmek için hazırdır. Kesintileri en aza indirmek ve iş süreçlerinizin sorunsuz ilerlemesini sağlamak için uzaktan ve yerinde destek sunuyoruz.',
         infoCard3Title: 'Düzenli bakım hizmetleri',
         infoCard3Text: 'Bakım hizmetlerimizle sistemlerinizi en iyi durumda tutun. Düzenli kontroller beklenmedik arızaları önler, cihazlarınızın kullanım ömrünü uzatır ve optimum performans sağlar.',
+        aboutMapsEyebrow: 'Müşteri Ağımız',
+        aboutMapsTitle: 'Berlin ve Almanya Genelinde Güçlü Varlık',
+        aboutMapsSubtitle: 'Müşterilerimizin yoğun olduğu noktaları yakından incelemek için haritaların üzerine tıklayarak büyütebilirsiniz.',
+        aboutMapZoomHint: 'Yakınlaştır',
+        aboutMapBerlinTitle: 'Berlin ve Çevresi',
+        aboutMapBerlinDesc: 'Berlin’in tüm bölgelerinde ve çevresinde yoğun müşteri ağı ve hızlı yerinde destek.',
+        aboutMapDeTitle: 'Almanya Geneli',
+        aboutMapDeDesc: 'Almanya’nın dört bir yanındaki işletmelere güvenilir kasa sistemleri ve kesintisiz hizmet.',
+        aboutTeamEyebrow: 'Hakkımızda',
+        aboutTeamTitle: 'Ekibimiz',
+        aboutTeamSubtitle: 'Deneyimli ekibimizle her zaman yanınızdayız – ekip arkadaşlarımızı tanıyın.',
+        team1Name: 'Erol',
+        team1Role: 'Kurucu & Firma Sahibi',
+        team1Bio: 'Kassen Keskin’in kurucusu ve firma sahibi. Uzun yıllar boyunca tüm işleri tek başına omuzlayarak bu noktaya getirdi; bugün ise güçlü bir ekiple birlikte çalışmanın büyük mutluluğunu yaşıyor.',
+        team2Name: 'Hasan',
+        team2Role: 'Teknik & Çözüm Uzmanı',
+        team2Bio: 'Çözüm odaklı yaklaşımı, geniş ve detaylı teknik anlayışıyla her sorunun kökenine iner. Mükemmeliyetçi çalışma disipliniyle her sistemin kusursuz şekilde işlemesini sağlar.',
+        team3Name: 'Murat',
+        team3Role: 'Yazılım & Sistem Uzmanı',
+        team3Bio: 'Tam bir görev adamı ve yazılım konusunda deneyimli bir uzman. İstikrarlı, sakin ve sabırlı yaklaşımıyla her görevi eksiksiz tamamlar ve müşterilere güven verir.',
+        team4Name: 'Can',
+        team4Role: 'Müşteri İletişimi & Destek',
+        team4Bio: 'Ekibin en genci ve en hareketlisi; öğrenmeye her zaman aç, meraklı ve bol sorulu. Yüksek iletişim gücü ve enerjisiyle hem ekibe hem de müşterilerimize taze bir dinamizm katıyor.',
         reviewScoreLabel: 'Mükemmel',
-        reviewText: '5,0/5 · <b>262 değerlendirme</b> üzerinden',
+        reviewText: '5,0/5 · <b>267 değerlendirme</b> üzerinden',
         reviewLink: 'Tümünü görüntüle',
         appointEyebrow: 'Kişisel görüşme',
         appointTitleA: 'Randevunuzu',
@@ -302,8 +348,31 @@ const translations = {
         infoCard2Text: 'Our dedicated support team is ready to resolve all technical issues quickly. We offer both remote and on-site support to minimize downtime and ensure your operations run smoothly.',
         infoCard3Title: 'Regular maintenance services',
         infoCard3Text: 'Keep your systems in top shape with our maintenance services. Regular checks prevent unexpected breakdowns, extend the lifespan of your equipment, and ensure optimal performance.',
+        aboutMapsEyebrow: 'Our Presence',
+        aboutMapsTitle: 'Strong in Berlin & Across Germany',
+        aboutMapsSubtitle: 'Click on a map to zoom in and explore our customer locations in detail.',
+        aboutMapZoomHint: 'Zoom in',
+        aboutMapBerlinTitle: 'Berlin & Surroundings',
+        aboutMapBerlinDesc: 'High customer density across all Berlin districts and the surrounding region.',
+        aboutMapDeTitle: 'Nationwide in Germany',
+        aboutMapDeDesc: 'Reliable POS systems and dedicated personal service for businesses across Germany.',
+        aboutTeamEyebrow: 'About Us',
+        aboutTeamTitle: 'Our Team',
+        aboutTeamSubtitle: 'Personal support from experienced specialists – meet the people behind Kassen Keskin.',
+        team1Name: 'Erol',
+        team1Role: 'Founder & Owner',
+        team1Bio: 'Founder and owner of Kassen Keskin. After building and running the business single-handedly for many years, he is truly happy to now have a strong, dedicated team by his side.',
+        team2Name: 'Hasan',
+        team2Role: 'Technical & Solutions Specialist',
+        team2Bio: 'Strongly solution-oriented with broad, in-depth technical expertise. With a sharp eye for detail and a perfectionist mindset, he makes sure every system runs flawlessly.',
+        team3Name: 'Murat',
+        team3Role: 'Software & Systems Specialist',
+        team3Bio: 'A true person of action with extensive software experience. Steady, patient, and reliable, he handles every task with calm precision and sees every challenge through to completion.',
+        team4Name: 'Can',
+        team4Role: 'Customer Care & Junior Specialist',
+        team4Bio: 'The youngest and most energetic member of the team – eager to learn, full of curiosity, and always asking great questions. His strong communication skills bring fresh energy to every conversation.',
         reviewScoreLabel: 'Excellent',
-        reviewText: '5,0/5 · based on <b>262 reviews</b>',
+        reviewText: '5,0/5 · based on <b>267 reviews</b>',
         reviewLink: 'View all',
         appointEyebrow: 'Talk to us',
         appointTitleA: 'Book your',
@@ -423,40 +492,40 @@ let currentLanguage = 'de';
 
 const reviewData = {
     de: [
-        ['Funda Ay', 'vor 1 Tag', 'Ich möchte Herrn Erol und Herrn Hasan herzlich danken; sie haben mir bei jedem Problem geholfen. Ich bin sehr zufrieden und kann sie uneingeschränkt weiterempfehlen.'],
-        ['Tahir Ipeklidag', 'vor 2 Wochen', 'Bedanke mich für die gute interpretierte Schulung, sehr gute Dienstleistung.'],
-        ['Samir Sulaiman', 'vor 1 Monat', 'Wir vom Simo Barber Salon arbeiten schon seit vielen Jahren mit diesem Unternehmen zusammen und sind rundum zufrieden! Das Kassensystem funktioniert hervorragend, ist zuverlässig und einfach zu bedienen. Besonders hervorheben möchten wir den ausgezeichneten Kundenservice. Wir können dieses Unternehmen zu 100 % weiterempfehlen!'],
-        ['Ramazan Erol', 'vor 1 Monat', 'Sehr zufrieden, guter Service, sehr freundliches Personal und zuverlässig.'],
-        ['Mustafa Yorganci', 'vor 1 Monat', 'Alles war sehr gut, exzellenter Service, wir waren sehr zufrieden.'],
-        ['Halil Yorgancı', 'vor 1 Monat', 'Exzellenter Service, sehr empfehlenswert.'],
-        ['İbrahim Ari', 'vor 2 Monaten', 'Vielen Dank, tolles Team, gute Arbeit!'],
-        ['Renate Peter', 'vor 2 Monaten', 'Ich kann diese Firma wirklich nur weiterempfehlen! Am Wochenende wurde meine Kasse von einem Gast beschädigt. Trotz des Wochenendes wurde mir schnell und professionell geholfen und die Kasse zuverlässig repariert. Vielen lieben Dank für die schnelle Hilfe, den tollen Service und die unkomplizierte Unterstützung.'],
-        ['Mahmut Altan', 'vor 2 Monaten', 'Es ist ein wirklich hervorragendes Unternehmen, nicht nur in Bezug auf den Verkauf, sondern auch in Bezug auf Support.'],
-        ['Abdullah Kocaoglu', 'vor 2 Monaten', 'Einwandfrei.']
+        ['Serdar Yildirim', 'vor 1 Woche', 'Sehr freundliche und hilfsbereite Menschen. Informieren sehr gut und deutlich. Möchte mich besonders bei Murat und Hasan Abi bedanken.'],
+        ['Ali Bilgin', 'vor 3 Wochen', 'Sehr guter Service.'],
+        ['İbrahim Özsular', 'vor 1 Monat', 'Heute habe ich KassenSistem Berlin angerufen, da ich ein Problem mit meiner Kasse hatte. Sie haben mir am Telefon mit großer Aufmerksamkeit, Geduld und Freundlichkeit geholfen und mein Problem gelöst. Lösungsorientierte Menschen, die ihre Arbeit hervorragend machen und Kunden wirklich schätzen. Herzlichen Dank an das gesamte Team!'],
+        ['Funda Ay', 'vor 1 Monat', 'Ich möchte Herrn Erol und Herrn Hasan herzlich danken; sie haben mir bei jedem Problem geholfen. Ich bin sehr zufrieden und kann sie uneingeschränkt weiterempfehlen.'],
+        ['Tahir Ipeklidag', 'vor 1 Monat', 'Bedanke mich für die gute interpretierte Schulung, sehr gute Dienstleistung.'],
+        ['Samir Sulaiman', 'vor 2 Monaten', 'Wir vom Simo Barber Salon arbeiten schon seit vielen Jahren mit diesem Unternehmen zusammen und sind rundum zufrieden! Das Kassensystem funktioniert hervorragend, ist zuverlässig und einfach zu bedienen. Besonders hervorheben möchten wir den ausgezeichneten Kundenservice. Wir können dieses Unternehmen zu 100 % weiterempfehlen!'],
+        ['Ramazan Erol', 'vor 2 Monaten', 'Sehr zufrieden, guter Service, sehr freundliches Personal und zuverlässig.'],
+        ['Mustafa Yorganci', 'vor 2 Monaten', 'Alles war sehr gut, exzellenter Service, wir waren sehr zufrieden.'],
+        ['Halil Yorgancı', 'vor 2 Monaten', 'Exzellenter Service, sehr empfehlenswert.'],
+        ['İbrahim Ari', 'vor 3 Monaten', 'Vielen Dank, tolles Team, gute Arbeit!']
     ],
     tr: [
-        ['Funda Ay', '1 gün önce', 'Erol Bey ve Hasan Bey\'e çok teşekkür ederim, her bir problemde yardımcı oldular. Çok memnunum ve herkese tavsiye ediyorum.'],
-        ['Tahir Ipeklidag', '2 hafta önce', 'İyi anlatılan eğitim için teşekkür ederim, çok iyi bir hizmet.'],
-        ['Samir Sulaiman', '1 ay önce', 'Simo Barber Salon olarak uzun yıllardır bu firma ile çalışıyoruz ve her açıdan çok memnunuz! Kasa sistemi harika çalışıyor, güvenilir ve kullanımı kolay. Özellikle mükemmel müşteri hizmetlerini vurgulamak isteriz. Bu firmayı %100 tavsiye edebiliriz!'],
-        ['Ramazan Erol', '1 ay önce', 'Çok memnunum, iyi hizmet, çok güler yüzlü personel ve güvenilir.'],
-        ['Mustafa Yorganci', '1 ay önce', 'Her şey çok iyi, mükemmel hizmet, çok memnun kaldık.'],
-        ['Halil Yorgancı', '1 ay önce', 'Çok iyi hizmet memnuniyeti, tavsiye edilir.'],
-        ['İbrahim Ari', '2 ay önce', 'Çok teşekkürler, harika ekip, güzel iş!'],
-        ['Renate Peter', '2 ay önce', 'Bu firmayı gerçekten sadece tavsiye edebilirim! Hafta sonu kasam bir misafir tarafından hasar gördü. Hafta sonu olmasına rağmen hızlı ve profesyonelce yardım edildi ve kasa güvenilir şekilde tamir edildi. Hızlı yardım, harika hizmet ve sorunsuz destek için çok teşekkürler.'],
-        ['Mahmut Altan', '2 ay önce', 'Sadece satış konusunda değil, destek konusunda da gerçekten mükemmel bir firma.'],
-        ['Abdullah Kocaoglu', '2 ay önce', 'Kusursuz.']
+        ['Serdar Yildirim', '1 hafta önce', 'Çok cana yakın ve yardımsever insanlar. Çok iyi ve net bilgilendiriyorlar. Özellikle Murat ve Hasan abi\'ye teşekkür etmek istiyorum.'],
+        ['Ali Bilgin', '3 hafta önce', 'Çok iyi hizmet.'],
+        ['İbrahim Özsular', '1 ay önce', 'Bugün KassenSistem Berlin’i aradım. Kasamda yaşadığım bir sorun vardı. Sağ olsunlar, telefonda büyük bir ilgi, sabır ve nezaketle yardımcı oldular ve sorunumu çözdüler. İşini hakkıyla yapan, insanlara değer veren, çözüm odaklı ve güzel yürekli insanlar… KassenSistem Berlin ekibine ilgileri, emekleri ve güzel yaklaşımları için gönülden teşekkür ediyorum.'],
+        ['Funda Ay', '1 ay önce', 'Erol Bey ve Hasan Bey\'e çok teşekkür ederim, her bir problemde yardımcı oldular. Çok memnunum ve herkese tavsiye ediyorum.'],
+        ['Tahir Ipeklidag', '1 ay önce', 'İyi anlatılan eğitim için teşekkür ederim, çok iyi bir hizmet.'],
+        ['Samir Sulaiman', '2 ay önce', 'Simo Barber Salon olarak uzun yıllardır bu firma ile çalışıyoruz ve her açıdan çok memnunuz! Kasa sistemi harika çalışıyor, güvenilir ve kullanımı kolay. Özellikle mükemmel müşteri hizmetlerini vurgulamak isteriz. Bu firmayı %100 tavsiye edebiliriz!'],
+        ['Ramazan Erol', '2 ay önce', 'Çok memnunum, iyi hizmet, çok güler yüzlü personel ve güvenilir.'],
+        ['Mustafa Yorganci', '2 ay önce', 'Her şey çok iyi, mükemmel hizmet, çok memnun kaldık.'],
+        ['Halil Yorgancı', '2 ay önce', 'Çok iyi hizmet memnuniyeti, tavsiye edilir.'],
+        ['İbrahim Ari', '3 ay önce', 'Çok teşekkürler, harika ekip, güzel iş!']
     ],
     en: [
-        ['Funda Ay', '1 day ago', 'I would like to sincerely thank Mr. Erol and Mr. Hasan; they helped with every single problem. I am very satisfied and recommend them to everyone.'],
-        ['Tahir Ipeklidag', '2 weeks ago', 'Thank you for the well-explained training, very good service.'],
-        ['Samir Sulaiman', '1 month ago', 'We at Simo Barber Salon have been working with this company for many years and are completely satisfied! The POS system works wonderfully, is reliable and easy to use. We especially want to highlight the outstanding customer service. We can 100% recommend this company!'],
-        ['Ramazan Erol', '1 month ago', 'Very satisfied, good service, very friendly staff and reliable.'],
-        ['Mustafa Yorganci', '1 month ago', 'Everything was very good, excellent service, we were very satisfied.'],
-        ['Halil Yorgancı', '1 month ago', 'Excellent service and satisfaction, highly recommended.'],
-        ['İbrahim Ari', '2 months ago', 'Thank you very much, great team, great work!'],
-        ['Renate Peter', '2 months ago', 'I can truly recommend this company! Over the weekend my cash register was damaged by a guest. Despite the weekend, I was helped quickly and professionally and the cash register was reliably repaired. Thank you so much for the quick help, great service, and uncomplicated support.'],
-        ['Mahmut Altan', '2 months ago', 'It is a truly outstanding company, not only in terms of sales, but also in terms of support.'],
-        ['Abdullah Kocaoglu', '2 months ago', 'Flawless.']
+        ['Serdar Yildirim', '1 week ago', 'Very friendly and helpful people. They inform very well and clearly. I would especially like to thank Murat and Hasan.'],
+        ['Ali Bilgin', '3 weeks ago', 'Very good service.'],
+        ['İbrahim Özsular', '1 month ago', 'Today I called KassenSistem Berlin because I had an issue with my cash register. They helped me over the phone with great care, patience, and kindness, and solved my problem. Solution-oriented people who value their customers and do their job right. Heartfelt thanks to the entire team!'],
+        ['Funda Ay', '1 month ago', 'I would like to sincerely thank Mr. Erol and Mr. Hasan; they helped with every single problem. I am very satisfied and recommend them to everyone.'],
+        ['Tahir Ipeklidag', '1 month ago', 'Thank you for the well-explained training, very good service.'],
+        ['Samir Sulaiman', '2 months ago', 'We at Simo Barber Salon have been working with this company for many years and are completely satisfied! The POS system works wonderfully, is reliable and easy to use. We especially want to highlight the outstanding customer service. We can 100% recommend this company!'],
+        ['Ramazan Erol', '2 months ago', 'Very satisfied, good service, very friendly staff and reliable.'],
+        ['Mustafa Yorganci', '2 months ago', 'Everything was very good, excellent service, we were very satisfied.'],
+        ['Halil Yorgancı', '2 months ago', 'Excellent service and satisfaction, highly recommended.'],
+        ['İbrahim Ari', '3 months ago', 'Thank you very much, great team, great work!']
     ]
 };
 
@@ -866,9 +935,125 @@ function handleWelcomePopupOverlayClick(e) {
     }
 }
 
+// Map Zoom Lightbox Functions
+let mapZoomScale = 1;
+let mapPanX = 0;
+let mapPanY = 0;
+let isMapDragging = false;
+let mapDragStartX = 0;
+let mapDragStartY = 0;
+let activeMapTitleKey = '';
+
+function updateMapZoomTransform() {
+    const img = document.getElementById('mapZoomImage');
+    const levelEl = document.getElementById('mapZoomLevel');
+    const viewport = document.getElementById('mapZoomViewport');
+    if (img) {
+        img.style.transform = `translate(${mapPanX}px, ${mapPanY}px) scale(${mapZoomScale})`;
+    }
+    if (levelEl) {
+        levelEl.textContent = `${Math.round(mapZoomScale * 100)}%`;
+    }
+    if (viewport) {
+        viewport.classList.toggle('is-zoomed', mapZoomScale > 1);
+    }
+}
+
+function openMapZoom(src, titleKey) {
+    const modal = document.getElementById('mapZoomModal');
+    const img = document.getElementById('mapZoomImage');
+    const titleEl = document.getElementById('mapZoomTitle');
+    if (!modal || !img) return;
+
+    activeMapTitleKey = titleKey || '';
+    img.src = src;
+    const translatedTitle = (translations[currentLanguage] && translations[currentLanguage][titleKey]) || '';
+    img.alt = translatedTitle;
+    if (titleEl) titleEl.textContent = translatedTitle;
+
+    mapZoomScale = 1;
+    mapPanX = 0;
+    mapPanY = 0;
+    updateMapZoomTransform();
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeMapZoom() {
+    const modal = document.getElementById('mapZoomModal');
+    if (!modal || !modal.classList.contains('active')) return;
+    modal.classList.remove('active');
+    const welcomeModal = document.getElementById('welcomePopupModal');
+    if (!welcomeModal || !welcomeModal.classList.contains('active')) {
+        document.body.style.overflow = '';
+    }
+}
+
+function handleMapZoomOverlayClick(e) {
+    if (e.target && e.target.id === 'mapZoomModal') {
+        closeMapZoom();
+    }
+}
+
+function adjustMapZoom(delta) {
+    const nextScale = Math.min(4, Math.max(1, +(mapZoomScale + delta).toFixed(2)));
+    mapZoomScale = nextScale;
+    if (mapZoomScale === 1) {
+        mapPanX = 0;
+        mapPanY = 0;
+    }
+    updateMapZoomTransform();
+}
+
+function resetMapZoom() {
+    mapZoomScale = 1;
+    mapPanX = 0;
+    mapPanY = 0;
+    updateMapZoomTransform();
+}
+
+const mapZoomViewport = document.getElementById('mapZoomViewport');
+if (mapZoomViewport) {
+    mapZoomViewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        adjustMapZoom(e.deltaY < 0 ? 0.35 : -0.35);
+    }, { passive: false });
+
+    mapZoomViewport.addEventListener('dblclick', () => {
+        if (mapZoomScale > 1) resetMapZoom();
+        else adjustMapZoom(1.5);
+    });
+
+    mapZoomViewport.addEventListener('pointerdown', (e) => {
+        if (mapZoomScale <= 1) return;
+        isMapDragging = true;
+        mapDragStartX = e.clientX - mapPanX;
+        mapDragStartY = e.clientY - mapPanY;
+        mapZoomViewport.classList.add('is-dragging');
+        mapZoomViewport.setPointerCapture(e.pointerId);
+    });
+
+    mapZoomViewport.addEventListener('pointermove', (e) => {
+        if (!isMapDragging) return;
+        mapPanX = e.clientX - mapDragStartX;
+        mapPanY = e.clientY - mapDragStartY;
+        updateMapZoomTransform();
+    });
+
+    const endMapDrag = () => {
+        if (!isMapDragging) return;
+        isMapDragging = false;
+        mapZoomViewport.classList.remove('is-dragging');
+    };
+    mapZoomViewport.addEventListener('pointerup', endMapDrag);
+    mapZoomViewport.addEventListener('pointercancel', endMapDrag);
+}
+
 // Close modals on Escape key
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+        closeMapZoom();
         closeWelcomePopup();
         closeCatalogAuthModal();
     }

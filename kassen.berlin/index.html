@@ -106,6 +106,88 @@
                 <article class="info-card glass-card"><div class="card-visual visual-support"><i class="fa-solid fa-headset"></i></div><h3 data-i18n="infoCard2Title">Zuverlässiger technischer Support</h3><p data-i18n="infoCard2Text">Unser spezielles Support-Team steht bereit, um alle technischen Probleme schnell zu lösen. Wir bieten sowohl Fern- als auch Vor-Ort-Support, um Ausfallzeiten zu minimieren und einen reibungslosen Ablauf Ihrer Arbeit zu gewährleisten.</p></article>
                 <article class="info-card glass-card"><div class="card-visual visual-future"><i class="fa-solid fa-arrow-trend-up"></i></div><h3 data-i18n="infoCard3Title">Regelmäßige Wartungsdienste</h3><p data-i18n="infoCard3Text">Halten Sie Ihre Systeme mit unseren Wartungsdienstleistungen in Topform. Regelmäßige Kontrollen verhindern unerwartete Ausfälle, verlängern die Lebensdauer Ihrer Geräte und sorgen für optimale Leistung.</p></article>
             </div>
+
+            <!-- Über uns: Kundenstandorte (Berlin & Deutschland) -->
+            <div class="about-subblock about-maps-block">
+                <div class="about-subhead">
+                    <span class="eyebrow" data-i18n="aboutMapsEyebrow">Unsere Präsenz</span>
+                    <h3 data-i18n="aboutMapsTitle">Stark in Berlin &amp; ganz Deutschland</h3>
+                    <p data-i18n="aboutMapsSubtitle">Klicken Sie auf eine Karte, um sie vergrößert anzuzeigen und unsere Kundenstandorte im Detail zu entdecken.</p>
+                </div>
+                <div class="about-maps-grid">
+                    <article class="about-map-card glass-card">
+                        <button type="button" class="about-map-frame" onclick="openMapZoom('assets/berlin.png', 'aboutMapBerlinTitle')" aria-label="Berlin Karte vergrößern">
+                            <img src="assets/berlin.png" alt="Kundenstandorte Berlin" class="about-map-img map-pos-berlin" loading="lazy">
+                            <span class="map-zoom-badge"><i class="fa-solid fa-magnifying-glass-plus"></i> <span data-i18n="aboutMapZoomHint">Vergrößern</span></span>
+                        </button>
+                        <div class="about-map-meta">
+                            <h4><i class="fa-solid fa-location-dot"></i> <span data-i18n="aboutMapBerlinTitle">Berlin &amp; Umgebung</span></h4>
+                            <p data-i18n="aboutMapBerlinDesc">Hohe Kundendichte in allen Berliner Bezirken sowie im direkten Umland.</p>
+                        </div>
+                    </article>
+                    <article class="about-map-card glass-card">
+                        <button type="button" class="about-map-frame" onclick="openMapZoom('assets/de.png', 'aboutMapDeTitle')" aria-label="Deutschland Karte vergrößern">
+                            <img src="assets/de.png" alt="Kundenstandorte Deutschland" class="about-map-img map-pos-de" loading="lazy">
+                            <span class="map-zoom-badge"><i class="fa-solid fa-magnifying-glass-plus"></i> <span data-i18n="aboutMapZoomHint">Vergrößern</span></span>
+                        </button>
+                        <div class="about-map-meta">
+                            <h4><i class="fa-solid fa-map"></i> <span data-i18n="aboutMapDeTitle">Deutschlandweit</span></h4>
+                            <p data-i18n="aboutMapDeDesc">Zuverlässige Kassensysteme und persönlicher Service für Betriebe in ganz Deutschland.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Über uns: Unser Team (4 Mitarbeiter) -->
+            <div class="about-subblock about-team-block">
+                <div class="about-subhead">
+                    <span class="eyebrow" data-i18n="aboutTeamEyebrow">Über uns</span>
+                    <h3 data-i18n="aboutTeamTitle">Unser Team</h3>
+                    <p data-i18n="aboutTeamSubtitle">Persönliche Betreuung durch erfahrene Ansprechpartner – lernen Sie unser Team kennen.</p>
+                </div>
+                <div class="about-team-grid">
+                    <article class="team-member-card glass-card">
+                        <div class="team-photo-box">
+                            <img src="assets/u1.png" alt="Erol" loading="lazy">
+                        </div>
+                        <div class="team-member-info">
+                            <h4 data-i18n="team1Name">Erol</h4>
+                            <span class="team-member-role" data-i18n="team1Role">Inhaber &amp; Gründer</span>
+                            <p data-i18n="team1Bio">Gründer und Herz von Kassen Keskin. Viele Jahre lang hat er den Betrieb ganz allein aufgebaut und getragen – heute ist er überglücklich, ein starkes und eingespieltes Team an seiner Seite zu haben.</p>
+                        </div>
+                    </article>
+                    <article class="team-member-card glass-card">
+                        <div class="team-photo-box">
+                            <img src="assets/u2.png" alt="Hasan" loading="lazy">
+                        </div>
+                        <div class="team-member-info">
+                            <h4 data-i18n="team2Name">Hasan</h4>
+                            <span class="team-member-role" data-i18n="team2Role">Technik &amp; Systemlösungen</span>
+                            <p data-i18n="team2Bio">Absolut lösungsorientiert mit einem tiefen und umfassenden technischen Verständnis. Mit seinem geschulten Blick für Details und seinem Perfektionismus sorgt er dafür, dass jedes System makellos läuft.</p>
+                        </div>
+                    </article>
+                    <article class="team-member-card glass-card">
+                        <div class="team-photo-box">
+                            <img src="assets/u3.png" alt="Murat" loading="lazy">
+                        </div>
+                        <div class="team-member-info">
+                            <h4 data-i18n="team3Name">Murat</h4>
+                            <span class="team-member-role" data-i18n="team3Role">Software &amp; Systembetreuung</span>
+                            <p data-i18n="team3Bio">Ein echter Mann der Tat mit langjähriger Erfahrung im Softwarebereich. Durch seine ruhige, beständige und geduldige Art meistert er jede Aufgabe zuverlässig und findet stets den richtigen Weg.</p>
+                        </div>
+                    </article>
+                    <article class="team-member-card glass-card">
+                        <div class="team-photo-box">
+                            <img src="assets/u4.png" alt="Can" loading="lazy">
+                        </div>
+                        <div class="team-member-info">
+                            <h4 data-i18n="team4Name">Can</h4>
+                            <span class="team-member-role" data-i18n="team4Role">Kundenbetreuung &amp; Nachwuchstalent</span>
+                            <p data-i18n="team4Bio">Der Jüngste und Dynamischste im Team – wissbegierig, voller Energie und immer mit den richtigen Fragen parat. Mit seiner starken Kommunikationsfähigkeit bringt er frischen Wind in jedes Gespräch.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
 
         <section class="reviews-section" id="reviews">
@@ -132,6 +214,8 @@
                         <div class="logo"><img src="assets/partner-logos/logo8.png" alt="Partner 8"></div>
                         <div class="logo"><img src="assets/partner-logos/logo9.png" alt="Partner 9"></div>
                         <div class="logo"><img src="assets/partner-logos/logo10.png" alt="Partner 10"></div>
+                        <div class="logo"><img src="assets/partner-logos/logo11.png" alt="Partner 11"></div>
+                        <div class="logo"><img src="assets/partner-logos/logo12.png" alt="Partner 12"></div>
                     </div>
                     <button class="partner-slider-arrow right" id="partnerNext" type="button" aria-label="Nächste Partner" data-i18n-aria="nextPartner"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
@@ -397,6 +481,25 @@
         </div>
         <p data-i18n="footerText">&copy; 2026 Kassen Keskin | Ihr Partner für moderne Geschäftslösungen.</p>
     </footer>
+
+    <!-- Map Zoom Lightbox Modal -->
+    <div id="mapZoomModal" class="map-zoom-overlay" role="dialog" aria-modal="true" aria-labelledby="mapZoomTitle" onclick="handleMapZoomOverlayClick(event)">
+        <div class="map-zoom-dialog">
+            <div class="map-zoom-toolbar">
+                <span id="mapZoomTitle" class="map-zoom-title"></span>
+                <div class="map-zoom-controls">
+                    <button type="button" class="map-zoom-btn" onclick="adjustMapZoom(-0.5)" aria-label="Verkleinern"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                    <span id="mapZoomLevel" class="map-zoom-level">100%</span>
+                    <button type="button" class="map-zoom-btn" onclick="adjustMapZoom(0.5)" aria-label="Vergrößern"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                    <button type="button" class="map-zoom-btn" onclick="resetMapZoom()" aria-label="Zurücksetzen"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button type="button" class="map-zoom-btn map-zoom-close" onclick="closeMapZoom()" aria-label="Schließen">&times;</button>
+                </div>
+            </div>
+            <div id="mapZoomViewport" class="map-zoom-viewport">
+                <img id="mapZoomImage" src="" alt="" class="map-zoom-full-img" draggable="false">
+            </div>
+        </div>
+    </div>
 
     <!-- Welcome Promo Popup Modal -->
     <div id="welcomePopupModal" class="welcome-popup-overlay active" role="dialog" aria-modal="true" aria-label="Kassen Keskin Angebot" onclick="handleWelcomePopupOverlayClick(event)">
