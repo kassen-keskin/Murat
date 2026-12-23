@@ -1,0 +1,23 @@
+{
+  "marka_model": "Prox-J500-LpOnset",
+  "updated_at": "22.12.2026 16:15",
+  "updated_at_iso": "2026-12-22T16:15:43",
+  "items": [
+    "Win 11 kurulacak. Win 11 lisansi yok ise eklenecek. D sürücüsü olusturulacak. Tüm setuplar D sürücüsüne kurulacak.",
+    "PostgreSQLSetup64Bit kurulacak, LP hangi modul ise onun 26 setup i kurulacak. Üstüne güncel update exeleri atilacak.",
+    "Exe güncellemesinden sonra MANAGER dan Cashbook acilacak. DB versiyonu 0 sifir olarak set edilecek.",
+    "MANAGER dan calisma saatlerinde kucuk bir degisiklik yapilip kaydedilecek, sonrasinda degisiklik geri alinabilir.",
+    "D:\\Backup   seklinde bir klasör olustutulacak. LP ayarlarinda burasi Z-bon sonrasi OTO yedek almasi saglanacak.",
+    "LP deki Bericht ayarlarinda Tagesabschluss automatisch secilip altindan Übertrag an Tresor secili olmali ve kaydedilmeli.",
+    "LP Kullanici ayarlarinda ibutton olacak ise önce ibotton kapali iken kullanicilar ayarlamak gerekli. ibutton sonra acilmali.",
+    "Artikelden önce Steuergruppe ayarlarina bakilmali. DEMO versiyonda 3. bir grup eklenemiyor. Ön ödeme para alinmis ise lisans verilebilir.",
+    "Lisans verildikten sonra tüm artikellerin steuergruppelerini tekrar kontrol etmek gerekiyor. Özellikle Milchgetränke gurubu ve %19 ve %7 nin isimleri kontrol edilmeli.",
+    "Layout taki Sofort Bezahlung ve Sofort EC-Karten secimleri kapali olmali.",
+    "Barbestand bei Kassenstart ayarlarinda sabahlari cekmeceye koyulan para sabit olarak yazilabilir.",
+    "Yazici ayari yapilmali USB yada LAN farketmeksizin kagit uzunlugu 80 (72,1) x 3276 mm secilmeli.",
+    "Cekmece ayari Yazici secilerek baglanmali.",
+    "Lisanslamada Telefon numarasi bon a gelir, dikkat edilmeli. Bos gecilemez ise \".\" nokta ifadesi verilebilir.",
+    "Steuernummerasi var ise MANAGER dan girilip kaydedilmeli.",
+    "TEST satisi yapilmali. TEST Z-bon alinmali."
+  ]
+}

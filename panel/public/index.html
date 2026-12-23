@@ -1445,6 +1445,7 @@
     </style>
     <link rel="stylesheet" href="/satis.css">
     <link rel="stylesheet" href="/teslimat.css">
+    <link rel="stylesheet" href="/kasa_hazirlama.css">
     <link rel="stylesheet" href="/lisans.css">
     <link rel="stylesheet" href="/ticket.css">
     <link rel="stylesheet" href="/elster.css">
@@ -1453,6 +1454,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="/teslimat.js" defer></script>
+    <script src="/kasa_hazirlama.js" defer></script>
     <script src="/lisans.js" defer></script>
     <script src="/ticket.js" defer></script>
     <script src="/ticket_rapor.js" defer></script>
@@ -1511,6 +1513,7 @@
                         <optgroup label="SATIŞ &amp; BELGELER">
                             <option value="satis">🛒 Satış</option>
                             <option value="teslimat">📦 Kasa Teslimat</option>
+                            <option value="kasahazirlama">🛠️ Kasa Hazırlama</option>
                             <option value="formhub">📄 Dokümanlar</option>
                             <option value="katalog">📖 Katalog</option>
                         </optgroup>
@@ -1577,6 +1580,11 @@
                             <div id="tabTeslimat" class="tab-item module-menu-item" data-tab="teslimat" onclick="selectModule('teslimat')">
                                 <span class="item-icon">📦</span>
                                 <span class="item-name">Kasa Teslimat</span>
+                                <span class="item-check">✓</span>
+                            </div>
+                            <div id="tabKasaHazirlama" class="tab-item module-menu-item" data-tab="kasahazirlama" onclick="selectModule('kasahazirlama')">
+                                <span class="item-icon">🛠️</span>
+                                <span class="item-name">Kasa Hazırlama</span>
                                 <span class="item-check">✓</span>
                             </div>
                             <div id="tabFormHub" class="tab-item module-menu-item" data-tab="formhub" onclick="selectModule('formhub')">
@@ -2040,6 +2048,80 @@
 
             </div>
         </div><!-- /teslimatPaneli -->
+
+        <!-- ===== KASA HAZIRLAMA LİSTESİ PANELİ ===== -->
+        <div id="kasaHazirlamaPaneli" class="panel satis-panel" style="display:none;">
+            <!-- Top Bar -->
+            <div class="satis-top-bar">
+                <h2>🛠️ Kasa Hazırlama Listesi</h2>
+                <button id="khAdminToggleBtn" class="btn-s secondary" onclick="toggleKasaHazirlamaAdminPanel()">⚙️ Yönetim Paneli</button>
+            </div>
+
+            <div class="satis-inner">
+                <!-- ADMIN PANEL -->
+                <div id="khAdminPanel" class="admin-panel" style="display:none; flex: 1; min-height: 0; flex-direction: column;">
+                    <div class="admin-panel-hdr">
+                        <h3>⚙️ Yönetim Paneli — Kasa Marka Model &amp; Kurulum Maddeleri</h3>
+                    </div>
+
+                    <div class="admin-panel-body" style="padding: 20px; flex: 1; overflow-y: auto; max-height: none;">
+                        <div class="kh-admin-top-card">
+                            <div class="kh-admin-selector-row">
+                                <label class="kh-toolbar-label" for="khAdminModelSelect">📂 Kayıtlı Model:</label>
+                                <select id="khAdminModelSelect" class="kh-model-select" onchange="khOnAdminModelSelectChange(this.value)">
+                                    <option value="">+ Yeni Kasa Marka Model Oluştur</option>
+                                </select>
+                                <button type="button" class="btn-s secondary" onclick="khStartNewModelInAdmin()">+ Yeni Model</button>
+                                <button type="button" id="khAdminDeleteModelBtn" class="btn-s btn-danger" style="display:none;" onclick="khDeleteCurrentAdminModel()">🗑️ Modeli Sil</button>
+                            </div>
+
+                            <div class="kh-admin-model-row">
+                                <label class="kh-toolbar-label" for="khAdminModelInput">🖥️ Kasa Marka Model:</label>
+                                <input type="text" id="khAdminModelInput" class="kh-admin-model-input" placeholder="Örn: Vectron POS 7, LaCash Touch 15..." autocomplete="off" oninput="khOnModelNameInput(this.value)">
+                            </div>
+
+                            <div id="khAdminMetaInfo" class="kh-admin-meta">
+                                <span>Yeni kayıt — Kasa Marka Model yazdığınızda 1. satır otomatik oluşur.</span>
+                            </div>
+                        </div>
+
+                        <div id="khAdminRowsContainer" class="kh-admin-rows-list">
+                            <!-- Rows dynamically injected here -->
+                        </div>
+
+                        <div style="margin-top: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                            <button type="button" class="btn-s teal" onclick="khAddAdminRow(true)">+ Yeni Satır Ekle</button>
+                            <span class="kh-admin-hint">İpucu: Satır içindeyken <strong>Enter</strong> tuşuna basarak hızlıca bir sonraki satırı ekleyebilir, ☰ tutamacı ile sıralamayı sürükleyerek değiştirebilirsiniz.</span>
+                        </div>
+                    </div>
+
+                    <div class="admin-footer" style="flex-shrink: 0; background: var(--surface-color); display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+                        <button type="button" class="btn-s secondary" onclick="toggleKasaHazirlamaAdminPanel(false)">İptal / Listeye Dön</button>
+                        <button type="button" class="btn-s teal" onclick="khSaveModel(true)">📄 Kaydet &amp; PDF İndir</button>
+                        <button type="button" class="btn-s success" onclick="khSaveModel(false)">💾 JSON Olarak Kaydet</button>
+                    </div>
+                </div>
+
+                <!-- MAIN PREVIEW & PDF VIEW -->
+                <div id="khMainView" style="padding: 20px; width: 100%; box-sizing: border-box;">
+                    <div class="kh-toolbar">
+                        <label class="kh-toolbar-label" for="khModelSelect">🖥️ Kasa Marka Model:</label>
+                        <select id="khModelSelect" class="kh-model-select" onchange="khOnMainModelChange(this.value)">
+                            <option value="">-- Yükleniyor --</option>
+                        </select>
+                        <div class="kh-toolbar-actions">
+                            <button type="button" id="khEditSelectedBtn" class="btn-s secondary" onclick="khEditSelectedModel()" disabled>✏️ Düzenle</button>
+                            <button type="button" id="khPrintBtn" class="btn-s secondary" onclick="khYazdir()" disabled>🖨️ Yazdır</button>
+                            <button type="button" id="khPdfBtn" class="btn-s teal" onclick="khPdfOlustur()" disabled>📄 PDF Oluştur / İndir</button>
+                        </div>
+                    </div>
+
+                    <div id="khPreviewContainer" class="kh-preview-wrapper">
+                        <!-- Live A4 Preview rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div><!-- /kasaHazirlamaPaneli -->
 
         <!-- ===== TICKET PANELİ ===== -->
         <div id="ticketsPaneli" class="panel tickets-panel" style="display:none; flex:1; min-height:0; flex-direction:column; overflow:hidden; position:relative;">
@@ -3073,6 +3155,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             'ayinodemeleri': { icon: '💰', label: 'Ayın Ödemeleri' },
             'satis':    { icon: '🛒', label: 'Satış' },
             'teslimat': { icon: '📦', label: 'Kasa Teslimat' },
+            'kasahazirlama': { icon: '🛠️', label: 'Kasa Hazırlama' },
             'formhub':  { icon: '📄', label: 'Dokümanlar' },
             'katalog':  { icon: '📖', label: 'Katalog' },
             'tickets':  { icon: '🎫', label: 'Tickets' },
@@ -3088,7 +3171,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             'kasahaberleri': { icon: '📰', label: 'Kasa Haberleri & Mevzuat' }
         };
 
-        const moduleOrder = ['rental', 'custom', 'harita', 'aylik', 'faturasizlar', 'ayinodemeleri', 'satis', 'teslimat', 'formhub', 'katalog', 'tickets', 'ticketrapor', 'rma', 'elster', 'pos', 'lacash', 'lotus', 'korgo', 'tse', 'lisans', 'kasahaberleri'];
+        const moduleOrder = ['rental', 'custom', 'harita', 'aylik', 'faturasizlar', 'ayinodemeleri', 'satis', 'teslimat', 'kasahazirlama', 'formhub', 'katalog', 'tickets', 'ticketrapor', 'rma', 'elster', 'pos', 'lacash', 'lotus', 'korgo', 'tse', 'lisans', 'kasahaberleri'];
 
         function updateModuleComboboxUI(tab) {
             const meta = moduleMeta[tab] || { icon: '📋', label: tab };
@@ -3250,6 +3333,7 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             document.getElementById('tabHarita')?.classList.toggle('active', tab === 'harita');
             document.getElementById('tabSatis')?.classList.toggle('active',  tab === 'satis');
             document.getElementById('tabTeslimat')?.classList.toggle('active', tab === 'teslimat');
+            document.getElementById('tabKasaHazirlama')?.classList.toggle('active', tab === 'kasahazirlama');
             document.getElementById('tabAylik')?.classList.toggle('active',  tab === 'aylik');
             document.getElementById('tabFaturasizlar')?.classList.toggle('active', tab === 'faturasizlar');
             document.getElementById('tabAyinOdemeleri')?.classList.toggle('active', tab === 'ayinodemeleri');
@@ -3292,6 +3376,8 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             const kasahaberleriPaneli = document.getElementById('kasahaberleriPaneli');
             if (ticketraporPaneli) ticketraporPaneli.style.display = 'none';
             if (kasahaberleriPaneli) kasahaberleriPaneli.style.display = 'none';
+            const kasaHazirlamaPaneli = document.getElementById('kasaHazirlamaPaneli');
+            if (kasaHazirlamaPaneli) kasaHazirlamaPaneli.style.display = 'none';
 
             
 
@@ -3324,6 +3410,22 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
                 if(lacashPaneli) lacashPaneli.style.display = 'none';
                 teslimatPaneli.style.display = 'flex';
                 if (typeof initTeslimatTab === 'function') initTeslimatTab();
+            } else if (tab === 'kasahazirlama') {
+                filterPanel.style.display = 'none';
+                listPanel.style.display   = 'none';
+                satisPaneli.style.display = 'none';
+                if(tsePaneli) tsePaneli.style.display = 'none';
+                teslimatPaneli.style.display = 'none';
+                formHubPaneli.style.display = 'none';
+                lisansPaneli.style.display = 'none';
+                ticketsPaneli.style.display = 'none';
+                elsterPaneli.style.display = 'none';
+                rmaPaneli.style.display = 'none';
+                katalogPaneli.style.display = 'none';
+                if(posPaneli) posPaneli.style.display = 'none';
+                if(lacashPaneli) lacashPaneli.style.display = 'none';
+                if(kasaHazirlamaPaneli) kasaHazirlamaPaneli.style.display = 'flex';
+                if (typeof initKasaHazirlamaTab === 'function') initKasaHazirlamaTab();
             } else if (tab === 'formhub') {
                 filterPanel.style.display = 'none';
                 listPanel.style.display   = 'none';

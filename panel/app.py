@@ -251,6 +251,134 @@ def manage_teslimat_config():
         except Exception as e:
             return jsonify({"error": str(e)}), 500
 
+KASA_HAZIRLAMA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kasa_hazirlama')
+os.makedirs(KASA_HAZIRLAMA_DIR, exist_ok=True)
+
+def _sanitize_hazirlama_filename(marka_model):
+    tr_map = str.maketrans({
+        'ç': 'c', 'Ç': 'C', 'ğ': 'g', 'Ğ': 'G',
+        'ı': 'i', 'İ': 'I', 'ö': 'o', 'Ö': 'O',
+        'ş': 's', 'Ş': 'S', 'ü': 'u', 'Ü': 'U'
+    })
+    cleaned = (marka_model or '').strip().translate(tr_map)
+    cleaned = re.sub(r'[^A-Za-z0-9._-]+', '_', cleaned).strip('._-')
+    if not cleaned:
+        cleaned = f'kasa_{int(time.time())}'
+    return f'{cleaned}.json'
+
+def _safe_hazirlama_path(filename):
+    if not filename or '/' in filename or '\\' in filename or '..' in filename:
+        return None
+    if not filename.endswith('.json'):
+        return None
+    base_dir = os.path.abspath(KASA_HAZIRLAMA_DIR)
+    full_path = os.path.abspath(os.path.join(base_dir, filename))
+    if not full_path.startswith(base_dir + os.sep):
+        return None
+    return full_path
+
+@app.route('/api/kasa-hazirlama', methods=['GET', 'POST'])
+def manage_kasa_hazirlama():
+    os.makedirs(KASA_HAZIRLAMA_DIR, exist_ok=True)
+    if request.method == 'GET':
+        try:
+            records = []
+            for fname in os.listdir(KASA_HAZIRLAMA_DIR):
+                if not fname.endswith('.json'):
+                    continue
+                fpath = os.path.join(KASA_HAZIRLAMA_DIR, fname)
+                if not os.path.isfile(fpath):
+                    continue
+                try:
+                    with open(fpath, 'r', encoding='utf-8') as f:
+                        payload = json.load(f)
+                    records.append({
+                        "filename": fname,
+                        "marka_model": payload.get("marka_model", fname[:-5]),
+                        "updated_at": payload.get("updated_at", ""),
+                        "updated_at_iso": payload.get("updated_at_iso", ""),
+                        "item_count": len(payload.get("items", []))
+                    })
+                except Exception:
+                    continue
+            records.sort(key=lambda r: (r.get("marka_model") or "").lower())
+            return jsonify({"models": records})
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+    if request.method == 'POST':
+        try:
+            body = request.get_json() or {}
+            marka_model = (body.get("marka_model") or "").strip()
+            if not marka_model:
+                return jsonify({"error": "Kasa Marka Model boş olamaz."}), 400
+
+            raw_items = body.get("items", [])
+            items = [str(item).strip() for item in raw_items if str(item).strip() != ""]
+            original_filename = (body.get("original_filename") or "").strip()
+
+            target_filename = _sanitize_hazirlama_filename(marka_model)
+            target_path = _safe_hazirlama_path(target_filename)
+            if not target_path:
+                return jsonify({"error": "Geçersiz dosya adı."}), 400
+
+            if original_filename and original_filename != target_filename:
+                if os.path.exists(target_path) and not body.get("overwrite"):
+                    return jsonify({"error": "Bu Marka Model adıyla kayıtlı başka bir liste zaten mevcut."}), 409
+
+            now = datetime.datetime.now()
+            payload = {
+                "marka_model": marka_model,
+                "updated_at": now.strftime('%d.%m.%Y %H:%M'),
+                "updated_at_iso": now.isoformat(timespec='seconds'),
+                "items": items
+            }
+
+            with open(target_path, 'w', encoding='utf-8') as f:
+                json.dump(payload, f, ensure_ascii=False, indent=2)
+
+            if original_filename and original_filename != target_filename:
+                old_path = _safe_hazirlama_path(original_filename)
+                if old_path and os.path.exists(old_path):
+                    try:
+                        os.remove(old_path)
+                    except OSError:
+                        pass
+
+            return jsonify({
+                "success": True,
+                "filename": target_filename,
+                "data": payload
+            })
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+@app.route('/api/kasa-hazirlama/<filename>', methods=['GET', 'DELETE'])
+def manage_kasa_hazirlama_item(filename):
+    fpath = _safe_hazirlama_path(filename)
+    if not fpath:
+        return jsonify({"error": "Geçersiz dosya adı."}), 400
+
+    if request.method == 'GET':
+        if not os.path.exists(fpath):
+            return jsonify({"error": "Kayıt bulunamadı."}), 404
+        try:
+            with open(fpath, 'r', encoding='utf-8') as f:
+                payload = json.load(f)
+            payload["filename"] = filename
+            return jsonify(payload)
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+    if request.method == 'DELETE':
+        if not os.path.exists(fpath):
+            return jsonify({"error": "Kayıt bulunamadı."}), 404
+        try:
+            os.remove(fpath)
+            return jsonify({"success": True})
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
 @app.route('/api/customers')
 def get_customers():
     conn = get_db_connection()
