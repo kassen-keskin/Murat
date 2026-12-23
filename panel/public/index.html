@@ -2881,6 +2881,29 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             ayinodemeleri: []
         };
         let ayinOdemeInitialized = false;
+        let ayinOdemeYearlyStats = null;
+        const ayinOdemeYearlyCache = {};
+
+        async function fetchAyinOdemeYearlyAverage(year, mode, forceRefresh = false) {
+            const cacheKey = `${year}_${mode}`;
+            if (!forceRefresh && ayinOdemeYearlyCache[cacheKey]) {
+                ayinOdemeYearlyStats = ayinOdemeYearlyCache[cacheKey];
+                return ayinOdemeYearlyStats;
+            }
+            try {
+                const url = `/api/ayin-odemeleri-yillik-ortalama?year=${encodeURIComponent(year)}&mode=${encodeURIComponent(mode)}`;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Network response was not ok');
+                const stats = await response.json();
+                ayinOdemeYearlyCache[cacheKey] = stats;
+                ayinOdemeYearlyStats = stats;
+                return stats;
+            } catch (error) {
+                console.error('Error fetching yearly payment average:', error);
+                ayinOdemeYearlyStats = null;
+                return null;
+            }
+        }
 
         function initAyinOdemeleriControls() {
             if (ayinOdemeInitialized) return;
@@ -2983,7 +3006,10 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             if (tab === 'ayinodemeleri') {
                 const { year, month, mode } = getAyinOdemeParams();
                 const url = `/api/ayin-odemeleri?year=${encodeURIComponent(year)}&month=${encodeURIComponent(month)}&mode=${encodeURIComponent(mode)}`;
-                await fetchData('ayinodemeleri', url);
+                await Promise.all([
+                    fetchData('ayinodemeleri', url),
+                    fetchAyinOdemeYearlyAverage(year, mode, false)
+                ]);
                 return;
             }
         }
@@ -3016,7 +3042,10 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             } else if (currentTab === 'ayinodemeleri') {
                 const { year, month, mode } = getAyinOdemeParams();
                 const url = `/api/ayin-odemeleri?year=${encodeURIComponent(year)}&month=${encodeURIComponent(month)}&mode=${encodeURIComponent(mode)}`;
-                await fetchData('ayinodemeleri', url);
+                await Promise.all([
+                    fetchData('ayinodemeleri', url),
+                    fetchAyinOdemeYearlyAverage(year, mode, true)
+                ]);
             } else if (currentTab === 'harita') {
                 if (typeof initHaritaTab === 'function') await initHaritaTab(true);
                 return;
@@ -3911,7 +3940,19 @@ Vielen Dank für eine kurze Rückmeldung zum weiteren Vorgehen.</textarea>
             }
             const formattedTotal = totalValue.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             const label = currentTab === 'aylik' ? 'Toplam Brutto-VK' : (currentTab === 'ayinodemeleri' ? 'Toplam Ödeme' : 'Toplam Borç');
-            document.getElementById('recordCount').textContent = `Result: ${recordCount}   |   ${label}: ${formattedTotal}`;
+            const recordCountEl = document.getElementById('recordCount');
+            if (currentTab === 'ayinodemeleri' && ayinOdemeYearlyStats) {
+                const avgVal = Number(ayinOdemeYearlyStats.monthly_average) || 0;
+                const formattedAvg = avgVal.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const statsYear = ayinOdemeYearlyStats.year;
+                const monthCount = ayinOdemeYearlyStats.month_count || 0;
+                const yearlyTotalFormatted = (Number(ayinOdemeYearlyStats.yearly_total) || 0).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                recordCountEl.textContent = `Result: ${recordCount}   |   ${label}: ${formattedTotal}   |   ${statsYear} Aylık Ort.: ${formattedAvg}`;
+                recordCountEl.title = `${statsYear} Yılı Toplam: ${yearlyTotalFormatted} (${monthCount} ay)`;
+            } else {
+                recordCountEl.textContent = `Result: ${recordCount}   |   ${label}: ${formattedTotal}`;
+                recordCountEl.title = '';
+            }
 
             if (currentTab === 'aylik') {
                 renderAylikList(filtered);

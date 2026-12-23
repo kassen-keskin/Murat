@@ -706,6 +706,73 @@ def get_ayin_odemeleri():
     finally:
         conn.close()
 
+@app.route('/api/ayin-odemeleri-yillik-ortalama')
+def get_ayin_odemeleri_yillik_ortalama():
+    now = datetime.date.today()
+    try:
+        year = int(request.args.get('year', now.year))
+        if year < 2000 or year > 2100:
+            return jsonify({"error": "Geçersiz yıl parametresi"}), 400
+    except (TypeError, ValueError):
+        return jsonify({"error": "Geçersiz yıl parametresi"}), 400
+
+    mode = (request.args.get('mode') or 'all').strip().lower()
+    if mode not in ('all', 'previous', 'same'):
+        mode = 'all'
+
+    year_start = f"{year}-01-01"
+    year_end = f"{year + 1}-01-01"
+
+    conn = get_db_connection()
+    if not conn:
+        return jsonify({"error": "Database connection failed"}), 500
+
+    cursor = conn.cursor()
+    try:
+        where_clauses = [
+            "Z.dDatum >= CAST(? AS DATE) AND Z.dDatum < CAST(? AS DATE)"
+        ]
+        params = [year_start, year_end]
+
+        if mode == 'previous':
+            where_clauses.append(
+                "(YEAR(R.dErstellt) < YEAR(Z.dDatum) OR (YEAR(R.dErstellt) = YEAR(Z.dDatum) AND MONTH(R.dErstellt) < MONTH(Z.dDatum)))"
+            )
+        elif mode == 'same':
+            where_clauses.append("YEAR(R.dErstellt) = YEAR(Z.dDatum) AND MONTH(R.dErstellt) = MONTH(Z.dDatum)")
+
+        query = f"""
+        SELECT
+            MONTH(Z.dDatum) AS PayMonth,
+            CAST(SUM(Z.fBetrag) AS DECIMAL(18,2)) AS MonthTotal
+        FROM tZahlung AS Z WITH (NOLOCK)
+        INNER JOIN Rechnung.tRechnung AS R WITH (NOLOCK) ON R.kRechnung = Z.kRechnung
+        INNER JOIN Kunde.lvKunde AS K WITH (NOLOCK) ON R.kKunde = K.kKunde
+        INNER JOIN tZahlungsart AS ZA WITH (NOLOCK) ON ZA.kZahlungsart = Z.kZahlungsart
+        WHERE 1 = 1
+          AND {' AND '.join(where_clauses)}
+        GROUP BY MONTH(Z.dDatum)
+        """
+        cursor.execute(query, params)
+        rows = cursor.fetchall()
+        month_totals = [float(r[1]) for r in rows if r[1] is not None]
+        yearly_total = sum(month_totals)
+        month_count = len(month_totals)
+        monthly_average = (yearly_total / month_count) if month_count > 0 else 0.0
+
+        return jsonify({
+            "year": year,
+            "mode": mode,
+            "yearly_total": round(yearly_total, 2),
+            "month_count": month_count,
+            "monthly_average": round(monthly_average, 2)
+        })
+    except Exception as e:
+        print(f"Query failed: {e}")
+        return jsonify({"error": str(e)}), 500
+    finally:
+        conn.close()
+
 @app.route('/api/lotus-lisans')
 def get_lotus_lisans():
     conn = get_db_connection()
